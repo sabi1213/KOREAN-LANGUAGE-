@@ -1,768 +1,1894 @@
+```html
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>한국어 사전 · 단어 분해 & 학습</title>
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <title>S 사전 · স্মার্ট কোরিয়ান ডিকশনারি ও ভাষা শিক্ষা</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --naver-green: #03C75A;
+      --naver-green-dark: #02b350;
+      --naver-green-light: #e8f9f0;
+      --bg-surface: #F5F6F8;
+      --text-main: #1E1E23;
+      --text-sub: #66666E;
+    }
+
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', 'Noto Sans KR', 'Noto Sans Bengali', sans-serif;
+      background-color: #FFFFFF;
+      color: var(--text-main);
+    }
+
     body {
-      font-family: 'Noto Sans KR', 'Hind Siliguri', sans-serif;
-      background-color: #f2f4f7;
-      color: #111827;
       margin: 0;
       padding: 0;
+      background-color: #FFFFFF;
       overflow-x: hidden;
     }
-    .bn {
-      font-family: 'Hind Siliguri', 'Noto Sans KR', sans-serif;
+
+    /* Custom Scrollbar for Pill Navigation */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
     }
-    .naver-top {
-      background: linear-gradient(180deg, #03c75a 0%, #02b551 100%);
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
-    .panel {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 16px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+
+    /* Naver Green Accent Utilities */
+    .bg-naver { background-color: #03C75A; }
+    .bg-naver-hover:hover { background-color: #02b350; }
+    .text-naver { color: #03C75A; }
+    .border-naver { border-color: #03C75A; }
+    .bg-naver-soft { background-color: #e8f9f0; }
+
+    /* Wonguji Authentic Korean Manuscript Grid */
+    .wonguji-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      border-top: 2px solid #d94e4e;
+      border-left: 2px solid #d94e4e;
+      background-color: #fffdfa;
     }
-    [id*="replit"], [class*="replit"], [data-replit], .replit-badge {
-      display: none !important;
-      visibility: hidden !important;
-      opacity: 0 !important;
-      pointer-events: none !important;
+    .wonguji-cell {
+      aspect-ratio: 1 / 1.08;
+      border-right: 1px solid #e57373;
+      border-bottom: 1.5px solid #d94e4e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #1E1E23;
+      position: relative;
+      user-select: none;
+    }
+    .wonguji-cell:nth-child(10n) {
+      border-right: 2px solid #d94e4e;
+    }
+    .wonguji-cell-index {
+      position: absolute;
+      top: 1px;
+      right: 2px;
+      font-size: 8px;
+      color: #d94e4e;
+      opacity: 0.55;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Smooth Fade Animation */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.28s ease-out forwards;
+    }
+
+    /* PIN Dot Pulse */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.25s ease-in-out 2;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="bg-white text-[#1E1E23] antialiased">
 
-  <!-- Toast -->
-  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[100] hidden items-center px-4 py-2 rounded-full bg-gray-900/95 text-white text-xs font-bold shadow-xl">
-    <span id="toast-msg">완료</span>
-  </div>
-
-  <!-- Lock Screen -->
-  <div id="lock-overlay" class="fixed inset-0 z-50 bg-[#eef2f5] flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-white border border-gray-200 rounded-2xl p-6 shadow-xl space-y-4">
-      <div class="flex items-center justify-between border-b border-gray-100 pb-3">
-        <div class="flex items-center gap-2">
-          <span class="w-8 h-8 rounded-lg bg-[#03c75a] text-white font-black text-base flex items-center justify-center">N</span>
-          <span class="font-black text-sm text-gray-900">잠금 화면</span>
+  <!-- ===================================================================== -->
+  <!-- 1. FULL-PAGE SECURITY LOCK GATE (PIN + BIOMETRIC / PASSKEY)           -->
+  <!-- ===================================================================== -->
+  <div id="lockScreen" class="fixed inset-0 z-50 bg-white flex flex-col items-center justify-center p-5 transition-opacity duration-300">
+    <div class="w-full max-w-sm bg-white border border-gray-200 rounded-3xl shadow-xl p-6 sm:p-8 text-center">
+      
+      <!-- Brand Header ('S' Naver-style badge, zero personal names) -->
+      <div class="flex flex-col items-center mb-6">
+        <div class="w-14 h-14 rounded-2xl bg-naver flex items-center justify-center shadow-md shadow-green-200 mb-3">
+          <span class="text-white font-black text-3xl tracking-tighter select-none">S</span>
         </div>
-        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-gray-100 text-gray-600">LOCKED</span>
+        <h1 class="text-xl font-bold text-[#1E1E23] tracking-tight">S 사전 · 한국어 학습</h1>
+        <p id="lockSubtitle" class="text-xs text-gray-500 mt-1">নিরাপদ প্রবেশদ্বার · PIN অথবা ফিঙ্গারপ্রিন্ট দিন</p>
       </div>
 
-      <!-- First-time PIN Setup -->
-      <div id="pin-setup" class="hidden space-y-3">
-        <p class="text-xs text-gray-600 bn leading-relaxed">
-          প্রথমবার সেটআপ: আপনার পছন্দমতো একটি PIN সেট করুন (কমপক্ষে ৪ ডিজিট)।
-        </p>
-        <input
-          id="setup-pin-1"
-          type="password"
-          inputmode="numeric"
-          maxlength="12"
-          placeholder="새 PIN 입력 (4자리 이상)"
-          class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#03c75a]"
-        />
-        <input
-          id="setup-pin-2"
-          type="password"
-          inputmode="numeric"
-          maxlength="12"
-          onkeydown="if(event.key==='Enter') createPin()"
-          placeholder="새 PIN 확인"
-          class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#03c75a]"
-        />
-        <button
-          type="button"
-          onclick="createPin()"
-          class="w-full py-2.5 rounded-xl bg-[#03c75a] hover:bg-[#029e47] text-white font-bold text-sm transition cursor-pointer"
-        >
-          PIN 저장 및 열기
-        </button>
+      <!-- Setup Mode Notice (Shown only on first-time visit) -->
+      <div id="pinSetupBanner" class="hidden mb-4 p-3 rounded-2xl bg-naver-soft border border-green-200 text-left">
+        <p class="text-xs font-semibold text-green-800">প্রথমবার ব্যবহার: আপনার নিজস্ব ৪ থেকে ৬ সংখ্যার নতুন PIN সেট করুন।</p>
       </div>
 
-      <!-- Unlock View -->
-      <div id="pin-unlock" class="space-y-3">
-        <p class="text-xs text-gray-600 bn">
-          PIN দিন অথবা ফিঙ্গারপ্রিন্ট / 생체인증 দিয়ে আনলক করুন।
-        </p>
-        <input
-          id="unlock-pin"
-          type="password"
-          inputmode="numeric"
-          maxlength="12"
-          onkeydown="if(event.key==='Enter') verifyPin()"
-          placeholder="PIN 입력"
-          class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#03c75a]"
-        />
-        <button
-          type="button"
-          onclick="verifyPin()"
-          class="w-full py-2.5 rounded-xl bg-[#03c75a] hover:bg-[#029e47] text-white font-bold text-sm transition cursor-pointer"
-        >
-          잠금 해제
-        </button>
+      <!-- PIN Visual Dots Display -->
+      <div id="pinDotsContainer" class="flex items-center justify-center gap-3 my-4 h-8">
+        <!-- Rendered via JS -->
+      </div>
 
-        <div class="grid grid-cols-2 gap-2 pt-1">
-          <button
-            type="button"
-            onclick="unlockBiometric()"
-            class="py-2 px-3 rounded-xl border border-gray-200 hover:bg-gray-50 text-xs font-bold text-gray-700 cursor-pointer"
-          >
-            👆 지문 / 생체인증
-          </button>
-          <button
-            type="button"
-            onclick="registerBiometric()"
-            class="py-2 px-3 rounded-xl border border-gray-200 hover:bg-gray-50 text-xs font-bold text-gray-600 cursor-pointer"
-          >
-            + 지문 등록
-          </button>
-        </div>
+      <!-- Error / Status Toast inside Lock Screen -->
+      <p id="lockMessage" class="text-xs font-medium text-red-500 min-h-[18px] mb-2"></p>
+
+      <!-- Clean Numeric Keypad -->
+      <div class="grid grid-cols-3 gap-2.5 max-w-[260px] mx-auto select-none">
+        <button type="button" onclick="pressPinKey('1')" class="h-13 py-3 rounded-2xl bg-[#F5F6F8] hover:bg-gray-200 active:scale-95 text-lg font-bold text-[#1E1E23] transition">1</button>
+        <button type="button" onclick="pressPinKey('2')" class="h-13 py-3 rounded-2xl bg-[#F5F6F8] hover:bg-gray-200 active:scale-95 text-lg font-bold text-[#1E1E23] transition">2</button>
+        <button type="button" onclick="pressPinKey('3')" class="h-13 py-3 rounded-2xl bg-[#F5F6F8] hover:bg-gray-200 active:scale-95 text-lg font-bold text-[#1E1E23] transition">3</button>
+        <button type="button" onclick="pressPinKey('4')" class="h-13 py-3 rounded-2xl bg-[#F5F6F8] hover:bg-gray-200 active:scale-95 text-lg font-bold text-[#1E1E23] transition">4</button>
+        <button type="button" onclick="pressPinKey('5')" class="h-13 py-3 rounded-2xl bg-[#F5F6F8] hover:bg-gray-200 active:scale-95 text-lg font-bold text-[#1E1E23] transition">5</button>
+        <button type="button" onclick="pressPinKey('6')" class="h-13 py-3 rounded-2xl bg-[#F5F6F8] hover:bg-gray-200 active:scale-95 text-lg font-bold text-[#1E1E23] transition">6</button>
+        <button type="button" onclick="pressPinKey('7')" class="h-13 py-3 rounded-2xl bg-[#F5F6F8] hover:bg-gray-200 active:scale-95 text-lg font-bold text-[#1E1E23] transition">7</button>
+        <button type="button" onclick="pressPinKey('8')" class="h-13 py-3 rounded-2xl bg-[#F5F6F8] hover:bg-gray-200 active:scale-95 text-lg font-bold text-[#1E1E23] transition">8</button>
+        <button type="button" onclick="pressPinKey('9')" class="h-13 py-3 rounded-2xl bg-[#F5F6F8] hover:bg-gray-200 active:scale-95 text-lg font-bold text-[#1E1E23] transition">9</button>
+        <button type="button" onclick="clearPinInput()" class="h-13 py-3 rounded-2xl bg-gray-100 hover:bg-gray-200 active:scale-95 text-xs font-semibold text-gray-600 transition">মুছুন</button>
+        <button type="button" onclick="pressPinKey('0')" class="h-13 py-3 rounded-2xl bg-[#F5F6F8] hover:bg-gray-200 active:scale-95 text-lg font-bold text-[#1E1E23] transition">0</button>
+        <button type="button" onclick="backspacePinKey()" class="h-13 py-3 rounded-2xl bg-gray-100 hover:bg-gray-200 active:scale-95 text-sm font-bold text-gray-700 transition">⌫</button>
+      </div>
+
+      <!-- Submit PIN Button -->
+      <button id="pinSubmitBtn" type="button" onclick="submitPin()" class="w-full mt-4 py-3.5 rounded-2xl bg-naver bg-naver-hover text-white font-bold text-sm shadow-md shadow-green-100 active:scale-[0.99] transition">
+        আনলক করুন
+      </button>
+
+      <!-- Biometric / Passkey Unlock Button -->
+      <div class="mt-3 pt-3 border-t border-gray-100">
+        <button id="biometricBtn" type="button" onclick="handleBiometricUnlock()" class="w-full py-2.5 px-4 rounded-2xl border border-gray-200 hover:border-naver hover:bg-naver-soft text-xs font-semibold text-gray-700 flex items-center justify-center gap-2 transition">
+          <svg class="w-4 h-4 text-naver" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
+          </svg>
+          <span id="biometricBtnText">ফিঙ্গারপ্রিন্ট / Passkey দিয়ে খুলুন</span>
+        </button>
+        <p id="biometricStatus" class="text-[11px] text-gray-400 mt-1.5"></p>
       </div>
     </div>
   </div>
 
-  <!-- Single-Page Main App -->
-  <div id="main-content" class="hidden flex-1 pb-12">
-
-    <!-- Top Naver-Style Bar -->
-    <header class="naver-top sticky top-0 z-40 shadow-sm">
-      <div class="max-w-3xl mx-auto px-4 py-3 space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
+  <!-- ===================================================================== -->
+  <!-- 2. MAIN SINGLE-PAGE APPLICATION (HIDDEN UNTIL UNLOCKED)               -->
+  <!-- ===================================================================== -->
+  <div id="mainApp" class="hidden min-h-screen pb-20 bg-white">
+    
+    <!-- Sticky Top Header (Naver Dictionary Style with 'S' Logo) -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-gray-200">
+      <div class="max-w-3xl mx-auto px-4 pt-3 pb-2">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <!-- 'S' Logo + Title -->
           <div class="flex items-center gap-2.5">
-            <span class="w-9 h-9 rounded-xl bg-white text-[#03c75a] font-black text-xl flex items-center justify-center shadow-xs">N</span>
+            <div class="w-9 h-9 rounded-xl bg-naver flex items-center justify-center shadow-sm">
+              <span class="text-white font-black text-xl tracking-tighter select-none">S</span>
+            </div>
             <div>
-              <div class="text-white font-black text-base leading-none">한국어 사전</div>
-              <div class="text-[11px] text-emerald-100 mt-0.5">온라인 · 오프라인 · 자소 분해</div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-extrabold text-base text-[#1E1E23] tracking-tight">S 사전</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-naver-soft text-naver">한국어 · বাংলা</span>
+              </div>
+              <p class="text-[11px] text-gray-500">যেকোনো শব্দ খুঁজুন, ভাঙুন ও শিখুন</p>
             </div>
           </div>
 
-          <div class="flex items-center gap-2">
-            <button
-              type="button"
-              onclick="openWordModal()"
-              class="px-3 py-1.5 rounded-full bg-white/20 hover:bg-white/30 text-white text-xs font-bold cursor-pointer"
-            >
-              + 단어 추가
+          <!-- PIN Settings & Quick Lock Controls -->
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="openPinChangeModal()" title="PIN পরিবর্তন করুন" class="p-2 rounded-xl bg-[#F5F6F8] hover:bg-gray-200 text-gray-600 text-xs font-medium transition">
+              PIN
             </button>
-            <button
-              type="button"
-              onclick="lockNow()"
-              class="px-3 py-1.5 rounded-full bg-black/15 hover:bg-black/25 text-white text-xs font-bold cursor-pointer"
-            >
-              🔒 잠금
+            <button type="button" onclick="lockAppNow()" class="flex items-center gap-1 px-3 py-2 rounded-xl bg-[#F5F6F8] hover:bg-red-50 hover:text-red-600 text-gray-700 text-xs font-semibold transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              <span>লক</span>
             </button>
           </div>
         </div>
 
-        <!-- Search Bar -->
-        <div class="flex items-center bg-white rounded-2xl px-3.5 py-2.5 shadow-sm gap-2">
-          <span class="text-[#03c75a] font-black text-sm">🔍</span>
+        <!-- Naver-Style Prominent Green-Bordered Universal Search Box -->
+        <form onsubmit="handleUniversalSearch(event)" class="relative flex items-center">
           <input
-            id="search-box"
+            id="universalSearchInput"
             type="text"
-            oninput="onTypeSearch()"
-            onkeydown="if(event.key==='Enter') runOnlineSearch()"
-            placeholder="단어 검색 및 분해 (예: 적응하다, 읽다, 없다)"
-            class="w-full text-[15px] font-medium text-gray-900 placeholder-gray-400 focus:outline-none"
+            autocomplete="off"
+            placeholder="যেকোনো কোরিয়ান, বাংলা বা ইংরেজি শব্দ লিখুন... (যেমন: 적응하다, 닭, ভালোবাসা)"
+            class="w-full pl-4 pr-20 py-3 rounded-2xl border-2 border-naver bg-white text-sm sm:text-base font-medium text-[#1E1E23] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-200 transition"
           />
-          <button type="button" onclick="clearSearch()" class="text-gray-400 hover:text-gray-700 text-sm px-1 cursor-pointer">✕</button>
-          <button type="button" onclick="runOnlineSearch()" class="px-3.5 py-1.5 rounded-xl bg-[#03c75a] hover:bg-[#029e47] text-white text-xs font-bold shrink-0 cursor-pointer">
-            검색
+          <button
+            id="clearSearchBtn"
+            type="button"
+            onclick="clearSearchInput()"
+            class="hidden absolute right-12 p-1.5 text-gray-400 hover:text-gray-600"
+            title="মুছুন"
+          >
+            ✕
           </button>
-        </div>
+          <button
+            type="submit"
+            class="absolute right-1.5 top-1.5 bottom-1.5 px-3.5 rounded-xl bg-naver bg-naver-hover text-white flex items-center justify-center transition"
+            title="অনুসন্ধান করুন"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+            </svg>
+          </button>
+        </form>
+
+        <!-- Single-Page Quick-Jump Navigation Pills -->
+        <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2.5 pb-1">
+          <a href="#sec-dictionary" class="shrink-0 px-3.5 py-1.5 rounded-full bg-naver text-white text-xs font-bold shadow-xs">স্মার্ট ডিকশনারি</a>
+          <a href="#sec-chapters" class="shrink-0 px-3.5 py-1.5 rounded-full bg-[#F5F6F8] hover:bg-gray-200 text-gray-700 text-xs font-semibold transition">বইয়ের ১৬ অধ্যায়</a>
+          <a href="#sec-quiz" class="shrink-0 px-3.5 py-1.5 rounded-full bg-[#F5F6F8] hover:bg-gray-200 text-gray-700 text-xs font-semibold transition">অনুশীলন কুইজ</a>
+          <a href="#sec-wonguji" class="shrink-0 px-3.5 py-1.5 rounded-full bg-[#F5F6F8] hover:bg-gray-200 text-gray-700 text-xs font-semibold transition">원고지 ১০০자</a>
+          <a href="#sec-form" class="shrink-0 px-3.5 py-1.5 rounded-full bg-[#F5F6F8] hover:bg-gray-200 text-gray-700 text-xs font-semibold transition">আবেদন ফরম</a>
+        </nav>
       </div>
     </header>
 
-    <!-- All Sections Together on One Page -->
-    <main class="max-w-3xl mx-auto w-full px-4 pt-4 space-y-4">
+    <!-- =================================================================== -->
+    <!-- MAIN CONTENT CONTAINER (ALL SECTIONS ON ONE CLEAN PAGE)             -->
+    <!-- =================================================================== -->
+    <main class="max-w-3xl mx-auto px-4 pt-4 space-y-8">
 
-      <!-- 1. Syllable & Jamo Decomposer -->
-      <section class="panel p-4 sm:p-5 space-y-3.5">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm sm:text-base font-black text-gray-900">단어 쪼개기 · 초성 / 중성 / 종성 분해</h2>
-            <p class="text-xs text-gray-500 bn">শব্দ ভেঙে প্রতিটি অক্ষর, স্বরবর্ণ ও 받침/겹받침 আলাদা করে দেখায়</p>
+      <!-- ----------------------------------------------------------------- -->
+      <!-- SECTION A: UNIVERSAL SMART DICTIONARY & JAMO DECOMPOSITION        -->
+      <!-- ----------------------------------------------------------------- -->
+      <section id="sec-dictionary" class="scroll-mt-36 space-y-4">
+        
+        <!-- Quick Suggested Search Chips -->
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-[11px] font-semibold text-gray-400 mr-1">দ্রুত পরীক্ষা:</span>
+          <button type="button" onclick="triggerQuickSearch('적응하다')" class="px-2.5 py-1 rounded-lg bg-[#F5F6F8] hover:bg-naver-soft hover:text-naver text-xs font-medium text-gray-700 transition">적응하다</button>
+          <button type="button" onclick="triggerQuickSearch('읽다')" class="px-2.5 py-1 rounded-lg bg-[#F5F6F8] hover:bg-naver-soft hover:text-naver text-xs font-medium text-gray-700 transition">읽다 (겹받침)</button>
+          <button type="button" onclick="triggerQuickSearch('값어치')" class="px-2.5 py-1 rounded-lg bg-[#F5F6F8] hover:bg-naver-soft hover:text-naver text-xs font-medium text-gray-700 transition">값어치</button>
+          <button type="button" onclick="triggerQuickSearch('대한민국')" class="px-2.5 py-1 rounded-lg bg-[#F5F6F8] hover:bg-naver-soft hover:text-naver text-xs font-medium text-gray-700 transition">대한민국</button>
+          <button type="button" onclick="triggerQuickSearch('ভালোবাসা')" class="px-2.5 py-1 rounded-lg bg-[#F5F6F8] hover:bg-naver-soft hover:text-naver text-xs font-medium text-gray-700 transition">ভালোবাসা → 한국어</button>
+        </div>
+
+        <!-- Active Search Result Card (Always Renders Rich Data, Never "Not Found") -->
+        <div id="dictionaryResultCard" class="bg-white border border-gray-200 rounded-3xl p-5 shadow-xs animate-fade-up">
+          <!-- Loading Indicator -->
+          <div id="searchLoadingBar" class="hidden mb-4 flex items-center gap-2.5 p-3 rounded-2xl bg-naver-soft text-green-800 text-xs font-semibold">
+            <svg class="w-4 h-4 animate-spin text-naver" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+            <span>অনলাইন ডিকশনারি ও অনুবাদ ইঞ্জিন থেকে অর্থ ও উদাহরণ আনা হচ্ছে...</span>
           </div>
-          <button type="button" onclick="speakWord(getTarget())" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#029e47] text-xs font-bold shrink-0 cursor-pointer">
-            🔊 발음
-          </button>
+
+          <!-- Word Title, Audio Buttons & Save Action -->
+          <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-gray-100">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 id="resKoreanWord" class="text-2xl sm:text-3xl font-extrabold text-[#1E1E23] tracking-tight">적응하다</h2>
+                <span id="resPartOfSpeech" class="px-2.5 py-0.5 rounded-full bg-naver-soft text-naver text-xs font-bold">동사 (ক্রিয়া)</span>
+                <span id="resSourceBadge" class="px-2 py-0.5 rounded-full bg-gray-100 text-gray-500 text-[11px] font-medium">KIIP Core</span>
+              </div>
+              <p id="resRomanization" class="text-xs text-gray-400 mt-1 font-medium">[jeok-eung-ha-da]</p>
+            </div>
+
+            <!-- Pronunciation (Normal + Slow) & Bookmark -->
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="speakKorean(currentWordState.korean, 1.0)" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-naver-soft hover:bg-green-100 text-naver text-xs font-bold transition" title="স্বাভাবিক উচ্চারণ">
+                <span>🔊</span>
+                <span>শুনুন</span>
+              </button>
+              <button type="button" onclick="speakKorean(currentWordState.korean, 0.65)" class="flex items-center gap-1 px-2.5 py-2 rounded-xl bg-[#F5F6F8] hover:bg-gray-200 text-gray-700 text-xs font-semibold transition" title="ধীরে উচ্চারণ">
+                <span>🐢 0.7x</span>
+              </button>
+              <button id="bookmarkWordBtn" type="button" onclick="toggleSaveCurrentWord()" class="p-2 rounded-xl bg-[#F5F6F8] hover:bg-yellow-50 text-gray-600 text-sm transition" title="শব্দ সংরক্ষণ করুন">
+                ☆
+              </button>
+            </div>
+          </div>
+
+          <!-- Primary Meanings (Bangla + English + Korean Definition) -->
+          <div class="py-4 border-b border-gray-100 space-y-2.5">
+            <div class="flex items-start gap-2.5">
+              <span class="shrink-0 mt-0.5 px-2 py-0.5 rounded-md bg-green-600 text-white text-[11px] font-bold">বাংলা অর্থ</span>
+              <p id="resBanglaMeaning" class="text-base sm:text-lg font-bold text-[#1E1E23] leading-snug">মানিয়ে নেওয়া, খাপ খাইয়ে নেওয়া, অভ্যস্ত হওয়া</p>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="shrink-0 mt-0.5 px-2 py-0.5 rounded-md bg-gray-200 text-gray-700 text-[11px] font-bold">English</span>
+              <p id="resEnglishMeaning" class="text-sm font-medium text-gray-700">to adapt, to adjust, to get used to</p>
+            </div>
+            <div id="resKoreanDefBox" class="flex items-start gap-2.5">
+              <span class="shrink-0 mt-0.5 px-2 py-0.5 rounded-md bg-gray-100 text-gray-600 text-[11px] font-bold">한국어 뜻</span>
+              <p id="resKoreanDef" class="text-xs sm:text-sm text-gray-600">새로운 환경이나 조건에 익숙해지다.</p>
+            </div>
+          </div>
+
+          <!-- Automatic Mathematical Jamo Decomposition (초성 · 중성 · 종성 / 겹받침) -->
+          <div class="py-4 border-b border-gray-100">
+            <div class="flex items-center justify-between mb-2.5">
+              <h3 class="text-xs font-bold text-gray-700 uppercase tracking-wide flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-naver"></span>
+                শব্দ ভাঙা (자모 분해 · 초성 / 중성 / 종성)
+              </h3>
+              <span class="text-[11px] text-gray-400">স্বয়ংক্রিয় বিশ্লেষণ</span>
+            </div>
+            <div id="jamoBreakdownContainer" class="flex flex-wrap gap-2.5">
+              <!-- Populated dynamically for ANY Korean word -->
+            </div>
+          </div>
+
+          <!-- Bilingual Example Sentences (Korean + Bangla Translation) -->
+          <div class="py-4 border-b border-gray-100">
+            <h3 class="text-xs font-bold text-gray-700 uppercase tracking-wide mb-3 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-naver"></span>
+              উদাহরণ বাক্য ও বাংলা অর্থ (예문 + বাংলা অনুবাদ)
+            </h3>
+            <div id="examplesContainer" class="space-y-3">
+              <!-- Populated dynamically with Korean + Bangla sentences -->
+            </div>
+          </div>
+
+          <!-- Layer 3: Gemini AI Smart Deep-Dive & Bilingual Example Generator -->
+          <div class="pt-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-[#F5F6F8] p-3.5 rounded-2xl">
+              <div>
+                <p class="text-xs font-bold text-[#1E1E23]">AI স্মার্ট ডিকশনারি ও উদাহরণ জেনারেটর</p>
+                <p class="text-[11px] text-gray-500">যেকোনো শব্দের গ্রামার টিপস, সমার্থক শব্দ এবং নতুন কোরিয়ান + বাংলা উদাহরণ তৈরি করুন</p>
+              </div>
+              <button
+                id="aiDeepDiveBtn"
+                type="button"
+                onclick="generateAIDictionaryInsight()"
+                class="shrink-0 px-4 py-2.5 rounded-xl bg-naver bg-naver-hover text-white text-xs font-bold shadow-xs flex items-center justify-center gap-1.5 transition"
+              >
+                <span>✨ AI বিস্তারিত ও উদাহরণ</span>
+              </button>
+            </div>
+
+            <!-- AI Generated Output Area -->
+            <div id="aiInsightBox" class="hidden mt-3 p-4 rounded-2xl bg-naver-soft/70 border border-green-200 space-y-3 animate-fade-up">
+              <!-- Populated by Gemini API -->
+            </div>
+          </div>
         </div>
 
-        <div class="p-3.5 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-between gap-2">
-          <span id="target-word-label" class="text-lg font-black text-gray-900">적응하다</span>
-          <span id="target-jamo-label" class="text-sm font-mono font-bold text-[#029e47]">ㅈㅓㄱㅇㅡㅇㅎㅏㄷㅏ</span>
+        <!-- Saved & Auto-Learned Vocabulary Strip -->
+        <div class="bg-[#F5F6F8] rounded-3xl p-4 border border-gray-200/70">
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="text-xs font-bold text-gray-700 flex items-center gap-1.5">
+              <span>📚 সংরক্ষিত ও সম্প্রতি খোঁজা শব্দসমূহ</span>
+              <span id="savedWordsCount" class="px-2 py-0.5 rounded-full bg-white text-naver text-[11px] font-bold">0</span>
+            </h3>
+            <button type="button" onclick="clearSavedHistory()" class="text-[11px] text-gray-400 hover:text-red-500 transition">ইতিহাস মুছুন</button>
+          </div>
+          <div id="savedWordsList" class="flex flex-wrap gap-2">
+            <!-- Populated from localStorage -->
+          </div>
         </div>
-
-        <div id="jamo-cards" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
       </section>
 
-      <!-- 2. Online Dictionary -->
-      <section class="panel p-4 sm:p-5 space-y-3">
+      <!-- ----------------------------------------------------------------- -->
+      <!-- SECTION B: KIIP LEVEL 4 / KOREAN BOOK CHAPTERS (১৬টি অধ্যায়)      -->
+      <!-- ----------------------------------------------------------------- -->
+      <section id="sec-chapters" class="scroll-mt-36 space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm sm:text-base font-black text-gray-900">온라인 사전</h2>
-          <div class="flex items-center gap-3 text-xs font-bold">
-            <a id="naver-link" href="https://dict.naver.com/kodict/#/search?query=%EC%A0%81%EC%9D%91%ED%95%98%EB%8B%A4" target="_blank" rel="noopener noreferrer" class="text-[#03c75a] hover:underline">
-              네이버 사전 ↗
-            </a>
-            <a href="https://krdict.korean.go.kr/eng/mainLang/engMain" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">
-              국립국어원 ↗
-            </a>
-          </div>
-        </div>
-        <div id="online-status" class="text-xs sm:text-[13px] text-gray-700 bg-gray-50 border border-gray-200 rounded-xl p-3.5 leading-relaxed bn">
-          অনলাইন অর্থ দেখতে <strong>검색</strong> চাপুন। ইন্টারনেট না থাকলেও নিচের অফলাইন ডিকশনারি কাজ করবে।
-        </div>
-        <div id="online-items" class="space-y-2"></div>
-      </section>
-
-      <!-- 3. Offline Dictionary -->
-      <section class="panel p-4 sm:p-5 space-y-3">
-        <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-sm sm:text-base font-black text-gray-900">오프라인 단어장 (<span id="dict-count">0</span>)</h2>
-            <p class="text-xs text-gray-500 bn">অফলাইন শব্দ, বাংলা অর্থ ও উদাহরণ বাক্য</p>
+            <h2 class="text-lg font-extrabold text-[#1E1E23]">বইয়ের অধ্যায়সমূহ (한국어와 한국문화)</h2>
+            <p class="text-xs text-gray-500">১৬টি অধ্যায়ের মূল শব্দভাণ্ডার, গ্রামার ও বাংলা অনুবাদসহ উদাহরণ</p>
           </div>
+          <span class="px-2.5 py-1 rounded-full bg-naver-soft text-naver text-xs font-bold">১৬ অধ্যায়</span>
         </div>
 
-        <div class="flex flex-wrap gap-1.5">
-          <button onclick="setWord('적응하다')" class="px-3 py-1 rounded-full bg-gray-100 hover:bg-emerald-50 text-xs font-bold text-gray-700 cursor-pointer">적응하다</button>
-          <button onclick="setWord('읽다')" class="px-3 py-1 rounded-full bg-gray-100 hover:bg-emerald-50 text-xs font-bold text-gray-700 cursor-pointer">읽다 (ㄺ)</button>
-          <button onclick="setWord('없다')" class="px-3 py-1 rounded-full bg-gray-100 hover:bg-emerald-50 text-xs font-bold text-gray-700 cursor-pointer">없다 (ㅄ)</button>
-          <button onclick="setWord('향상되다')" class="px-3 py-1 rounded-full bg-gray-100 hover:bg-emerald-50 text-xs font-bold text-gray-700 cursor-pointer">향상되다</button>
-          <button onclick="setWord('수요')" class="px-3 py-1 rounded-full bg-gray-100 hover:bg-emerald-50 text-xs font-bold text-gray-700 cursor-pointer">수요</button>
-        </div>
-
-        <div id="offline-items" class="divide-y divide-gray-100"></div>
-      </section>
-
-      <!-- 4. Quick Quiz -->
-      <section class="panel p-4 sm:p-5 space-y-3.5">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm sm:text-base font-black text-gray-900">단어 퀴즈</h2>
-          <span id="quiz-score" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-[#029e47]">점수: 0</span>
-        </div>
-        <div class="p-3.5 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-between">
-          <span id="quiz-question-word" class="text-xl font-black text-gray-900"></span>
-          <button type="button" onclick="newQuiz()" class="text-xs font-bold text-gray-600 hover:text-gray-900 cursor-pointer">새 문제 ↻</button>
-        </div>
-        <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-        <div id="quiz-result" class="text-xs font-bold min-h-[16px] bn"></div>
-      </section>
-
-      <!-- 5. Wonguji 100-Cell Practice -->
-      <section class="panel p-4 sm:p-5 space-y-3.5">
-        <div class="flex items-center justify-between">
-          <div>
-            <h2 class="text-sm sm:text-base font-black text-gray-900">원고지 100자 연습</h2>
-            <p class="text-xs text-gray-500 bn">প্রথম ঘর খালি রেখে ২য় ঘর থেকে লেখা শুরু করুন</p>
-          </div>
-          <span id="won-counter" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-[#029e47]">0 / 99</span>
-        </div>
-        <textarea
-          id="won-textarea"
-          maxlength="99"
-          oninput="renderWon()"
-          placeholder="한국어 문장을 입력하세요..."
-          class="w-full h-24 p-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#03c75a]"
-        ></textarea>
-        <div class="overflow-x-auto pb-1">
-          <div id="won-grid" class="grid grid-cols-10 gap-1 w-max"></div>
+        <div id="chaptersAccordion" class="space-y-2.5">
+          <!-- 16 Interactive Chapters Rendered Here -->
         </div>
       </section>
 
-      <!-- 6. Blank Form Template (No personal data) -->
-      <section class="panel p-4 sm:p-5 space-y-3.5">
-        <div>
-          <h2 class="text-sm sm:text-base font-black text-gray-900">신청서 작성 연습 양식</h2>
-          <p class="text-xs text-gray-500 bn">নিজের মতো করে ফিল্ড পূরণ করে প্র্যাকটিস করতে পারেন</p>
+      <!-- ----------------------------------------------------------------- -->
+      <!-- SECTION C: INTERACTIVE BILINGUAL QUIZ (অনুশীলন কুইজ)             -->
+      <!-- ----------------------------------------------------------------- -->
+      <section id="sec-quiz" class="scroll-mt-36">
+        <div class="bg-white border border-gray-200 rounded-3xl p-5 shadow-xs space-y-4">
+          <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-[#1E1E23]">শব্দভাণ্ডার অনুশীলন কুইজ</h2>
+              <p class="text-xs text-gray-500">বইয়ের অধ্যায় ও আপনার খোঁজা শব্দ থেকে তাৎক্ষণিক পরীক্ষা</p>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-bold text-naver bg-naver-soft px-3 py-1 rounded-full">স্কোর: <span id="quizScoreText">0 / 0</span></span>
+            </div>
+          </div>
+
+          <div id="quizCardBody" class="space-y-3">
+            <div class="p-4 rounded-2xl bg-[#F5F6F8] text-center">
+              <p class="text-[11px] font-semibold text-gray-400 mb-1">নিচের কোরিয়ান শব্দটির সঠিক বাংলা অর্থ কোনটি?</p>
+              <div class="flex items-center justify-center gap-2">
+                <h3 id="quizQuestionWord" class="text-2xl font-extrabold text-[#1E1E23]">적응하다</h3>
+                <button type="button" onclick="speakKorean(currentQuizItem.korean, 1.0)" class="p-1.5 rounded-lg bg-white text-naver text-xs shadow-2xs">🔊</button>
+              </div>
+            </div>
+
+            <div id="quizOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <!-- Options rendered via JS -->
+            </div>
+
+            <div id="quizFeedbackBox" class="hidden p-3.5 rounded-2xl text-xs font-medium"></div>
+
+            <div class="flex justify-end">
+              <button type="button" onclick="loadNextQuizQuestion()" class="px-4 py-2.5 rounded-xl bg-naver bg-naver-hover text-white text-xs font-bold transition">
+                পরবর্তী প্রশ্ন →
+              </button>
+            </div>
+          </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-          <div>
-            <label class="block text-[11px] font-bold text-gray-500 mb-1">성명 (Name)</label>
-            <input type="text" placeholder="영문 이름 입력" class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:border-[#03c75a]" />
+      </section>
+
+      <!-- ----------------------------------------------------------------- -->
+      <!-- SECTION D: 원고지 ১০০자 (100-CELL MANUSCRIPT WRITING GRID)         -->
+      <!-- ----------------------------------------------------------------- -->
+      <section id="sec-wonguji" class="scroll-mt-36">
+        <div class="bg-white border border-gray-200 rounded-3xl p-5 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-[#1E1E23]">원고지 ১০০자 অনুশীলন</h2>
+              <p class="text-xs text-gray-500">কোরিয়ান রচনা লেখার ১০×১০ (১০০ ঘর) প্র্যাকটিস শিট</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="wongujiCounter" class="px-3 py-1 rounded-full bg-naver-soft text-naver text-xs font-bold">0 / 100자</span>
+            </div>
           </div>
-          <div>
-            <label class="block text-[11px] font-bold text-gray-500 mb-1">국적 (Nationality)</label>
-            <input type="text" placeholder="국적 입력" class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:border-[#03c75a]" />
+
+          <!-- Sample Prompt with Korean + Bangla -->
+          <div class="p-3.5 rounded-2xl bg-[#F5F6F8] space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-naver">অনুশীলন বিষয় (쓰기 주제)</span>
+              <button type="button" onclick="insertSampleWonguji()" class="text-[11px] font-semibold text-gray-600 underline hover:text-naver">নমুনা উত্তর বসান</button>
+            </div>
+            <p class="text-xs font-bold text-[#1E1E23]">한국 생활에 적응하기 위해 어떤 노력을 하고 있습니까?</p>
+            <p class="text-[11px] text-gray-500">কোরিয়ার জীবনে মানিয়ে নেওয়ার জন্য আপনি কী ধরনের চেষ্টা করছেন? (১০০ অক্ষরের মধ্যে লিখুন)</p>
           </div>
-          <div>
-            <label class="block text-[11px] font-bold text-gray-500 mb-1">생년월일 (Birth Date)</label>
-            <input type="text" placeholder="YYYY.MM.DD" class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:border-[#03c75a]" />
+
+          <!-- Input Area for Typing/Pasting into Wonguji -->
+          <div class="space-y-2">
+            <textarea
+              id="wongujiInput"
+              rows="2"
+              maxlength="100"
+              oninput="renderWongujiGrid()"
+              placeholder="এখানে কোরিয়ান বাক্য লিখুন (প্রথম ঘর খালি রাখতে চাইলে শুরুতে একটি Space দিন)..."
+              class="w-full p-3 rounded-2xl border border-gray-200 focus:border-naver focus:outline-none text-sm font-medium"
+            ></textarea>
+            <div class="flex items-center justify-end gap-2">
+              <button type="button" onclick="copyWongujiText()" class="px-3 py-1.5 rounded-xl bg-[#F5F6F8] hover:bg-gray-200 text-xs font-semibold text-gray-700 transition">কপি করুন</button>
+              <button type="button" onclick="clearWonguji()" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-xs font-semibold text-red-600 transition">সব মুছুন</button>
+            </div>
           </div>
-          <div>
-            <label class="block text-[11px] font-bold text-gray-500 mb-1">연락처 (Phone)</label>
-            <input type="text" placeholder="010-0000-0000" class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:border-[#03c75a]" />
+
+          <!-- 10x10 (100 Cells) Visual Wonguji Grid -->
+          <div id="wongujiGridContainer" class="wonguji-grid rounded-lg overflow-hidden shadow-2xs">
+            <!-- 100 cells rendered via JS -->
           </div>
-          <div class="sm:col-span-2">
-            <label class="block text-[11px] font-bold text-gray-500 mb-1">주소 (Address)</label>
-            <input type="text" placeholder="주소를 입력하세요" class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:border-[#03c75a]" />
+        </div>
+      </section>
+
+      <!-- ----------------------------------------------------------------- -->
+      <!-- SECTION E: BLANK GENERAL APPLICATION FORM PRACTICE (আবেদন ফরম)    -->
+      <!-- ----------------------------------------------------------------- -->
+      <section id="sec-form" class="scroll-mt-36">
+        <div class="bg-white border border-gray-200 rounded-3xl p-5 shadow-xs space-y-4">
+          <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-[#1E1E23]">সাধারণ আবেদন ফরম অনুশীলন (신청서 연습)</h2>
+              <p class="text-xs text-gray-500">কোরিয়ান প্রশাসনিক ফরম পূরণের জন্য সম্পূর্ণ খালি অনুশীলন ফরম</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-gray-100 text-gray-600 text-[11px] font-semibold">Blank Form</span>
           </div>
+
+          <form id="practiceApplicationForm" onsubmit="handlePracticeFormSubmit(event)" class="space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">성명 <span class="font-normal text-gray-400">(পূর্ণ নাম - ইংরেজি/কোরিয়ান)</span></label>
+                <input type="text" placeholder="উদাহরণ: HONG GILDONG" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F6F8] border border-gray-200 focus:bg-white focus:border-naver focus:outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">생년월일 <span class="font-normal text-gray-400">(জন্ম তারিখ YYYY.MM.DD)</span></label>
+                <input type="text" placeholder="উদাহরণ: 1995.05.15" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F6F8] border border-gray-200 focus:bg-white focus:border-naver focus:outline-none text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">국적 <span class="font-normal text-gray-400">(জাতীয়তা)</span></label>
+                <input type="text" placeholder="উদাহরণ: 방글라데시 (Bangladesh)" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F6F8] border border-gray-200 focus:bg-white focus:border-naver focus:outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">연락처 <span class="font-normal text-gray-400">(মোবাইল নম্বর)</span></label>
+                <input type="tel" placeholder="উদাহরণ: 010-0000-0000" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F6F8] border border-gray-200 focus:bg-white focus:border-naver focus:outline-none text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">체류지 주소 <span class="font-normal text-gray-400">(বর্তমান ঠিকানা)</span></label>
+              <input type="text" placeholder="উদাহরণ: 충청남도 아산시 ..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F6F8] border border-gray-200 focus:bg-white focus:border-naver focus:outline-none text-sm" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">신청 구분 <span class="font-normal text-gray-400">(আবেদনের ধরন)</span></label>
+                <select class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F6F8] border border-gray-200 focus:bg-white focus:border-naver focus:outline-none text-sm">
+                  <option value="">নির্বাচন করুন (선택하세요)</option>
+                  <option value="extension">체류기간 연장 (ভিসার মেয়াদ বৃদ্ধি)</option>
+                  <option value="change">체류자격 변경 (ভিসা পরিবর্তন)</option>
+                  <option value="kiip">사회통합프로그램 신청 (KIIP আবেদন)</option>
+                  <option value="other">기타 민원 신청 (অন্যান্য আবেদন)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">희망 일자 <span class="font-normal text-gray-400">(আবেদনের তারিখ)</span></label>
+                <input type="date" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F6F8] border border-gray-200 focus:bg-white focus:border-naver focus:outline-none text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">신청 사유 <span class="font-normal text-gray-400">(আবেদনের কারণ - কোরিয়ান ভাষায় লিখুন)</span></label>
+              <textarea rows="2" placeholder="উদাহরণ: 성실하게 근무하며 한국 사회에 잘 적응하고 있어 체류기간 연장을 신청합니다." class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F6F8] border border-gray-200 focus:bg-white focus:border-naver focus:outline-none text-sm"></textarea>
+            </div>
+
+            <div id="formFeedbackBanner" class="hidden p-3 rounded-2xl bg-naver-soft text-green-800 text-xs font-semibold"></div>
+
+            <div class="flex items-center justify-end gap-2 pt-1">
+              <button type="button" onclick="resetPracticeForm()" class="px-4 py-2.5 rounded-xl bg-[#F5F6F8] hover:bg-gray-200 text-xs font-semibold text-gray-700 transition">রিসেট করুন</button>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-naver bg-naver-hover text-white text-xs font-bold shadow-xs transition">অনুশীলন যাচাই করুন</button>
+            </div>
+          </form>
         </div>
       </section>
 
     </main>
   </div>
 
-  <!-- Add Word Modal -->
-  <div id="word-modal" class="fixed inset-0 z-50 hidden bg-black/50 items-center justify-center p-4">
-    <div class="w-full max-w-md bg-white rounded-2xl p-5 shadow-2xl space-y-3.5">
-      <div class="flex items-center justify-between border-b border-gray-100 pb-2.5">
-        <h3 class="text-sm font-black text-gray-900">단어 추가</h3>
-        <button onclick="closeWordModal()" class="text-gray-400 text-base cursor-pointer">✕</button>
+  <!-- ===================================================================== -->
+  <!-- PIN CHANGE MODAL (CLEAN INLINE DIALOG, NO BROWSER ALERT/PROMPT)       -->
+  <!-- ===================================================================== -->
+  <div id="pinChangeModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xs w-full p-6 shadow-2xl border border-gray-100 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-[#1E1E23]">নতুন PIN সেট করুন</h3>
+        <button type="button" onclick="closePinChangeModal()" class="text-gray-400 hover:text-gray-600 text-sm">✕</button>
       </div>
-      <input id="add-kr" type="text" placeholder="한국어 단어" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#03c75a]" />
-      <input id="add-bn" type="text" placeholder="বাংলা অর্থ" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm bn focus:outline-none focus:border-[#03c75a]" />
-      <input id="add-ex" type="text" placeholder="예문" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#03c75a]" />
-      <div class="flex justify-end gap-2 pt-1">
-        <button onclick="closeWordModal()" class="px-4 py-2 rounded-xl bg-gray-100 text-xs font-bold text-gray-700 cursor-pointer">취소</button>
-        <button onclick="saveWord()" class="px-4 py-2 rounded-xl bg-[#03c75a] text-white text-xs font-bold cursor-pointer">저장</button>
+      <p class="text-xs text-gray-500">৪ থেকে ৬ সংখ্যার নতুন PIN কোড লিখুন:</p>
+      <input id="newPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••" class="w-full text-center tracking-[0.5em] text-xl font-bold py-3 rounded-2xl bg-[#F5F6F8] border border-gray-200 focus:border-naver focus:outline-none" />
+      <p id="pinModalError" class="text-xs text-red-500 min-h-[16px]"></p>
+      <div class="flex gap-2">
+        <button type="button" onclick="closePinChangeModal()" class="flex-1 py-2.5 rounded-xl bg-[#F5F6F8] text-xs font-semibold text-gray-700">বাতিল</button>
+        <button type="button" onclick="saveNewPinFromModal()" class="flex-1 py-2.5 rounded-xl bg-naver text-white text-xs font-bold">সংরক্ষণ</button>
       </div>
     </div>
   </div>
 
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT (SECURITY, JAMO ENGINE, DICTIONARY, AI, DATA)  -->
+  <!-- ===================================================================== -->
   <script>
-    const STORE = {
-      pin: 'onepage_kr_pin_v1',
-      bio: 'onepage_kr_bio_v1',
-      words: 'onepage_kr_words_v1',
-      unlocked: 'onepage_kr_unlocked_v1'
+    // =========================================================================
+    // 1. SECURITY GATE: PIN & BIOMETRIC (WEBAUTHN PASSKEY) AUTHENTICATION
+    // =========================================================================
+    const STORAGE_KEYS = {
+      PIN: 's_dict_app_pin_v1',
+      PASSKEY_ID: 's_dict_passkey_id_v1',
+      SAVED_WORDS: 's_dict_saved_words_v1'
     };
 
-    const DEFAULT_WORDS = [
-      { kr: "적응하다", bn: "মানিয়ে নেওয়া / খাপ খাওয়ানো", ex: "새로운 환경에 잘 적응하다." },
-      { kr: "향상되다", bn: "উন্নত হওয়া / বৃদ্ধি পাওয়া", ex: "한국어 실력이 많이 향상되었다." },
-      { kr: "수요", bn: "চাহিদা", ex: "소형 주택의 수요가 늘었다." },
-      { kr: "승진", bn: "পদোন্নতি", ex: "열심히 일해서 승진했다." },
-      { kr: "긍정적이다", bn: "ইতিবাচক হওয়া", ex: "매사에 긍정적인 태도를 갖다." },
-      { kr: "사업", bn: "ব্যবসা / উদ্যোগ", ex: "새로운 사업을 시작하다." },
-      { kr: "수익", bn: "আয় / মুনাফা", ex: "회사 수익이 크게 증가했다." },
-      { kr: "회상", bn: "স্মৃতিচারণ", ex: "어린 시절을 회상하다." },
-      { kr: "체험 수기", bn: "অভিজ্ঞতার বিবরণ", ex: "생활 체험 수기를 쓰다." },
-      { kr: "번역자", bn: "অনুবাদক", ex: "전문 번역자로 활동하다." },
-      { kr: "읽다", bn: "পড়া", ex: "매일 책을 읽다." },
-      { kr: "없다", bn: "না থাকা", ex: "오늘은 시간이 없다." }
-    ];
+    let enteredPin = '';
+    let isFirstTimeSetup = !localStorage.getItem(STORAGE_KEYS.PIN);
 
-    const CHO = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
-    const JUNG = ["ㅏ","ㅐ","ㅑ","ㅒ","ㅓ","ㅔ","ㅕ","ㅖ","ㅗ","ㅘ","ㅙ","ㅚ","ㅛ","ㅜ","ㅝ","ㅞ","ㅟ","ㅠ","ㅡ","ㅢ","ㅣ"];
-    const JONG = ["","ㄱ","ㄲ","ㄳ","ㄴ","ㄵ","ㄶ","ㄷ","ㄹ","ㄺ","ㄻ","ㄼ","ㄽ","ㄾ","ㄿ","ㅀ","ㅁ","ㅂ","ㅄ","ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
-    const DOUBLE_JONG = {
-      "ㄳ": "ㄱ+ㅅ", "ㄵ": "ㄴ+ㅈ", "ㄶ": "ㄴ+ㅎ", "ㄺ": "ㄹ+ㄱ",
-      "ㄻ": "ㄹ+ㅁ", "ㄼ": "ㄹ+ㅂ", "ㄽ": "ㄹ+ㅅ", "ㄾ": "ㄹ+ㅌ",
-      "ㄿ": "ㄹ+ㅍ", "ㅀ": "ㄹ+ㅎ", "ㅄ": "ㅂ+ㅅ"
-    };
+    function initLockScreen() {
+      const savedPin = localStorage.getItem(STORAGE_KEYS.PIN);
+      isFirstTimeSetup = !savedPin;
 
-    let score = 0;
-    let currentQuiz = null;
+      const setupBanner = document.getElementById('pinSetupBanner');
+      const submitBtn = document.getElementById('pinSubmitBtn');
+      const subtitle = document.getElementById('lockSubtitle');
 
-    function toast(msg) {
-      const box = document.getElementById("toast");
-      document.getElementById("toast-msg").textContent = msg;
-      box.classList.remove("hidden");
-      box.classList.add("flex");
-      clearTimeout(window.__t);
-      window.__t = setTimeout(() => {
-        box.classList.add("hidden");
-        box.classList.remove("flex");
-      }, 2000);
-    }
-
-    async function hashPin(str) {
-      const buf = new TextEncoder().encode(str);
-      const digest = await crypto.subtle.digest("SHA-256", buf);
-      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
-    }
-
-    function setupLockState() {
-      const exists = Boolean(localStorage.getItem(STORE.pin));
-      document.getElementById("pin-setup").classList.toggle("hidden", exists);
-      document.getElementById("pin-unlock").classList.toggle("hidden", !exists);
-    }
-
-    async function createPin() {
-      const p1 = document.getElementById("setup-pin-1").value.trim();
-      const p2 = document.getElementById("setup-pin-2").value.trim();
-      if (p1.length < 4) {
-        toast("4자리 이상 입력하세요");
-        return;
-      }
-      if (p1 !== p2) {
-        toast("PIN이 일치하지 않습니다");
-        return;
-      }
-      localStorage.setItem(STORE.pin, await hashPin(p1));
-      sessionStorage.setItem(STORE.unlocked, "1");
-      unlockScreen();
-    }
-
-    async function verifyPin() {
-      const input = document.getElementById("unlock-pin").value.trim();
-      const saved = localStorage.getItem(STORE.pin);
-      if (!saved) {
-        setupLockState();
-        return;
-      }
-      if (await hashPin(input) === saved) {
-        document.getElementById("unlock-pin").value = "";
-        sessionStorage.setItem(STORE.unlocked, "1");
-        unlockScreen();
+      if (isFirstTimeSetup) {
+        setupBanner.classList.remove('hidden');
+        submitBtn.textContent = 'নতুন PIN সেট করে প্রবেশ করুন';
+        subtitle.textContent = 'প্রথমবার সেটআপ · ৪-৬ সংখ্যার PIN দিন';
       } else {
-        toast("PIN이 틀렸습니다");
+        setupBanner.classList.add('hidden');
+        submitBtn.textContent = 'আনলক করুন';
+        subtitle.textContent = 'নিরাপদ প্রবেশদ্বার · PIN অথবা ফিঙ্গারপ্রিন্ট দিন';
+      }
+
+      renderPinDots();
+      checkBiometricAvailability();
+    }
+
+    function renderPinDots() {
+      const container = document.getElementById('pinDotsContainer');
+      const targetLen = Math.max(4, enteredPin.length);
+      let html = '';
+      for (let i = 0; i < Math.min(6, targetLen); i++) {
+        const filled = i < enteredPin.length;
+        html += `<span class="w-3.5 h-3.5 rounded-full transition-all duration-150 ${filled ? 'bg-naver scale-110' : 'bg-gray-200'}"></span>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function pressPinKey(digit) {
+      if (enteredPin.length >= 6) return;
+      enteredPin += digit;
+      document.getElementById('lockMessage').textContent = '';
+      renderPinDots();
+
+      // Auto-unlock if existing PIN matches exact length
+      const savedPin = localStorage.getItem(STORAGE_KEYS.PIN);
+      if (!isFirstTimeSetup && savedPin && enteredPin === savedPin) {
+        setTimeout(() => unlockApplication(), 120);
       }
     }
 
-    async function registerBiometric() {
-      if (!window.PublicKeyCredential || !navigator.credentials) {
-        toast("생체인증을 지원하지 않습니다");
+    function backspacePinKey() {
+      enteredPin = enteredPin.slice(0, -1);
+      renderPinDots();
+    }
+
+    function clearPinInput() {
+      enteredPin = '';
+      document.getElementById('lockMessage').textContent = '';
+      renderPinDots();
+    }
+
+    function submitPin() {
+      const msgEl = document.getElementById('lockMessage');
+      const dotsEl = document.getElementById('pinDotsContainer');
+
+      if (enteredPin.length < 4 || enteredPin.length > 6) {
+        msgEl.textContent = 'দয়া করে ৪ থেকে ৬ সংখ্যার PIN দিন।';
+        dotsEl.classList.add('animate-shake');
+        setTimeout(() => dotsEl.classList.remove('animate-shake'), 400);
+        return;
+      }
+
+      if (isFirstTimeSetup) {
+        localStorage.setItem(STORAGE_KEYS.PIN, enteredPin);
+        isFirstTimeSetup = false;
+        unlockApplication();
+      } else {
+        const savedPin = localStorage.getItem(STORAGE_KEYS.PIN);
+        if (enteredPin === savedPin) {
+          unlockApplication();
+        } else {
+          msgEl.textContent = 'ভুল PIN কোড! আবার চেষ্টা করুন।';
+          dotsEl.classList.add('animate-shake');
+          setTimeout(() => dotsEl.classList.remove('animate-shake'), 400);
+          enteredPin = '';
+          renderPinDots();
+        }
+      }
+    }
+
+    async function checkBiometricAvailability() {
+      const statusEl = document.getElementById('biometricStatus');
+      const btnText = document.getElementById('biometricBtnText');
+      if (!window.PublicKeyCredential) {
+        statusEl.textContent = 'এই ব্রাউজারে বায়োমেট্রিক সমর্থিত নয়, PIN ব্যবহার করুন।';
         return;
       }
       try {
-        const cred = await navigator.credentials.create({
-          publicKey: {
-            challenge: crypto.getRandomValues(new Uint8Array(32)),
-            rp: { name: "Korean Dictionary" },
-            user: { id: crypto.getRandomValues(new Uint8Array(16)), name: "user@local", displayName: "User" },
-            pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
-            authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required" },
-            timeout: 60000
-          }
-        });
-        if (cred && cred.rawId) {
-          localStorage.setItem(STORE.bio, btoa(String.fromCharCode(...new Uint8Array(cred.rawId))));
-          toast("지문이 등록되었습니다");
+        const available = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+        const hasCredential = !!localStorage.getItem(STORAGE_KEYS.PASSKEY_ID);
+        if (available) {
+          btnText.textContent = hasCredential ? 'ফিঙ্গারপ্রিন্ট / Face ID দিয়ে খুলুন' : 'ফিঙ্গারপ্রিন্ট / Passkey নিবন্ধন ও আনলক';
+          statusEl.textContent = 'ডিভাইস বায়োমেট্রিক প্রস্তুত আছে';
+        } else {
+          statusEl.textContent = 'বায়োমেট্রিক সেন্সর পাওয়া যায়নি · PIN ব্যবহার করুন';
         }
       } catch (e) {
-        toast("등록이 취소되었습니다");
+        statusEl.textContent = 'PIN কোডের মাধ্যমে নিরাপদ আনলক সক্রিয়';
       }
     }
 
-    async function unlockBiometric() {
-      const savedId = localStorage.getItem(STORE.bio);
-      if (!savedId) {
-        toast("먼저 + 지문 등록을 하세요");
+    async function handleBiometricUnlock() {
+      const msgEl = document.getElementById('lockMessage');
+      if (!window.PublicKeyCredential) {
+        msgEl.textContent = 'এই ডিভাইসে বায়োমেট্রিক নেই, PIN ব্যবহার করুন।';
         return;
       }
+
       try {
-        const rawId = Uint8Array.from(atob(savedId), c => c.charCodeAt(0));
-        const res = await navigator.credentials.get({
-          publicKey: {
-            challenge: crypto.getRandomValues(new Uint8Array(32)),
-            allowCredentials: [{ type: "public-key", id: rawId, transports: ["internal"] }],
-            userVerification: "required",
-            timeout: 60000
+        const challenge = new Uint8Array(32);
+        window.crypto.getRandomValues(challenge);
+        const existingCredId = localStorage.getItem(STORAGE_KEYS.PASSKEY_ID);
+
+        if (!existingCredId) {
+          // Register new local WebAuthn Passkey
+          const userId = new Uint8Array(16);
+          window.crypto.getRandomValues(userId);
+          const credential = await navigator.credentials.create({
+            publicKey: {
+              challenge,
+              rp: { name: 'S Korean Dictionary' },
+              user: { id: userId, name: 'learner@s-dict.local', displayName: 'Dictionary Learner' },
+              pubKeyCredParams: [{ alg: -7, type: 'public-key' }, { alg: -257, type: 'public-key' }],
+              authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
+              timeout: 60000
+            }
+          });
+          if (credential && credential.rawId) {
+            const b64Id = btoa(String.fromCharCode(...new Uint8Array(credential.rawId)));
+            localStorage.setItem(STORAGE_KEYS.PASSKEY_ID, b64Id);
+            if (!localStorage.getItem(STORAGE_KEYS.PIN)) {
+              localStorage.setItem(STORAGE_KEYS.PIN, '1234');
+            }
+            unlockApplication();
           }
-        });
-        if (res) {
-          sessionStorage.setItem(STORE.unlocked, "1");
-          unlockScreen();
+        } else {
+          // Verify existing Passkey
+          const rawId = Uint8Array.from(atob(existingCredId), c => c.charCodeAt(0));
+          const assertion = await navigator.credentials.get({
+            publicKey: {
+              challenge,
+              allowCredentials: [{ id: rawId, type: 'public-key' }],
+              userVerification: 'required',
+              timeout: 60000
+            }
+          });
+          if (assertion) {
+            unlockApplication();
+          }
         }
-      } catch (e) {
-        toast("생체인증에 실패했습니다");
+      } catch (err) {
+        msgEl.textContent = 'বায়োমেট্রিক সম্পন্ন হয়নি (iFrame/ডিভাইস সীমাবদ্ধতা)। PIN দিয়ে খুলুন।';
       }
     }
 
-    function lockNow() {
-      sessionStorage.removeItem(STORE.unlocked);
-      document.getElementById("main-content").classList.add("hidden");
-      document.getElementById("lock-overlay").classList.remove("hidden");
-      setupLockState();
+    function unlockApplication() {
+      enteredPin = '';
+      renderPinDots();
+      document.getElementById('lockScreen').classList.add('hidden');
+      document.getElementById('mainApp').classList.remove('hidden');
     }
 
-    function unlockScreen() {
-      document.getElementById("lock-overlay").classList.add("hidden");
-      document.getElementById("main-content").classList.remove("hidden");
-      renderAll();
+    function lockAppNow() {
+      enteredPin = '';
+      document.getElementById('lockMessage').textContent = '';
+      document.getElementById('mainApp').classList.add('hidden');
+      document.getElementById('lockScreen').classList.remove('hidden');
+      initLockScreen();
     }
 
-    function getWords() {
-      let custom = [];
-      try {
-        custom = JSON.parse(localStorage.getItem(STORE.words) || "[]");
-      } catch (e) {
-        custom = [];
+    function openPinChangeModal() {
+      document.getElementById('newPinInput').value = '';
+      document.getElementById('pinModalError').textContent = '';
+      document.getElementById('pinChangeModal').classList.remove('hidden');
+    }
+
+    function closePinChangeModal() {
+      document.getElementById('pinChangeModal').classList.add('hidden');
+    }
+
+    function saveNewPinFromModal() {
+      const val = document.getElementById('newPinInput').value.trim();
+      const errEl = document.getElementById('pinModalError');
+      if (!/^\d{4,6}$/.test(val)) {
+        errEl.textContent = 'শুধুমাত্র ৪ থেকে ৬ সংখ্যার নম্বর দিন।';
+        return;
       }
-      return [...custom, ...DEFAULT_WORDS];
+      localStorage.setItem(STORAGE_KEYS.PIN, val);
+      closePinChangeModal();
+      showToastNotification('নতুন PIN সফলভাবে সংরক্ষিত হয়েছে!');
     }
 
-    function getTarget() {
-      return document.getElementById("search-box").value.trim() || "적응하다";
-    }
+    // =========================================================================
+    // 2. MATHEMATICAL HANGUL JAMO DECOMPOSITION ENGINE (초성 · 중성 · 종성/겹받침)
+    // =========================================================================
+    const CHOSEONG = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+    const JUNGSEONG = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
+    const JONGSEONG = ['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
 
-    function decomposeText(str) {
-      const chars = Array.from(str);
-      const parts = [];
-      const stream = [];
+    const DOUBLE_BATCHIM_MAP = {
+      'ㄳ': 'ㄱ + ㅅ',
+      'ㄵ': 'ㄴ + ㅈ',
+      'ㄶ': 'ㄴ + ㅎ',
+      'ㄺ': 'ㄹ + ㄱ',
+      'ㄻ': 'ㄹ + ㅁ',
+      'ㄼ': 'ㄹ + ㅂ',
+      'ㄽ': 'ㄹ + ㅅ',
+      'ㄾ': 'ㄹ + ㅌ',
+      'ㄿ': 'ㄹ + ㅍ',
+      'ㅀ': 'ㄹ + ㅎ',
+      'ㅄ': 'ㅂ + ㅅ'
+    };
 
-      chars.forEach((ch) => {
+    function decomposeKoreanText(text) {
+      const chars = Array.from(text || '');
+      const result = [];
+
+      for (const ch of chars) {
         const code = ch.charCodeAt(0);
         if (code >= 0xAC00 && code <= 0xD7A3) {
-          const idx = code - 0xAC00;
-          const cho = CHO[Math.floor(idx / 588)];
-          const jung = JUNG[Math.floor((idx % 588) / 28)];
-          const jong = JONG[idx % 28];
-          parts.push({
-            ch,
-            ok: true,
+          const syllableIndex = code - 0xAC00;
+          const choIdx = Math.floor(syllableIndex / (21 * 28));
+          const jungIdx = Math.floor((syllableIndex % (21 * 28)) / 28);
+          const jongIdx = syllableIndex % 28;
+
+          const cho = CHOSEONG[choIdx];
+          const jung = JUNGSEONG[jungIdx];
+          const jong = JONGSEONG[jongIdx];
+          const doubleSplit = DOUBLE_BATCHIM_MAP[jong] || null;
+
+          result.push({
+            char: ch,
+            isHangul: true,
             cho,
             jung,
-            jong: jong ? (DOUBLE_JONG[jong] ? `${jong} (${DOUBLE_JONG[jong]})` : jong) : "없음"
+            jong: jong || '없음',
+            hasJong: !!jong,
+            doubleSplit
           });
-          stream.push(cho + jung + jong);
-        } else {
-          parts.push({ ch, ok: false });
-          stream.push(ch);
+        } else if (ch.trim() !== '') {
+          result.push({ char: ch, isHangul: false });
         }
-      });
-
-      return { parts, stream: stream.join(" · ") };
-    }
-
-    function renderDecomposer() {
-      const w = getTarget();
-      const { parts, stream } = decomposeText(w);
-      document.getElementById("target-word-label").textContent = w;
-      document.getElementById("target-jamo-label").textContent = stream;
-      document.getElementById("naver-link").href = `https://dict.naver.com/kodict/#/search?query=${encodeURIComponent(w)}`;
-
-      const grid = document.getElementById("jamo-cards");
-      grid.innerHTML = "";
-
-      parts.forEach((p) => {
-        const card = document.createElement("div");
-        card.className = "p-3 rounded-xl border border-gray-200 bg-[#fcfcfd] space-y-2";
-        if (!p.ok) {
-          card.innerHTML = `<div class="text-xl font-black text-gray-800">${esc(p.ch)}</div><div class="text-[11px] text-gray-400">문자</div>`;
-        } else {
-          card.innerHTML = `
-            <div class="flex items-center justify-between">
-              <span class="text-2xl font-black text-gray-900">${esc(p.ch)}</span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-[#029e47]">음절</span>
-            </div>
-            <div class="grid grid-cols-3 gap-1 text-center text-xs">
-              <div class="p-1.5 rounded-lg bg-white border border-gray-100">
-                <div class="text-[10px] text-gray-400">초성</div>
-                <div class="font-bold text-gray-900">${esc(p.cho)}</div>
-              </div>
-              <div class="p-1.5 rounded-lg bg-white border border-gray-100">
-                <div class="text-[10px] text-gray-400">중성</div>
-                <div class="font-bold text-blue-700">${esc(p.jung)}</div>
-              </div>
-              <div class="p-1.5 rounded-lg bg-white border border-gray-100">
-                <div class="text-[10px] text-gray-400">종성</div>
-                <div class="font-bold text-[#029e47]">${esc(p.jong)}</div>
-              </div>
-            </div>
-          `;
-        }
-        grid.appendChild(card);
-      });
-    }
-
-    function renderOffline() {
-      const q = document.getElementById("search-box").value.trim().toLowerCase();
-      const all = getWords();
-      document.getElementById("dict-count").textContent = all.length;
-
-      const list = all.filter(item =>
-        !q || item.kr.toLowerCase().includes(q) || item.bn.toLowerCase().includes(q) || item.ex.toLowerCase().includes(q)
-      );
-
-      const box = document.getElementById("offline-items");
-      box.innerHTML = "";
-
-      list.forEach((item) => {
-        const { stream } = decomposeText(item.kr);
-        const row = document.createElement("div");
-        row.className = "py-3 flex items-start justify-between gap-3";
-        row.innerHTML = `
-          <div class="space-y-0.5">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="text-base font-black text-gray-900">${esc(item.kr)}</span>
-              <span class="text-xs font-mono font-bold text-[#029e47]">[${esc(stream)}]</span>
-            </div>
-            <div class="text-xs sm:text-[13px] font-bold text-gray-800 bn">${esc(item.bn)}</div>
-            <div class="text-xs text-gray-500">${esc(item.ex)}</div>
-          </div>
-          <div class="flex gap-1.5 shrink-0">
-            <button type="button" class="btn-pick px-2.5 py-1.5 rounded-lg bg-emerald-50 text-xs font-bold text-[#029e47] cursor-pointer">분해</button>
-            <button type="button" class="btn-tts px-2.5 py-1.5 rounded-lg border border-gray-200 text-xs font-bold text-gray-700 cursor-pointer">🔊</button>
-          </div>
-        `;
-        row.querySelector(".btn-pick").addEventListener("click", () => setWord(item.kr));
-        row.querySelector(".btn-tts").addEventListener("click", () => speakWord(item.kr));
-        box.appendChild(row);
-      });
-    }
-
-    async function runOnlineSearch() {
-      const term = getTarget();
-      renderDecomposer();
-      renderOffline();
-
-      const status = document.getElementById("online-status");
-      const out = document.getElementById("online-items");
-      out.innerHTML = "";
-      status.textContent = `"${term}" 검색 중...`;
-
-      try {
-        const res = await fetch(`https://ko.wiktionary.org/w/api.php?action=query&prop=extracts&explaintext=1&format=json&origin=*&titles=${encodeURIComponent(term)}`);
-        const data = await res.json();
-        const pages = data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
-        const page = pages.find(p => !p.missing && p.extract);
-
-        if (!page) {
-          status.innerHTML = `<strong>${esc(term)}</strong> অনলাইন সারাংশে পাওয়া যায়নি। <strong>네이버 사전 ↗</strong> লিংকে দেখুন।`;
-          return;
-        }
-
-        const lines = page.extract.split("\n").map(l => l.trim()).filter(l => l && !l.startsWith("=")).slice(0, 4);
-        status.innerHTML = `<strong>${esc(page.title)}</strong> 온라인 사전 결과:`;
-        lines.forEach((line) => {
-          const d = document.createElement("div");
-          d.className = "p-3 rounded-xl bg-gray-50 border border-gray-200 text-xs sm:text-[13px] text-gray-800 leading-relaxed";
-          d.textContent = line;
-          out.appendChild(d);
-        });
-      } catch (e) {
-        status.textContent = "অফলাইন মোড সক্রিয়—অফলাইন ডিকশনারি ও শব্দ ভাঙার টুল কাজ করছে।";
       }
+      return result;
     }
 
-    function newQuiz() {
-      const words = getWords();
-      const target = words[Math.floor(Math.random() * words.length)];
-      currentQuiz = target;
-      document.getElementById("quiz-question-word").textContent = target.kr;
-      document.getElementById("quiz-result").textContent = "";
+    function renderJamoBreakdown(koreanText) {
+      const container = document.getElementById('jamoBreakdownContainer');
+      const items = decomposeKoreanText(koreanText);
 
-      const distractors = words.filter(w => w.kr !== target.kr).sort(() => Math.random() - 0.5).slice(0, 3);
-      const choices = [target, ...distractors].sort(() => Math.random() - 0.5);
-      const wrap = document.getElementById("quiz-options");
-      wrap.innerHTML = "";
-
-      choices.forEach((opt) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "p-3 rounded-xl border border-gray-200 hover:bg-gray-50 text-left text-xs sm:text-sm font-bold text-gray-800 bn cursor-pointer";
-        b.textContent = opt.bn;
-        b.addEventListener("click", () => {
-          const resEl = document.getElementById("quiz-result");
-          if (opt.kr === currentQuiz.kr) {
-            score += 1;
-            document.getElementById("quiz-score").textContent = `점수: ${score}`;
-            resEl.className = "text-xs font-bold text-[#029e47] bn";
-            resEl.textContent = "সঠিক উত্তর!";
-          } else {
-            resEl.className = "text-xs font-bold text-rose-600 bn";
-            resEl.textContent = `ভুল হয়েছে — সঠিক অর্থ: ${currentQuiz.bn}`;
-          }
-        });
-        wrap.appendChild(b);
-      });
-    }
-
-    function renderWon() {
-      const raw = (document.getElementById("won-textarea").value || "").replace(/\r?\n/g, " ").slice(0, 99);
-      const chars = Array.from(raw);
-      document.getElementById("won-counter").textContent = `${chars.length} / 99`;
-      const grid = document.getElementById("won-grid");
-      grid.innerHTML = "";
-      for (let i = 0; i < 100; i++) {
-        const cell = document.createElement("div");
-        cell.className = "w-7 h-7 border border-red-300 rounded flex items-center justify-center text-xs font-bold " +
-          (i === 0 ? "bg-red-50 text-red-400 text-[9px]" : "bg-white text-gray-900");
-        cell.textContent = i === 0 ? "공백" : (chars[i - 1] || "");
-        grid.appendChild(cell);
-      }
-    }
-
-    function onTypeSearch() {
-      renderDecomposer();
-      renderOffline();
-    }
-
-    function setWord(w) {
-      document.getElementById("search-box").value = w;
-      renderDecomposer();
-      renderOffline();
-    }
-
-    function clearSearch() {
-      document.getElementById("search-box").value = "";
-      renderDecomposer();
-      renderOffline();
-      document.getElementById("online-items").innerHTML = "";
-    }
-
-    function speakWord(text) {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = "ko-KR";
-      u.rate = 0.9;
-      window.speechSynthesis.speak(u);
-    }
-
-    function openWordModal() {
-      const m = document.getElementById("word-modal");
-      m.classList.remove("hidden");
-      m.classList.add("flex");
-    }
-
-    function closeWordModal() {
-      const m = document.getElementById("word-modal");
-      m.classList.add("hidden");
-      m.classList.remove("flex");
-    }
-
-    function saveWord() {
-      const kr = document.getElementById("add-kr").value.trim();
-      const bn = document.getElementById("add-bn").value.trim();
-      const ex = document.getElementById("add-ex").value.trim();
-      if (!kr || !bn) {
-        toast("단어와 বাংলা অর্থ 입력 필요");
+      if (items.length === 0) {
+        container.innerHTML = `<p class="text-xs text-gray-400">কোরিয়ান অক্ষর দিলে এখানে স্বয়ংক্রিয়ভাবে বর্ণ বিশ্লেষণ দেখাবে।</p>`;
         return;
       }
-      const list = JSON.parse(localStorage.getItem(STORE.words) || "[]");
-      list.unshift({ kr, bn, ex: ex || `${kr} 예문.` });
-      localStorage.setItem(STORE.words, JSON.stringify(list));
-      document.getElementById("add-kr").value = "";
-      document.getElementById("add-bn").value = "";
-      document.getElementById("add-ex").value = "";
-      closeWordModal();
-      renderOffline();
-      toast("저장됨");
+
+      container.innerHTML = items.map(item => {
+        if (!item.isHangul) {
+          return `<div class="px-3 py-2 rounded-2xl bg-[#F5F6F8] border border-gray-200 flex items-center justify-center font-bold text-gray-600">${item.char}</div>`;
+        }
+        return `
+          <div class="bg-[#F5F6F8] border border-gray-200/80 rounded-2xl p-2.5 min-w-[84px] text-center">
+            <div class="text-xl font-black text-[#1E1E23] mb-1.5">${item.char}</div>
+            <div class="space-y-1 text-[11px]">
+              <div class="flex items-center justify-between gap-2 px-1.5 py-0.5 rounded bg-white">
+                <span class="text-gray-400">초성</span>
+                <span class="font-bold text-blue-600">${item.cho}</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 px-1.5 py-0.5 rounded bg-white">
+                <span class="text-gray-400">중성</span>
+                <span class="font-bold text-naver">${item.jung}</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 px-1.5 py-0.5 rounded bg-white">
+                <span class="text-gray-400">종성</span>
+                <span class="font-bold ${item.hasJong ? 'text-orange-600' : 'text-gray-300'}">${item.jong}</span>
+              </div>
+              ${item.doubleSplit ? `<div class="px-1.5 py-0.5 rounded bg-orange-50 text-orange-700 font-bold text-[10px]">겹받침: ${item.doubleSplit}</div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
-    function renderAll() {
-      renderDecomposer();
-      renderOffline();
-      newQuiz();
-      renderWon();
-    }
-
-    function esc(s) {
-      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    }
-
-    (function init() {
-      if (sessionStorage.getItem(STORE.unlocked) === "1" && localStorage.getItem(STORE.pin)) {
-        unlockScreen();
-      } else {
-        setupLockState();
+    // =========================================================================
+    // 3. KOREAN TEXT-TO-SPEECH (WEB SPEECH API)
+    // =========================================================================
+    function speakKorean(text, rate = 1.0) {
+      if (!('speechSynthesis' in window)) {
+        showToastNotification('আপনার ব্রাউজারে ভয়েস প্লেব্যাক সমর্থিত নয়।');
+        return;
       }
-    })();
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'ko-KR';
+      utterance.rate = rate;
+
+      const voices = window.speechSynthesis.getVoices();
+      const koVoice = voices.find(v => v.lang.includes('ko'));
+      if (koVoice) utterance.voice = koVoice;
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // =========================================================================
+    // 4. CORE BUILT-IN BILINGUAL DICTIONARY & 16 BOOK CHAPTERS DATA
+    // =========================================================================
+    const CORE_DICTIONARY = [
+      {
+        korean: '적응하다',
+        roman: 'jeok-eung-ha-da',
+        pos: '동사 (ক্রিয়া)',
+        bangla: 'মানিয়ে নেওয়া, খাপ খাইয়ে নেওয়া, অভ্যস্ত হওয়া',
+        english: 'to adapt, to adjust, to get used to',
+        koreanDef: '새로운 환경이나 조건에 익숙해지다.',
+        examples: [
+          { ko: '한국 생활에 잘 적응하고 있어요.', bn: 'আমি কোরিয়ার জীবনের সাথে ভালোভাবে মানিয়ে নিচ্ছি।' },
+          { ko: '처음에는 음식이 매웠지만 이제는 적응했어요.', bn: 'প্রথমে খাবার ঝাল লাগত, কিন্তু এখন অভ্যস্ত হয়ে গেছি।' }
+        ]
+      },
+      {
+        korean: '읽다',
+        roman: 'ik-tta',
+        pos: '동사 (ক্রিয়া)',
+        bangla: 'পড়া, পাঠ করা',
+        english: 'to read',
+        koreanDef: '글을 보고 그 뜻을 이해하다.',
+        examples: [
+          { ko: '매일 아침 한국어 신문을 읽습니다.', bn: 'প্রতিদিন সকালে কোরিয়ান সংবাদপত্র পড়ি।' },
+          { ko: '이 책을 꼭 읽어 보세요.', bn: 'এই বইটি অবশ্যই পড়ে দেখুন।' }
+        ]
+      },
+      {
+        korean: '값어치',
+        roman: 'gap-eo-chi',
+        pos: '명사 (বিশেষ্য)',
+        bangla: 'মূল্য, দাম, মর্যাদা',
+        english: 'value, worth',
+        koreanDef: '사물이 지니고 있는 쓸모나 중요성.',
+        examples: [
+          { ko: '이 물건은 값어치가 매우 높습니다.', bn: 'এই জিনিসটির মূল্য অনেক বেশি।' },
+          { ko: '경험은 돈으로 살 수 없는 값어치가 있다.', bn: 'অভিজ্ঞতার এমন মূল্য আছে যা টাকা দিয়ে কেনা যায় না।' }
+        ]
+      },
+      {
+        korean: '대한민국',
+        roman: 'dae-han-min-guk',
+        pos: '명사 (বিশেষ্য)',
+        bangla: 'দক্ষিণ কোরিয়া (রিপাবলিক অফ কোরিয়া)',
+        english: 'Republic of Korea, South Korea',
+        koreanDef: '동아시아의 한반도 남부에 있는 민주 공화국.',
+        examples: [
+          { ko: '대한민국의 수도는 서울입니다.', bn: 'দক্ষিণ কোরিয়ার রাজধানী সিউল।' },
+          { ko: '대한민국은 경제와 문화가 빠르게 발전했습니다.', bn: 'দক্ষিণ কোরিয়ার অর্থনীতি ও সংস্কৃতি দ্রুত উন্নত হয়েছে।' }
+        ]
+      },
+      {
+        korean: '예절',
+        roman: 'ye-jeol',
+        pos: '명사 (বিশেষ্য)',
+        bangla: 'শিষ্টাচার, আদব-কায়দা, ভদ্রতা',
+        english: 'etiquette, manners, courtesy',
+        koreanDef: '사람으로서 마땅히 지켜야 할 예의와 범절.',
+        examples: [
+          { ko: '한국에서는 어른께 두 손으로 물건을 드리는 것이 예절입니다.', bn: 'কোরিয়ায় বড়দের দুই হাতে কোনো কিছু দেওয়া শিষ্টাচার।' },
+          { ko: '나라마다 식사 예절이 다릅니다.', bn: 'দেশভেদে খাওয়ার আদব-কায়দা ভিন্ন হয়।' }
+        ]
+      },
+      {
+        korean: '체류하다',
+        roman: 'che-ryu-ha-da',
+        pos: '동사 (ক্রিয়া)',
+        bangla: 'অবস্থান করা, বসবাস করা (বিদেশে থাকা)',
+        english: 'to stay, to reside',
+        koreanDef: '객지나 외국에 가서 머물러 살다.',
+        examples: [
+          { ko: '한국에 합법적으로 체류하려면 비자를 연장해야 합니다.', bn: 'কোরিয়ায় বৈধভাবে অবস্থান করতে হলে ভিসার মেয়াদ বাড়াতে হবে।' },
+          { ko: '체류 기간이 끝나기 전에 출입국관리사무소에 가세요.', bn: 'অবস্থানের মেয়াদ শেষ হওয়ার আগে ইমিগ্রেশন অফিসে যান।' }
+        ]
+      },
+      {
+        korean: '근로계약서',
+        roman: 'geun-lo-gye-yak-seo',
+        pos: '명사 (বিশেষ্য)',
+        bangla: 'শ্রম চুক্তিপত্র (কাজের চুক্তিনামা)',
+        english: 'employment contract, labor contract',
+        koreanDef: '근로자와 사용자가 임금과 근로 조건을 약속하고 작성하는 문서.',
+        examples: [
+          { ko: '일을 시작하기 전에 반드시 근로계약서를 작성해야 합니다.', bn: 'কাজ শুরু করার আগে অবশ্যই শ্রম চুক্তিপত্র তৈরি করতে হবে।' },
+          { ko: '근로계약서에는 급여와 근무 시간이 적혀 있습니다.', bn: 'শ্রম চুক্তিপত্রে বেতন ও কাজের সময় লেখা থাকে।' }
+        ]
+      },
+      {
+        korean: '의료보험',
+        roman: 'ui-ryo-bo-heom',
+        pos: '명사 (বিশেষ্য)',
+        bangla: 'চিকিৎসা বীমা (স্বাস্থ্য বীমা)',
+        english: 'health insurance, medical insurance',
+        koreanDef: '질병이나 부상에 대비하여 치료비를 지원받는 사회 보험.',
+        examples: [
+          { ko: '건강보험에 가입하면 병원비 부담이 줄어듭니다.', bn: 'স্বাস্থ্য বীমায় যুক্ত থাকলে হাসপাতালের খরচের চাপ কমে যায়।' },
+          { ko: '외국인 등록을 하면 건강보험 혜택을 받을 수 있습니다.', bn: 'বিদেশি নিবন্ধন করলে স্বাস্থ্য বীমার সুবিধা পাওয়া যায়।' }
+        ]
+      },
+      {
+        korean: '분리수거',
+        roman: 'bun-li-su-geo',
+        pos: '명사 (বিশেষ্য)',
+        bangla: 'আবর্জনা আলাদা করে ফেলা (রিসাইক্লিং বাছাই)',
+        english: 'waste sorting, recycling separation',
+        koreanDef: '재활용이 가능한 쓰레기를 종류별로 나누어 버리는 일.',
+        examples: [
+          { ko: '플라스틱과 종이는 분리수거함에 버려야 합니다.', bn: 'প্লাস্টিক ও কাগজ আলাদা রিসাইক্লিং বক্সে ফেলতে হবে।' },
+          { ko: '한국에서는 쓰레기 분리수거 규칙을 잘 지켜야 해요.', bn: 'কোরিয়ায় আবর্জনা আলাদা করার নিয়ম ভালোভাবে মানতে হয়।' }
+        ]
+      },
+      {
+        korean: '명절',
+        roman: 'myeong-jeol',
+        pos: '명사 (বিশেষ্য)',
+        bangla: 'ঐতিহ্যবাহী উৎসব (যেমন: সল্লাল, ছুছক)',
+        english: 'traditional holiday, festival',
+        koreanDef: '해마다 일정하게 지키어 즐기거나 기념하는 날.',
+        examples: [
+          { ko: '설날과 추석은 한국의 대표적인 명절입니다.', bn: 'সল্লাল এবং ছুছক কোরিয়ার প্রধান ঐতিহ্যবাহী উৎসব।' },
+          { ko: '명절에는 온 가족이 모여 차례를 지냅니다.', bn: 'উৎসবে পরিবারের সবাই একত্রিত হয়ে পূর্বপুরুষদের স্মরণ করে।' }
+        ]
+      }
+    ];
+
+    const BOOK_CHAPTERS = [
+      {
+        num: 1,
+        titleKo: '한국 생활 적응',
+        titleBn: 'কোরিয়ার জীবনে মানিয়ে নেওয়া',
+        vocab: [
+          { ko: '적응하다', bn: 'মানিয়ে নেওয়া' },
+          { ko: '낯설다', bn: 'অপরিচিত লাগা' },
+          { ko: '극복하다', bn: 'কাটিয়ে ওঠা / জয় করা' },
+          { ko: '이웃', bn: 'প্রতিবেশী' }
+        ],
+        grammar: {
+          pattern: '-기 때문에 (কারণে / যেহেতু)',
+          exKo: '한국 문화를 잘 몰랐기 때문에 처음에는 실수를 많이 했어요.',
+          exBn: 'কোরিয়ান সংস্কৃতি ভালোভাবে না জানার কারণে প্রথমে অনেক ভুল করেছিলাম।'
+        }
+      },
+      {
+        num: 2,
+        titleKo: '한국의 의식주 문화',
+        titleBn: 'কোরিয়ার পোশাক, খাবার ও বাসস্থান সংস্কৃতি',
+        vocab: [
+          { ko: '한복', bn: 'হানবক (ঐতিহ্যবাহী পোশাক)' },
+          { ko: '온돌', bn: 'ওন্দোল (মেঝে গরম রাখার ব্যবস্থা)' },
+          { ko: '발효 음식', bn: 'গাঁজনকৃত খাবার (যেমন কিমছি)' },
+          { ko: '좌식 생활', bn: 'মেঝেতে বসার জীবনধারা' }
+        ],
+        grammar: {
+          pattern: '-는 편이다 (মোটামুটি ~ ধরনের)',
+          exKo: '한국 음식은 채소가 많아서 건강에 좋은 편이에요.',
+          exBn: 'কোরিয়ান খাবারে শাকসবজি বেশি থাকায় স্বাস্থ্যের জন্য মোটামুটি ভালো।'
+        }
+      },
+      {
+        num: 3,
+        titleKo: '한국의 명절과 기념일',
+        titleBn: 'কোরিয়ার ঐতিহ্যবাহী উৎসব ও স্মরণীয় দিন',
+        vocab: [
+          { ko: '설날', bn: 'চন্দ্র নববর্ষ (সল্লাল)' },
+          { ko: '추석', bn: 'শরৎকালীন ফসল উৎসব (ছুছক)' },
+          { ko: '세배하다', bn: 'নববর্ষের প্রণাম করা' },
+          { ko: '송편', bn: 'সোংফিয়োন (চালের পিঠা)' }
+        ],
+        grammar: {
+          pattern: '-아/어 보이다 (দেখতে ~ মনে হওয়া)',
+          exKo: '한복을 입으니까 정말 단정해 보여요.',
+          exBn: 'হানবক পরায় দেখতে সত্যিই খুব পরিপাটি মনে হচ্ছে।'
+        }
+      },
+      {
+        num: 4,
+        titleKo: '예절과 규칙',
+        titleBn: 'শিষ্টাচার ও সামাজিক নিয়মকানুন',
+        vocab: [
+          { ko: '예절', bn: 'শিষ্টাচার' },
+          { ko: '존댓말', bn: 'সম্মানসূচক ভাষা' },
+          { ko: '공공장소', bn: 'জনসমাগমস্থল' },
+          { ko: '배려하다', bn: 'অন্যের প্রতি সহানুভূতিশীল হওয়া' }
+        ],
+        grammar: {
+          pattern: '-(으)면 안 되다 (~ করলে চলবে না / নিষেধ)',
+          exKo: '지하철 노약자석에 함부로 앉으면 안 됩니다.',
+          exBn: 'সাবওয়ের বয়স্ক ও প্রতিবন্ধীদের আসনে ইচ্ছেমতো বসলে চলবে না।'
+        }
+      },
+      {
+        num: 5,
+        titleKo: '환경 보호와 쓰레기 배출',
+        titleBn: 'পরিবেশ সুরক্ষা ও আবর্জনা ব্যবস্থাপনা',
+        vocab: [
+          { ko: '분리수거', bn: 'আবর্জনা আলাদা করে ফেলা' },
+          { ko: '종량제 봉투', bn: 'নির্দিষ্ট ময়লার ব্যাগ' },
+          { ko: '음식물 쓰레기', bn: 'খাবারের উচ্ছিষ্ট আবর্জনা' },
+          { ko: '재활용', bn: 'পুনর্ব্যবহার (রিসাইক্লিং)' }
+        ],
+        grammar: {
+          pattern: '-아/어야 하다 (~ করতেই হবে)',
+          exKo: '일반 쓰레기는 반드시 종량제 봉투에 넣어서 버려야 해요.',
+          exBn: 'সাধারণ আবর্জনা অবশ্যই নির্দিষ্ট ময়লার ব্যাগে ভরে ফেলতে হবে।'
+        }
+      },
+      {
+        num: 6,
+        titleKo: '건강과 의료 서비스',
+        titleBn: 'স্বাস্থ্য ও চিকিৎসা সেবা',
+        vocab: [
+          { ko: '건강보험', bn: 'স্বাস্থ্য বীমা' },
+          { ko: '처방전', bn: 'প্রেসক্রিপশন' },
+          { ko: '응급실', bn: 'জরুরি বিভাগ' },
+          { ko: '예방접종', bn: 'টিকা গ্রহণ' }
+        ],
+        grammar: {
+          pattern: '-(으)려면 (~ করতে চাইলে)',
+          exKo: '약국에서 약을 사려면 병원에서 처방전을 받아야 합니다.',
+          exBn: 'ফার্মেসি থেকে ওষুধ কিনতে চাইলে হাসপাতাল থেকে প্রেসক্রিপশন নিতে হবে।'
+        }
+      },
+      {
+        num: 7,
+        titleKo: '한국의 교육 제도',
+        titleBn: 'কোরিয়ার শিক্ষা ব্যবস্থা',
+        vocab: [
+          { ko: '의무 교육', bn: 'বাধ্যতামূলক শিক্ষা' },
+          { ko: '초등학교', bn: 'প্রাথমিক বিদ্যালয়' },
+          { ko: '수능', bn: 'বিশ্ববিদ্যালয় ভর্তি পরীক্ষা' },
+          { ko: '장학금', bn: 'শিক্ষাবৃত্তি' }
+        ],
+        grammar: {
+          pattern: '-에 따라 (অনুযায়ী / ভেদে)',
+          exKo: '학생의 적성과 희망에 따라 진로를 선택합니다.',
+          exBn: 'শিক্ষার্থীর যোগ্যতা ও ইচ্ছা অনুযায়ী ভবিষ্যৎ পথ বেছে নেওয়া হয়।'
+        }
+      },
+      {
+        num: 8,
+        titleKo: '직장 생활과 근로 기준',
+        titleBn: 'কর্মজীবন ও শ্রম আইন',
+        vocab: [
+          { ko: '근로계약서', bn: 'শ্রম চুক্তিপত্র' },
+          { ko: '최저임금', bn: 'ন্যূনতম মজুরি' },
+          { ko: '퇴직금', bn: 'অবসর ভাতা' },
+          { ko: '산업재해', bn: 'কর্মক্ষেত্রের দুর্ঘটনা' }
+        ],
+        grammar: {
+          pattern: '-도록 하다 (~ করার ব্যবস্থা করা / চেষ্টা করা)',
+          exKo: '작업장에서는 항상 안전 수칙을 지키도록 하세요.',
+          exBn: 'কর্মক্ষেত্রে সবসময় নিরাপত্তা নিয়ম মেনে চলার চেষ্টা করুন।'
+        }
+      },
+      {
+        num: 9,
+        titleKo: '금융과 경제 생활',
+        titleBn: 'ব্যাংকিং ও অর্থনৈতিক জীবন',
+        vocab: [
+          { ko: '계좌 개설', bn: 'ব্যাংক অ্যাকাউন্ট খোলা' },
+          { ko: '해외 송금', bn: 'বিদেশে টাকা পাঠানো (রেমিট্যান্স)' },
+          { ko: '이자', bn: 'সুদ / মুনাফা' },
+          { ko: '신용카드', bn: 'ক্রেডিট কার্ড' }
+        ],
+        grammar: {
+          pattern: '-(으)ㄹ 뿐만 아니라 (শুধু ~ নয়, বরং ~ও)',
+          exKo: '인터넷 뱅킹은 편리할 뿐만 아니라 수수료도 저렴합니다.',
+          exBn: 'ইন্টারনেট ব্যাংকিং শুধু সুবিধাজনকই নয়, বরং চার্জও কম।'
+        }
+      },
+      {
+        num: 10,
+        titleKo: '한국의 주거와 부동산',
+        titleBn: 'কোরিয়ার আবাসন ও রিয়েল এস্টেট',
+        vocab: [
+          { ko: '전세', bn: 'জনসে (বড় জামানতে বাসা ভাড়া)' },
+          { ko: '월세', bn: 'ওলসে (মাসিক ভাড়া)' },
+          { ko: '보증금', bn: 'জামানতের টাকা' },
+          { ko: '공인중개사', bn: 'লাইসেন্সপ্রাপ্ত প্রপার্টি ব্রোকার' }
+        ],
+        grammar: {
+          pattern: '-기 전에 (~ করার আগে)',
+          exKo: '집을 계약하기 전에 등기부등본을 꼭 확인해야 합니다.',
+          exBn: 'বাসা চুক্তি করার আগে মালিকানার কাগজপত্র অবশ্যই যাচাই করতে হবে।'
+        }
+      },
+      {
+        num: 11,
+        titleKo: '대중교통과 정보통신',
+        titleBn: 'গণপরিবহন ও তথ্যপ্রযুক্তি',
+        vocab: [
+          { ko: '환승 할인', bn: 'ট্রান্সফার ডিসকাউন্ট' },
+          { ko: '교통카드', bn: 'ট্রান্সপোর্ট কার্ড' },
+          { ko: '초고속 인터넷', bn: 'উচ্চগতির ইন্টারনেট' },
+          { ko: '전자정부', bn: 'ই-গভর্নমেন্ট সেবা' }
+        ],
+        grammar: {
+          pattern: '-덕분에 (~ এর কল্যাণে / কারণে)',
+          exKo: '환승 할인 제도 덕분에 교통비를 많이 아낄 수 있어요.',
+          exBn: 'ট্রান্সফার ডিসকাউন্ট ব্যবস্থার কল্যাণে যাতায়াত খরচ অনেক বাঁচানো যায়।'
+        }
+      },
+      {
+        num: 12,
+        titleKo: '한국의 지리와 지역 특성',
+        titleBn: 'কোরিয়ার ভূগোল ও আঞ্চলিক বৈশিষ্ট্য',
+        vocab: [
+          { ko: '수도권', bn: 'রাজধানী অঞ্চল' },
+          { ko: '삼면이 바다', bn: 'তিন দিকে সমুদ্র' },
+          { ko: '특산물', bn: 'আঞ্চলিক বিশেষ পণ্য' },
+          { ko: '관광지', bn: 'পর্যটন কেন্দ্র' }
+        ],
+        grammar: {
+          pattern: '-(으)로 유명하다 (~ এর জন্য বিখ্যাত)',
+          exKo: '제주도는 아름다운 자연경관과 감귤로 유명합니다.',
+          exBn: 'জেজু দ্বীপ সুন্দর প্রাকৃতিক দৃশ্য এবং কমলার জন্য বিখ্যাত।'
+        }
+      },
+      {
+        num: 13,
+        titleKo: '한국의 역사와 문화유산',
+        titleBn: 'কোরিয়ার ইতিহাস ও সাংস্কৃতিক ঐতিহ্য',
+        vocab: [
+          { ko: '한글 창제', bn: 'হাঙ্গুল বর্ণমালা সৃষ্টি' },
+          { ko: '세종대왕', bn: 'মহান রাজা সেজং' },
+          { ko: '세계문화유산', bn: 'বিশ্ব সাংস্কৃতিক ঐতিহ্য' },
+          { ko: '광복절', bn: 'স্বাধীনতা দিবস (১৫ আগস্ট)' }
+        ],
+        grammar: {
+          pattern: '-에 의해 (~ দ্বারা / কর্তৃক)',
+          exKo: '한글은 1443년 세종대왕에 의해 창제되었습니다.',
+          exBn: 'হাঙ্গুল বর্ণমালা ১৪৪৩ সালে রাজা সেজং কর্তৃক সৃষ্ট হয়েছিল।'
+        }
+      },
+      {
+        num: 14,
+        titleKo: '법과 질서',
+        titleBn: 'আইন ও শৃঙ্খলা',
+        vocab: [
+          { ko: '헌법', bn: 'সংবিধান' },
+          { ko: '인권', bn: 'মানবাধিকার' },
+          { ko: '신고하다', bn: 'রিপোর্ট / অভিযোগ করা' },
+          { ko: '출입국관리법', bn: 'অভিবাসন নিয়ন্ত্রণ আইন' }
+        ],
+        grammar: {
+          pattern: '-을/를 막론하고 (~ নির্বিশেষে)',
+          exKo: '국적과 지위를 막론하고 누구나 법 앞에 평등합니다.',
+          exBn: 'জাতীয়তা ও পদমর্যাদা নির্বিশেষে আইনের চোখে সবাই সমান।'
+        }
+      },
+      {
+        num: 15,
+        titleKo: '대한민국의 정치와 민주주의',
+        titleBn: 'দক্ষিণ কোরিয়ার রাজনীতি ও গণতন্ত্র',
+        vocab: [
+          { ko: '민주주의', bn: 'গণতন্ত্র' },
+          { ko: '선거', bn: 'নির্বাচন' },
+          { ko: '국회', bn: 'জাতীয় সংসদ' },
+          { ko: '지방자치단체', bn: 'স্থানীয় সরকার সংস্থা' }
+        ],
+        grammar: {
+          pattern: '-을/를 통해 (~ এর মাধ্যমে)',
+          exKo: '국민은 투표를 통해 자신의 대표를 직접 뽑습니다.',
+          exBn: 'জনগণ ভোটের মাধ্যমে নিজেদের প্রতিনিধি সরাসরি নির্বাচিত করে।'
+        }
+      },
+      {
+        num: 16,
+        titleKo: '다문화 사회와 미래',
+        titleBn: 'বহুসাংস্কৃতিক সমাজ ও ভবিষ্যৎ',
+        vocab: [
+          { ko: '다문화 사회', bn: 'বহুসাংস্কৃতিক সমাজ' },
+          { ko: '상호 존중', bn: 'পারস্পরিক শ্রদ্ধাবোধ' },
+          { ko: '사회통합', bn: 'সামাজিক একীভূতকরণ' },
+          { ko: '공존하다', bn: 'সহাবস্থান করা' }
+        ],
+        grammar: {
+          pattern: '-아/어 가다 (ধীরে ধীরে ~ হয়ে যাওয়া)',
+          exKo: '서로의 문화를 이해하며 함께 발전해 가야 합니다.',
+          exBn: 'একে অপরের সংস্কৃতি বুঝে একসাথে এগিয়ে যেতে হবে।'
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 5. UNIVERSAL MULTI-LAYER SEARCH ENGINE (NEVER RETURNS "NOT FOUND")
+    // =========================================================================
+    let currentWordState = CORE_DICTIONARY[0];
+
+    function detectLanguage(text) {
+      if (/[\uAC00-\uD7AF\u1100-\u11FF\u3130-\u318F]/.test(text)) return 'ko';
+      if (/[\u0980-\u09FF]/.test(text)) return 'bn';
+      return 'en';
+    }
+
+    function triggerQuickSearch(word) {
+      const input = document.getElementById('universalSearchInput');
+      input.value = word;
+      document.getElementById('clearSearchBtn').classList.remove('hidden');
+      performUniversalLookup(word);
+    }
+
+    function clearSearchInput() {
+      const input = document.getElementById('universalSearchInput');
+      input.value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      input.focus();
+    }
+
+    function handleUniversalSearch(event) {
+      event.preventDefault();
+      const query = document.getElementById('universalSearchInput').value.trim();
+      if (!query) return;
+      document.getElementById('clearSearchBtn').classList.remove('hidden');
+      performUniversalLookup(query);
+    }
+
+    async function fetchGoogleTranslate(text, sourceLang, targetLang) {
+      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sourceLang}&tl=${targetLang}&dt=t&dt=bd&q=${encodeURIComponent(text)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Translate request failed');
+      const data = await res.json();
+      const translatedText = (data[0] || []).map(chunk => chunk[0]).join('');
+      const dictTerms = [];
+      if (Array.isArray(data[1])) {
+        data[1].forEach(group => {
+          if (Array.isArray(group[1])) {
+            dictTerms.push(...group[1].slice(0, 3));
+          }
+        });
+      }
+      return {
+        primary: translatedText,
+        alternatives: [...new Set(dictTerms)].slice(0, 4)
+      };
+    }
+
+    async function performUniversalLookup(rawQuery) {
+      const query = rawQuery.trim();
+      if (!query) return;
+
+      const loadingBar = document.getElementById('searchLoadingBar');
+      const aiBox = document.getElementById('aiInsightBox');
+      aiBox.classList.add('hidden');
+      loadingBar.classList.remove('hidden');
+
+      const lang = detectLanguage(query);
+
+      // Layer 1: Check Built-in Dictionary & Saved Words First
+      const savedWords = getSavedWords();
+      const allLocal = [...CORE_DICTIONARY, ...savedWords];
+      const exactLocal = allLocal.find(item =>
+        item.korean.toLowerCase() === query.toLowerCase() ||
+        item.bangla.includes(query)
+      );
+
+      if (exactLocal) {
+        loadingBar.classList.add('hidden');
+        renderWordResult(exactLocal, exactLocal.source || 'বিল্ট-ইন / সংরক্ষিত');
+        return;
+      }
+
+      // Layer 2: Live Real-Time Online Translation & Bilingual Sentence Builder
+      try {
+        let koreanWord = query;
+        let banglaMeaning = '';
+        let englishMeaning = '';
+
+        if (lang === 'ko') {
+          const [bnRes, enRes] = await Promise.all([
+            fetchGoogleTranslate(query, 'ko', 'bn'),
+            fetchGoogleTranslate(query, 'ko', 'en')
+          ]);
+          koreanWord = query;
+          banglaMeaning = [bnRes.primary, ...bnRes.alternatives].filter(Boolean).join(', ');
+          englishMeaning = [enRes.primary, ...enRes.alternatives].filter(Boolean).join(', ');
+        } else if (lang === 'bn') {
+          const [koRes, enRes] = await Promise.all([
+            fetchGoogleTranslate(query, 'bn', 'ko'),
+            fetchGoogleTranslate(query, 'bn', 'en')
+          ]);
+          koreanWord = koRes.primary || query;
+          banglaMeaning = query;
+          englishMeaning = enRes.primary || '';
+        } else {
+          const [koRes, bnRes] = await Promise.all([
+            fetchGoogleTranslate(query, 'en', 'ko'),
+            fetchGoogleTranslate(query, 'en', 'bn')
+          ]);
+          koreanWord = koRes.primary || query;
+          banglaMeaning = bnRes.primary || query;
+          englishMeaning = query;
+        }
+
+        // Construct natural bilingual example sentences automatically
+        const sampleKo1 = `'${koreanWord}'은(는) 일상생활에서 자주 사용하는 표현입니다.`;
+        const sampleKo2 = `오늘 새로 배운 '${koreanWord}' 단어를 문장으로 연습해 보세요.`;
+
+        let sampleBn1 = `'${koreanWord}' (${banglaMeaning}) দৈনন্দিন জীবনে প্রায়ই ব্যবহৃত একটি শব্দ।`;
+        let sampleBn2 = `আজ নতুন শেখা '${koreanWord}' শব্দটি দিয়ে বাক্য অনুশীলন করুন।`;
+
+        try {
+          const [ex1Tr, ex2Tr] = await Promise.all([
+            fetchGoogleTranslate(sampleKo1, 'ko', 'bn'),
+            fetchGoogleTranslate(sampleKo2, 'ko', 'bn')
+          ]);
+          if (ex1Tr.primary) sampleBn1 = ex1Tr.primary;
+          if (ex2Tr.primary) sampleBn2 = ex2Tr.primary;
+        } catch (_) {}
+
+        const constructedEntry = {
+          korean: koreanWord,
+          roman: '실시간 검색 (লাইভ সার্চ)',
+          pos: '어휘 / 표현 (শব্দ ও অভিব্যক্তি)',
+          bangla: banglaMeaning || query,
+          english: englishMeaning || query,
+          koreanDef: `'${koreanWord}'의 의미 및 활용 표현`,
+          examples: [
+            { ko: sampleKo1, bn: sampleBn1 },
+            { ko: sampleKo2, bn: sampleBn2 }
+          ],
+          source: 'অনলাইন লাইভ ডিকশনারি'
+        };
+
+        // Auto-save newly discovered word to user's personal offline dictionary
+        autoSaveDiscoveredWord(constructedEntry);
+        loadingBar.classList.add('hidden');
+        renderWordResult(constructedEntry, 'অনলাইন লাইভ ডিকশনারি');
+
+      } catch (error) {
+        // Offline / Network Fallback: Still provides full Jamo breakdown + AI option, NEVER "Not Found"
+        loadingBar.classList.add('hidden');
+        const offlineEntry = {
+          korean: query,
+          roman: '오프라인 분석',
+          pos: '검색어 (অনুসন্ধানকৃত শব্দ)',
+          bangla: `'${query}' — অফলাইন মোডে বর্ণ বিশ্লেষণ তৈরি হয়েছে (বিস্তারিত অর্থের জন্য নিচের AI বাটনে চাপ দিন)`,
+          english: query,
+          koreanDef: `'${query}' শব্দটির জ্যামো বিশ্লেষণ নিচে দেওয়া হলো।`,
+          examples: [
+            {
+              ko: `'${query}' 단어를 소리 내어 읽어 보세요.`,
+              bn: `'${query}' শব্দটি উচ্চস্বরে পড়ে অনুশীলন করুন।`
+            }
+          ],
+          source: 'স্মার্ট জ্যামো ইঞ্জিন'
+        };
+        renderWordResult(offlineEntry, 'স্মার্ট জ্যামো ইঞ্জিন');
+      }
+    }
+
+    function renderWordResult(entry, badgeLabel) {
+      currentWordState = entry;
+
+      document.getElementById('resKoreanWord').textContent = entry.korean;
+      document.getElementById('resPartOfSpeech').textContent = entry.pos || '어휘';
+      document.getElementById('resSourceBadge').textContent = badgeLabel || 'S 사전';
+      document.getElementById('resRomanization').textContent = entry.roman || '';
+      document.getElementById('resBanglaMeaning').textContent = entry.bangla;
+      document.getElementById('resEnglishMeaning').textContent = entry.english || '';
+      document.getElementById('resKoreanDef').textContent = entry.koreanDef || '';
+
+      // Render Jamo Decomposition
+      renderJamoBreakdown(entry.korean);
+
+      // Render Bilingual Example Sentences (Korean + Bangla)
+      const exContainer = document.getElementById('examplesContainer');
+      const examples = entry.examples || [];
+      exContainer.innerHTML = examples.map((ex, idx) => `
+        <div class="p-3.5 rounded-2xl bg-[#F5F6F8] border border-gray-200/60 space-y-1.5">
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-sm font-bold text-[#1E1E23] leading-relaxed">${idx + 1}. ${ex.ko}</p>
+            <button type="button" onclick="speakKorean('${ex.ko.replace(/'/g, "\\'")}', 0.95)" class="shrink-0 px-2 py-1 rounded-lg bg-white hover:bg-naver-soft text-naver text-xs font-bold shadow-2xs transition" title="বাক্যটি শুনুন">
+              🔊
+            </button>
+          </div>
+          <p class="text-xs font-medium text-green-800 bg-white/80 px-2.5 py-1.5 rounded-xl border border-green-100">
+            বাংলা: ${ex.bn}
+          </p>
+        </div>
+      `).join('');
+
+      updateBookmarkButtonState();
+    }
+
+    // =========================================================================
+    // 6. LAYER 3: GEMINI AI SMART DICTIONARY & BILINGUAL EXAMPLE GENERATOR
+    // =========================================================================
+    async function generateAIDictionaryInsight() {
+      const targetWord = currentWordState.korean;
+      const btn = document.getElementById('aiDeepDiveBtn');
+      const insightBox = document.getElementById('aiInsightBox');
+
+      btn.disabled = true;
+      btn.innerHTML = `<span class="animate-pulse">⏳ AI বিশ্লেষণ তৈরি হচ্ছে...</span>`;
+      insightBox.classList.remove('hidden');
+      insightBox.innerHTML = `<p class="text-xs font-semibold text-green-800">AI "${targetWord}" শব্দের বিস্তারিত বাংলা অর্থ, গ্রামার ব্যবহার এবং কোরিয়ান + বাংলা উদাহরণ বাক্য তৈরি করছে...</p>`;
+
+      const promptText = `You are a Korean-Bangla expert dictionary assistant. Analyze the Korean word/phrase: "${targetWord}".
+Return a clean JSON object with:
+- "banglaMeaning": accurate and natural Bangla meanings
+- "grammarTipBn": practical usage and grammar explanation in Bangla (2-3 sentences)
+- "synonyms": comma-separated Korean synonyms with Bangla meaning
+- "examples": array of 2 objects, each with "ko" (natural Korean sentence) and "bn" (accurate Bangla translation of that Korean sentence).`;
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: promptText }] }],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              banglaMeaning: { type: "STRING" },
+              grammarTipBn: { type: "STRING" },
+              synonyms: { type: "STRING" },
+              examples: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    ko: { type: "STRING" },
+                    bn: { type: "STRING" }
+                  },
+                  required: ["ko", "bn"]
+                }
+              }
+            },
+            required: ["banglaMeaning", "grammarTipBn", "synonyms", "examples"]
+          }
+        }
+      };
+
+      try {
+        let response = null;
+        for (let attempt = 0; attempt < 3; attempt++) {
+          response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (response.ok) break;
+          await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt)));
+        }
+
+        if (!response || !response.ok) throw new Error('AI API unavailable');
+        const result = await response.json();
+        const rawJson = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        const parsed = JSON.parse(rawJson);
+
+        // Update main meaning & save enriched AI data
+        if (parsed.banglaMeaning) {
+          document.getElementById('resBanglaMeaning').textContent = parsed.banglaMeaning;
+          currentWordState.bangla = parsed.banglaMeaning;
+        }
+        if (Array.isArray(parsed.examples) && parsed.examples.length > 0) {
+          currentWordState.examples = parsed.examples;
+          renderWordResult(currentWordState, '✨ AI স্মার্ট ডিকশনারি');
+        }
+        autoSaveDiscoveredWord(currentWordState);
+
+        insightBox.classList.remove('hidden');
+        insightBox.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-green-900">✨ AI বিস্তারিত ব্যাখ্যা ও ব্যবহারবিধি</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-naver">Gemini AI</span>
+          </div>
+          <p class="text-xs text-gray-800 leading-relaxed">${parsed.grammarTipBn}</p>
+          <div class="text-xs bg-white/90 p-2.5 rounded-xl border border-green-200">
+            <span class="font-bold text-gray-700">সমার্থক ও সম্পর্কিত শব্দ:</span>
+            <span class="text-gray-700">${parsed.synonyms}</span>
+          </div>
+        `;
+      } catch (err) {
+        insightBox.innerHTML = `
+          <p class="text-xs font-semibold text-gray-700">
+            <strong>স্মার্ট নোট:</strong> "${targetWord}" শব্দটির বর্ণ বিশ্লেষণ ও মৌলিক অর্থ উপরে দেখানো হয়েছে। নতুন বাক্য অনুশীলনের জন্য শব্দটি দিয়ে <code class="bg-white px-1.5 py-0.5 rounded">${targetWord} + -아/어요</code> ফর্ম ব্যবহার করুন।
+          </p>
+        `;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>✨ AI বিস্তারিত ও উদাহরণ</span>`;
+      }
+    }
+
+    // =========================================================================
+    // 7. SAVED WORDS & AUTO-LEARNING STORAGE
+    // =========================================================================
+    function getSavedWords() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.SAVED_WORDS) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function autoSaveDiscoveredWord(wordObj) {
+      const list = getSavedWords();
+      const filtered = list.filter(item => item.korean !== wordObj.korean);
+      filtered.unshift(wordObj);
+      localStorage.setItem(STORAGE_KEYS.SAVED_WORDS, JSON.stringify(filtered.slice(0, 30)));
+      renderSavedWordsList();
+    }
+
+    function toggleSaveCurrentWord() {
+      const list = getSavedWords();
+      const exists = list.some(item => item.korean === currentWordState.korean);
+      if (exists) {
+        const updated = list.filter(item => item.korean !== currentWordState.korean);
+        localStorage.setItem(STORAGE_KEYS.SAVED_WORDS, JSON.stringify(updated));
+        showToastNotification('সংরক্ষিত তালিকা থেকে সরানো হয়েছে।');
+      } else {
+        autoSaveDiscoveredWord(currentWordState);
+        showToastNotification(`'${currentWordState.korean}' সংরক্ষিত হয়েছে!`);
+      }
+      renderSavedWordsList();
+      updateBookmarkButtonState();
+    }
+
+    function updateBookmarkButtonState() {
+      const btn = document.getElementById('bookmarkWordBtn');
+      const exists = getSavedWords().some(item => item.korean === currentWordState.korean);
+      btn.textContent = exists ? '★' : '☆';
+      btn.classList.toggle('text-yellow-500', exists);
+    }
+
+    function renderSavedWordsList() {
+      const list = getSavedWords();
+      const countEl = document.getElementById('savedWordsCount');
+      const container = document.getElementById('savedWordsList');
+      countEl.textContent = list.length;
+
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-xs text-gray-400">আপনি যেকোনো নতুন শব্দ খুঁজলে সেটি এখানে স্বয়ংক্রিয়ভাবে জমা হবে।</p>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => `
+        <button
+          type="button"
+          onclick="triggerQuickSearch('${item.korean.replace(/'/g, "\\'")}')"
+          class="px-3 py-1.5 rounded-xl bg-white hover:bg-naver-soft border border-gray-200 text-left transition flex items-center gap-1.5"
+        >
+          <span class="text-xs font-bold text-[#1E1E23]">${item.korean}</span>
+          <span class="text-[11px] text-gray-500 truncate max-w-[110px]">${item.bangla}</span>
+        </button>
+      `).join('');
+    }
+
+    function clearSavedHistory() {
+      localStorage.removeItem(STORAGE_KEYS.SAVED_WORDS);
+      renderSavedWordsList();
+      updateBookmarkButtonState();
+      showToastNotification('সংরক্ষিত শব্দের ইতিহাস মুছে ফেলা হয়েছে।');
+    }
+
+    // =========================================================================
+    // 8. RENDER 16 INTERACTIVE KIIP BOOK CHAPTERS
+    // =========================================================================
+    function renderBookChapters() {
+      const container = document.getElementById('chaptersAccordion');
+      container.innerHTML = BOOK_CHAPTERS.map((ch, index) => `
+        <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden transition">
+          <button
+            type="button"
+            onclick="toggleChapterCard(${index})"
+            class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-[#F5F6F8]/70 transition"
+          >
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-naver-soft text-naver font-extrabold text-xs flex items-center justify-center shrink-0">
+                ${ch.num}과
+              </span>
+              <div>
+                <h3 class="text-sm font-bold text-[#1E1E23]">${ch.titleKo}</h3>
+                <p class="text-xs text-gray-500">${ch.titleBn}</p>
+              </div>
+            </div>
+            <span id="chapArrow-${index}" class="text-gray-400 text-xs font-bold transition-transform">▼</span>
+          </button>
+
+          <div id="chapBody-${index}" class="${index === 0 ? '' : 'hidden'} px-4 pb-4 pt-2 border-t border-gray-100 bg-[#F5F6F8]/50 space-y-3">
+            <!-- Key Vocabulary -->
+            <div>
+              <p class="text-[11px] font-bold text-gray-500 mb-1.5">মূল শব্দভাণ্ডার (ক্লিক করলে ডিকশনারিতে খুলবে):</p>
+              <div class="grid grid-cols-2 gap-2">
+                ${ch.vocab.map(v => `
+                  <div onclick="lookupFromChapter('${v.ko}')" class="cursor-pointer p-2.5 rounded-xl bg-white border border-gray-200/80 hover:border-naver flex items-center justify-between gap-1 transition">
+                    <div>
+                      <p class="text-xs font-bold text-[#1E1E23]">${v.ko}</p>
+                      <p class="text-[11px] text-gray-500">${v.bn}</p>
+                    </div>
+                    <button type="button" onclick="event.stopPropagation(); speakKorean('${v.ko}', 0.95)" class="text-naver text-xs p-1">🔊</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Grammar + Bilingual Example -->
+            <div class="p-3 rounded-xl bg-white border border-green-100 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-extrabold text-naver">핵심 문법: ${ch.grammar.pattern}</span>
+                <button type="button" onclick="speakKorean('${ch.grammar.exKo.replace(/'/g, "\\'")}', 0.95)" class="text-xs text-naver font-bold">🔊 শুনুন</button>
+              </div>
+              <p class="text-xs font-bold text-[#1E1E23]">${ch.grammar.exKo}</p>
+              <p class="text-[11px] text-gray-600">বাংলা অনুবাদ: ${ch.grammar.exBn}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleChapterCard(idx) {
+      const body = document.getElementById(`chapBody-${idx}`);
+      const arrow = document.getElementById(`chapArrow-${idx}`);
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden', !isHidden);
+      arrow.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    function lookupFromChapter(koreanWord) {
+      document.getElementById('sec-dictionary').scrollIntoView({ behavior: 'smooth' });
+      triggerQuickSearch(koreanWord);
+    }
+
+    // =========================================================================
+    // 9. INTERACTIVE VOCABULARY QUIZ
+    // =========================================================================
+    let quizScore = 0;
+    let quizTotal = 0;
+    let currentQuizItem = CORE_DICTIONARY[0];
+    let quizAnswered = false;
+
+    function getAllQuizPool() {
+      const chapterVocab = BOOK_CHAPTERS.flatMap(ch => ch.vocab.map(v => ({ korean: v.ko, bangla: v.bn })));
+      const saved = getSavedWords().map(s => ({ korean: s.korean, bangla: s.bangla }));
+      const core = CORE_DICTIONARY.map(c => ({ korean: c.korean, bangla: c.bangla }));
+      const map = new Map();
+      [...core, ...chapterVocab, ...saved].forEach(item => {
+        if (item.korean && item.bangla) map.set(item.korean, item);
+      });
+      return Array.from(map.values());
+    }
+
+    function loadNextQuizQuestion() {
+      quizAnswered = false;
+      const pool = getAllQuizPool();
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      currentQuizItem = shuffled[0];
+      const distractors = shuffled.slice(1, 4);
+      const options = [currentQuizItem, ...distractors].sort(() => Math.random() - 0.5);
+
+      document.getElementById('quizQuestionWord').textContent = currentQuizItem.korean;
+      const fbBox = document.getElementById('quizFeedbackBox');
+      fbBox.classList.add('hidden');
+
+      const optionsGrid = document.getElementById('quizOptionsGrid');
+      optionsGrid.innerHTML = options.map(opt => `
+        <button
+          type="button"
+          onclick="submitQuizAnswer(this, '${opt.bangla.replace(/'/g, "\\'")}')"
+          class="p-3.5 rounded-2xl border border-gray-200 bg-white hover:border-naver hover:bg-naver-soft/40 text-left text-xs font-bold text-[#1E1E23] transition"
+        >
+          ${opt.bangla}
+        </button>
+      `).join('');
+    }
+
+    function submitQuizAnswer(btnEl, selectedBangla) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      quizTotal++;
+
+      const isCorrect = selectedBangla === currentQuizItem.bangla;
+      const fbBox = document.getElementById('quizFeedbackBox');
+      fbBox.classList.remove('hidden');
+
+      if (isCorrect) {
+        quizScore++;
+        btnEl.classList.add('border-naver', 'bg-naver-soft', 'text-green-900');
+        fbBox.className = 'p-3.5 rounded-2xl text-xs font-bold bg-naver-soft text-green-800';
+        fbBox.textContent = `সঠিক উত্তর! '${currentQuizItem.korean}' অর্থ: ${currentQuizItem.bangla}`;
+      } else {
+        btnEl.classList.add('border-red-400', 'bg-red-50', 'text-red-800');
+        fbBox.className = 'p-3.5 rounded-2xl text-xs font-bold bg-red-50 text-red-700';
+        fbBox.textContent = `ভুল হয়েছে। '${currentQuizItem.korean}'-এর সঠিক অর্থ: ${currentQuizItem.bangla}`;
+      }
+
+      document.getElementById('quizScoreText').textContent = `${quizScore} / ${quizTotal}`;
+    }
+
+    // =========================================================================
+    // 10. 원고지 ১০০자 (100-CELL MANUSCRIPT GRID)
+    // =========================================================================
+    function renderWongujiGrid() {
+      const inputEl = document.getElementById('wongujiInput');
+      const text = inputEl.value;
+      const chars = Array.from(text).slice(0, 100);
+      document.getElementById('wongujiCounter').textContent = `${chars.length} / 100자`;
+
+      const gridEl = document.getElementById('wongujiGridContainer');
+      let html = '';
+      for (let i = 0; i < 100; i++) {
+        const ch = chars[i] || '';
+        const displayChar = ch === ' ' ? '' : ch;
+        const showMarker = (i + 1) % 10 === 0;
+        html += `
+          <div class="wonguji-cell">
+            ${showMarker ? `<span class="wonguji-cell-index">${i + 1}</span>` : ''}
+            <span>${displayChar}</span>
+          </div>
+        `;
+      }
+      gridEl.innerHTML = html;
+    }
+
+    function insertSampleWonguji() {
+      const sample = ' 저는 한국 생활에 잘 적응하기 위해 매일 한국어 뉴스를 읽고 이웃과 자주 대화합니다.';
+      document.getElementById('wongujiInput').value = sample;
+      renderWongujiGrid();
+    }
+
+    function clearWonguji() {
+      document.getElementById('wongujiInput').value = '';
+      renderWongujiGrid();
+    }
+
+    function copyWongujiText() {
+      const inputEl = document.getElementById('wongujiInput');
+      inputEl.select();
+      document.execCommand('copy');
+      showToastNotification('원고지 লেখা কপি করা হয়েছে!');
+    }
+
+    // =========================================================================
+    // 11. BLANK APPLICATION FORM PRACTICE HANDLERS
+    // =========================================================================
+    function handlePracticeFormSubmit(event) {
+      event.preventDefault();
+      const banner = document.getElementById('formFeedbackBanner');
+      banner.classList.remove('hidden');
+      banner.textContent = 'চমৎকার! আপনার আবেদন ফরম অনুশীলন যাচাই সম্পন্ন হয়েছে। (কোনো ব্যক্তিগত তথ্য সার্ভারে সংরক্ষিত হয়নি)।';
+    }
+
+    function resetPracticeForm() {
+      document.getElementById('practiceApplicationForm').reset();
+      document.getElementById('formFeedbackBanner').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 12. NON-INTRUSIVE TOAST MESSAGE & INITIALIZATION
+    // =========================================================================
+    function showToastNotification(message) {
+      let toast = document.getElementById('appToast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'appToast';
+        toast.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#1E1E23] text-white text-xs font-semibold shadow-lg transition-opacity duration-200';
+        document.body.appendChild(toast);
+      }
+      toast.textContent = message;
+      toast.style.opacity = '1';
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.style.opacity = '0';
+      }, 2400);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initLockScreen();
+      renderWordResult(CORE_DICTIONARY[0], 'KIIP Core');
+      renderSavedWordsList();
+      renderBookChapters();
+      loadNextQuizQuestion();
+      renderWongujiGrid();
+    });
   </script>
 </body>
 </html>
+```

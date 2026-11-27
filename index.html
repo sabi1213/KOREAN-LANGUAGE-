@@ -3,16 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>네이버 어학사전 · 한국어 학습 & 사전</title>
+  <title>한국어 사전 · 단어 분해 & 학습</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --naver: #03c75a;
-      --naver-dark: #029e47;
-    }
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -29,9 +25,9 @@
       font-family: 'Hind Siliguri', 'Noto Sans KR', sans-serif;
     }
     .naver-top {
-      background: linear-gradient(180deg, #03c75a 0%, #02b752 100%);
+      background: linear-gradient(180deg, #03c75a 0%, #02b551 100%);
     }
-    .dict-card {
+    .panel {
       background: #ffffff;
       border: 1px solid #e5e7eb;
       border-radius: 16px;
@@ -45,112 +41,178 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col pb-12">
+<body class="min-h-screen flex flex-col">
 
   <!-- Toast -->
-  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[100] hidden items-center px-4 py-2 rounded-full bg-gray-900/95 text-white text-xs font-bold shadow-xl whitespace-nowrap">
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[100] hidden items-center px-4 py-2 rounded-full bg-gray-900/95 text-white text-xs font-bold shadow-xl">
     <span id="toast-msg">완료</span>
   </div>
 
-  <!-- Top Naver-Style Header -->
-  <header class="naver-top sticky top-0 z-40 shadow-sm">
-    <div class="max-w-3xl mx-auto px-4 pt-3 pb-3 space-y-2.5">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <!-- Triple-tap N logo for hidden owner security -->
-          <button
-            type="button"
-            onclick="onLogoTap()"
-            class="w-9 h-9 rounded-xl bg-white text-[#03c75a] font-black text-xl flex items-center justify-center shadow-xs active:scale-95 transition cursor-pointer"
-          >
-            N
-          </button>
-          <div>
-            <div class="text-white font-black text-base tracking-tight leading-none">한국어 어학사전</div>
-            <div class="text-[11px] text-emerald-100 mt-0.5">사전 · 자소분해 · 학습도구</div>
-          </div>
+  <!-- Lock Screen -->
+  <div id="lock-overlay" class="fixed inset-0 z-50 bg-[#eef2f5] flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white border border-gray-200 rounded-2xl p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-[#03c75a] text-white font-black text-base flex items-center justify-center">N</span>
+          <span class="font-black text-sm text-gray-900">잠금 화면</span>
         </div>
+        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-gray-100 text-gray-600">LOCKED</span>
+      </div>
 
+      <!-- First-time PIN Setup -->
+      <div id="pin-setup" class="hidden space-y-3">
+        <p class="text-xs text-gray-600 bn leading-relaxed">
+          প্রথমবার সেটআপ: আপনার পছন্দমতো একটি PIN সেট করুন (কমপক্ষে ৪ ডিজিট)।
+        </p>
+        <input
+          id="setup-pin-1"
+          type="password"
+          inputmode="numeric"
+          maxlength="12"
+          placeholder="새 PIN 입력 (4자리 이상)"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#03c75a]"
+        />
+        <input
+          id="setup-pin-2"
+          type="password"
+          inputmode="numeric"
+          maxlength="12"
+          onkeydown="if(event.key==='Enter') createPin()"
+          placeholder="새 PIN 확인"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#03c75a]"
+        />
         <button
           type="button"
-          onclick="openAddWordModal()"
-          class="px-3 py-1.5 rounded-full bg-white/20 hover:bg-white/30 text-white text-xs font-bold transition cursor-pointer"
+          onclick="createPin()"
+          class="w-full py-2.5 rounded-xl bg-[#03c75a] hover:bg-[#029e47] text-white font-bold text-sm transition cursor-pointer"
         >
-          + 단어 추가
+          PIN 저장 및 열기
         </button>
       </div>
 
-      <!-- Search Input -->
-      <div class="flex items-center bg-white rounded-2xl px-3.5 py-2.5 shadow-sm gap-2">
-        <span class="text-[#03c75a] font-black text-sm">🔍</span>
+      <!-- Unlock View -->
+      <div id="pin-unlock" class="space-y-3">
+        <p class="text-xs text-gray-600 bn">
+          PIN দিন অথবা ফিঙ্গারপ্রিন্ট / 생체인증 দিয়ে আনলক করুন।
+        </p>
         <input
-          id="main-search"
-          type="text"
-          oninput="onSearchInput()"
-          onkeydown="if(event.key==='Enter') onSearchSubmit()"
-          placeholder="단어 검색 및 자소 분해 (예: 적응하다, 읽다, 없다)"
-          class="w-full text-[15px] font-medium text-gray-900 placeholder-gray-400 focus:outline-none"
+          id="unlock-pin"
+          type="password"
+          inputmode="numeric"
+          maxlength="12"
+          onkeydown="if(event.key==='Enter') verifyPin()"
+          placeholder="PIN 입력"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#03c75a]"
         />
-        <button type="button" onclick="clearSearch()" class="text-gray-400 hover:text-gray-700 text-sm px-1 cursor-pointer">✕</button>
-        <button type="button" onclick="onSearchSubmit()" class="px-3.5 py-1.5 rounded-xl bg-[#03c75a] hover:bg-[#029e47] text-white text-xs font-bold shrink-0 cursor-pointer">
-          검색
+        <button
+          type="button"
+          onclick="verifyPin()"
+          class="w-full py-2.5 rounded-xl bg-[#03c75a] hover:bg-[#029e47] text-white font-bold text-sm transition cursor-pointer"
+        >
+          잠금 해제
         </button>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button
+            type="button"
+            onclick="unlockBiometric()"
+            class="py-2 px-3 rounded-xl border border-gray-200 hover:bg-gray-50 text-xs font-bold text-gray-700 cursor-pointer"
+          >
+            👆 지문 / 생체인증
+          </button>
+          <button
+            type="button"
+            onclick="registerBiometric()"
+            class="py-2 px-3 rounded-xl border border-gray-200 hover:bg-gray-50 text-xs font-bold text-gray-600 cursor-pointer"
+          >
+            + 지문 등록
+          </button>
+        </div>
       </div>
     </div>
+  </div>
 
-    <!-- Naver-Style Tabs -->
-    <div class="bg-white border-b border-gray-200">
-      <div class="max-w-3xl mx-auto px-4 flex items-center gap-5 overflow-x-auto text-[13px] font-bold">
-        <button id="tab-dict" onclick="setActiveTab('dict')" class="nav-tab py-3 border-b-2 border-[#03c75a] text-[#03c75a] whitespace-nowrap cursor-pointer">
-          사전·자소분해
-        </button>
-        <button id="tab-words" onclick="setActiveTab('words')" class="nav-tab py-3 border-b-2 border-transparent text-gray-500 whitespace-nowrap cursor-pointer">
-          단어장 (<span id="total-words-badge">0</span>)
-        </button>
-        <button id="tab-quiz" onclick="setActiveTab('quiz')" class="nav-tab py-3 border-b-2 border-transparent text-gray-500 whitespace-nowrap cursor-pointer">
-          퀴즈
-        </button>
-        <button id="tab-writing" onclick="setActiveTab('writing')" class="nav-tab py-3 border-b-2 border-transparent text-gray-500 whitespace-nowrap cursor-pointer">
-          원고지
-        </button>
-        <button id="tab-forms" onclick="setActiveTab('forms')" class="nav-tab py-3 border-b-2 border-transparent text-gray-500 whitespace-nowrap cursor-pointer">
-          신청서 양식
-        </button>
+  <!-- Single-Page Main App -->
+  <div id="main-content" class="hidden flex-1 pb-12">
+
+    <!-- Top Naver-Style Bar -->
+    <header class="naver-top sticky top-0 z-40 shadow-sm">
+      <div class="max-w-3xl mx-auto px-4 py-3 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-white text-[#03c75a] font-black text-xl flex items-center justify-center shadow-xs">N</span>
+            <div>
+              <div class="text-white font-black text-base leading-none">한국어 사전</div>
+              <div class="text-[11px] text-emerald-100 mt-0.5">온라인 · 오프라인 · 자소 분해</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="openWordModal()"
+              class="px-3 py-1.5 rounded-full bg-white/20 hover:bg-white/30 text-white text-xs font-bold cursor-pointer"
+            >
+              + 단어 추가
+            </button>
+            <button
+              type="button"
+              onclick="lockNow()"
+              class="px-3 py-1.5 rounded-full bg-black/15 hover:bg-black/25 text-white text-xs font-bold cursor-pointer"
+            >
+              🔒 잠금
+            </button>
+          </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="flex items-center bg-white rounded-2xl px-3.5 py-2.5 shadow-sm gap-2">
+          <span class="text-[#03c75a] font-black text-sm">🔍</span>
+          <input
+            id="search-box"
+            type="text"
+            oninput="onTypeSearch()"
+            onkeydown="if(event.key==='Enter') runOnlineSearch()"
+            placeholder="단어 검색 및 분해 (예: 적응하다, 읽다, 없다)"
+            class="w-full text-[15px] font-medium text-gray-900 placeholder-gray-400 focus:outline-none"
+          />
+          <button type="button" onclick="clearSearch()" class="text-gray-400 hover:text-gray-700 text-sm px-1 cursor-pointer">✕</button>
+          <button type="button" onclick="runOnlineSearch()" class="px-3.5 py-1.5 rounded-xl bg-[#03c75a] hover:bg-[#029e47] text-white text-xs font-bold shrink-0 cursor-pointer">
+            검색
+          </button>
+        </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <!-- Main Content -->
-  <main class="max-w-3xl mx-auto w-full px-4 pt-4 space-y-4 flex-1">
+    <!-- All Sections Together on One Page -->
+    <main class="max-w-3xl mx-auto w-full px-4 pt-4 space-y-4">
 
-    <!-- DICTIONARY + DECOMPOSER VIEW -->
-    <div id="view-dict" class="space-y-4">
-      <!-- Syllable & Jamo Breakdown -->
-      <section class="dict-card p-4 sm:p-5 space-y-3.5">
+      <!-- 1. Syllable & Jamo Decomposer -->
+      <section class="panel p-4 sm:p-5 space-y-3.5">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm sm:text-base font-black text-gray-900">단어 쪼개기 · 초성/중성/종성 분해</h2>
-            <p class="text-xs text-gray-500 bn">শব্দ ভেঙে প্রতিটি অক্ষরের 초성, 중성 ও 종성 (받침/겹받침) দেখুন</p>
+            <h2 class="text-sm sm:text-base font-black text-gray-900">단어 쪼개기 · 초성 / 중성 / 종성 분해</h2>
+            <p class="text-xs text-gray-500 bn">শব্দ ভেঙে প্রতিটি অক্ষর, স্বরবর্ণ ও 받침/겹받침 আলাদা করে দেখায়</p>
           </div>
-          <button type="button" onclick="speakTarget()" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#029e47] text-xs font-bold shrink-0 cursor-pointer">
-            🔊 발음 듣기
+          <button type="button" onclick="speakWord(getTarget())" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#029e47] text-xs font-bold shrink-0 cursor-pointer">
+            🔊 발음
           </button>
         </div>
 
-        <div class="p-3.5 rounded-xl bg-[#f8fafc] border border-gray-200 flex items-center justify-between gap-2">
-          <span id="decomposer-word" class="text-lg font-black text-gray-900">적응하다</span>
-          <span id="decomposer-stream" class="text-sm font-mono font-bold text-[#029e47]">ㅈㅓㄱㅇㅡㅇㅎㅏㄷㅏ</span>
+        <div class="p-3.5 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-between gap-2">
+          <span id="target-word-label" class="text-lg font-black text-gray-900">적응하다</span>
+          <span id="target-jamo-label" class="text-sm font-mono font-bold text-[#029e47]">ㅈㅓㄱㅇㅡㅇㅎㅏㄷㅏ</span>
         </div>
 
-        <div id="decomposer-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+        <div id="jamo-cards" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
       </section>
 
-      <!-- Online Dictionary Lookup -->
-      <section class="dict-card p-4 sm:p-5 space-y-3">
+      <!-- 2. Online Dictionary -->
+      <section class="panel p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="text-sm sm:text-base font-black text-gray-900">온라인 사전 조회</h3>
+          <h2 class="text-sm sm:text-base font-black text-gray-900">온라인 사전</h2>
           <div class="flex items-center gap-3 text-xs font-bold">
-            <a id="ext-naver" href="https://dict.naver.com/kodict/#/search?query=%EC%A0%81%EC%9D%91%ED%95%98%EB%8B%A4" target="_blank" rel="noopener noreferrer" class="text-[#03c75a] hover:underline">
+            <a id="naver-link" href="https://dict.naver.com/kodict/#/search?query=%EC%A0%81%EC%9D%91%ED%95%98%EB%8B%A4" target="_blank" rel="noopener noreferrer" class="text-[#03c75a] hover:underline">
               네이버 사전 ↗
             </a>
             <a href="https://krdict.korean.go.kr/eng/mainLang/engMain" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">
@@ -158,215 +220,138 @@
             </a>
           </div>
         </div>
-
         <div id="online-status" class="text-xs sm:text-[13px] text-gray-700 bg-gray-50 border border-gray-200 rounded-xl p-3.5 leading-relaxed bn">
-          উপরে শব্দ লিখে <strong>검색</strong> চাপলে অনলাইন ডিকশনারি থেকে তথ্য আনবে। অফলাইনেও নিচের শব্দতালিকা ও শব্দ ভাঙা কাজ করবে।
+          অনলাইন অর্থ দেখতে <strong>검색</strong> চাপুন। ইন্টারনেট না থাকলেও নিচের অফলাইন ডিকশনারি কাজ করবে।
         </div>
-        <div id="online-results" class="space-y-2"></div>
+        <div id="online-items" class="space-y-2"></div>
       </section>
 
-      <!-- Matching Offline Entries -->
-      <section class="dict-card p-4 sm:p-5 space-y-3">
-        <div class="flex items-center justify-between">
-          <h3 class="text-sm sm:text-base font-black text-gray-900">오프라인 사전 일치 항목</h3>
-          <div class="flex flex-wrap gap-1.5">
-            <button onclick="selectSample('적응하다')" class="px-2.5 py-1 rounded-full bg-gray-100 text-xs font-bold text-gray-700 cursor-pointer">적응하다</button>
-            <button onclick="selectSample('읽다')" class="px-2.5 py-1 rounded-full bg-gray-100 text-xs font-bold text-gray-700 cursor-pointer">읽다</button>
-            <button onclick="selectSample('없다')" class="px-2.5 py-1 rounded-full bg-gray-100 text-xs font-bold text-gray-700 cursor-pointer">없다</button>
-            <button onclick="selectSample('승진')" class="px-2.5 py-1 rounded-full bg-gray-100 text-xs font-bold text-gray-700 cursor-pointer">승진</button>
-          </div>
-        </div>
-        <div id="dict-matches" class="divide-y divide-gray-100"></div>
-      </section>
-    </div>
-
-    <!-- FULL WORDLIST VIEW -->
-    <div id="view-words" class="hidden space-y-4">
-      <section class="dict-card p-4 sm:p-5 space-y-3">
+      <!-- 3. Offline Dictionary -->
+      <section class="panel p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-sm sm:text-base font-black text-gray-900">전체 단어장 (Offline + Custom)</h2>
-            <p class="text-xs text-gray-500 bn">সব শব্দ, বাংলা অর্থ ও উদাহরণ বাক্য একসাথে</p>
+            <h2 class="text-sm sm:text-base font-black text-gray-900">오프라인 단어장 (<span id="dict-count">0</span>)</h2>
+            <p class="text-xs text-gray-500 bn">অফলাইন শব্দ, বাংলা অর্থ ও উদাহরণ বাক্য</p>
           </div>
-          <button onclick="openAddWordModal()" class="px-3 py-1.5 rounded-xl bg-[#03c75a] text-white text-xs font-bold cursor-pointer">
-            + 새 단어
-          </button>
         </div>
-        <div id="full-wordlist" class="divide-y divide-gray-100"></div>
-      </section>
-    </div>
 
-    <!-- QUIZ VIEW -->
-    <div id="view-quiz" class="hidden space-y-4">
-      <section class="dict-card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="setWord('적응하다')" class="px-3 py-1 rounded-full bg-gray-100 hover:bg-emerald-50 text-xs font-bold text-gray-700 cursor-pointer">적응하다</button>
+          <button onclick="setWord('읽다')" class="px-3 py-1 rounded-full bg-gray-100 hover:bg-emerald-50 text-xs font-bold text-gray-700 cursor-pointer">읽다 (ㄺ)</button>
+          <button onclick="setWord('없다')" class="px-3 py-1 rounded-full bg-gray-100 hover:bg-emerald-50 text-xs font-bold text-gray-700 cursor-pointer">없다 (ㅄ)</button>
+          <button onclick="setWord('향상되다')" class="px-3 py-1 rounded-full bg-gray-100 hover:bg-emerald-50 text-xs font-bold text-gray-700 cursor-pointer">향상되다</button>
+          <button onclick="setWord('수요')" class="px-3 py-1 rounded-full bg-gray-100 hover:bg-emerald-50 text-xs font-bold text-gray-700 cursor-pointer">수요</button>
+        </div>
+
+        <div id="offline-items" class="divide-y divide-gray-100"></div>
+      </section>
+
+      <!-- 4. Quick Quiz -->
+      <section class="panel p-4 sm:p-5 space-y-3.5">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm sm:text-base font-black text-gray-900">단어 뜻 맞추기 퀴즈</h2>
-          <span id="quiz-score-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-[#029e47]">점수: 0</span>
+          <h2 class="text-sm sm:text-base font-black text-gray-900">단어 퀴즈</h2>
+          <span id="quiz-score" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-[#029e47]">점수: 0</span>
         </div>
-        <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-1">
-          <div class="text-xs text-gray-500 bn">এই কোরিয়ান শব্দটির সঠিক বাংলা অর্থ কোনটি?</div>
-          <div id="quiz-prompt-word" class="text-2xl font-black text-gray-900"></div>
+        <div class="p-3.5 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-between">
+          <span id="quiz-question-word" class="text-xl font-black text-gray-900"></span>
+          <button type="button" onclick="newQuiz()" class="text-xs font-bold text-gray-600 hover:text-gray-900 cursor-pointer">새 문제 ↻</button>
         </div>
-        <div id="quiz-choices" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-        <div id="quiz-msg" class="text-xs font-bold min-h-[18px] bn"></div>
-        <button onclick="loadQuizQuestion()" class="px-4 py-2 rounded-xl bg-gray-900 text-white text-xs font-bold cursor-pointer">
-          다음 문제 →
-        </button>
+        <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        <div id="quiz-result" class="text-xs font-bold min-h-[16px] bn"></div>
       </section>
-    </div>
 
-    <!-- WONGUJI VIEW -->
-    <div id="view-writing" class="hidden space-y-4">
-      <section class="dict-card p-4 sm:p-5 space-y-3.5">
+      <!-- 5. Wonguji 100-Cell Practice -->
+      <section class="panel p-4 sm:p-5 space-y-3.5">
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-sm sm:text-base font-black text-gray-900">원고지 100자 쓰기 연습</h2>
-            <p class="text-xs text-gray-500 bn">প্রথম ঘর খালি রেখে ২য় ঘর থেকে লেখা শুরু হয়</p>
+            <h2 class="text-sm sm:text-base font-black text-gray-900">원고지 100자 연습</h2>
+            <p class="text-xs text-gray-500 bn">প্রথম ঘর খালি রেখে ২য় ঘর থেকে লেখা শুরু করুন</p>
           </div>
-          <span id="wonguji-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-[#029e47]">0 / 99</span>
+          <span id="won-counter" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-[#029e47]">0 / 99</span>
         </div>
         <textarea
-          id="wonguji-text"
+          id="won-textarea"
           maxlength="99"
-          oninput="drawWonguji()"
-          placeholder="한국 생활에 잘 적응하려면 문화 차이를 이해해야 한다."
+          oninput="renderWon()"
+          placeholder="한국어 문장을 입력하세요..."
           class="w-full h-24 p-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#03c75a]"
         ></textarea>
         <div class="overflow-x-auto pb-1">
-          <div id="wonguji-grid" class="grid grid-cols-10 gap-1 w-max"></div>
+          <div id="won-grid" class="grid grid-cols-10 gap-1 w-max"></div>
         </div>
       </section>
-    </div>
 
-    <!-- APPLICATION FORM SAMPLE VIEW -->
-    <div id="view-forms" class="hidden space-y-4">
-      <section class="dict-card p-4 sm:p-5 space-y-3.5">
-        <div class="flex items-center justify-between">
+      <!-- 6. Blank Form Template (No personal data) -->
+      <section class="panel p-4 sm:p-5 space-y-3.5">
+        <div>
+          <h2 class="text-sm sm:text-base font-black text-gray-900">신청서 작성 연습 양식</h2>
+          <p class="text-xs text-gray-500 bn">নিজের মতো করে ফিল্ড পূরণ করে প্র্যাকটিস করতে পারেন</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
           <div>
-            <h2 class="text-sm sm:text-base font-black text-gray-900">통합신청서 (Form 34) 작성 참고</h2>
-            <p class="text-xs text-gray-500 bn">ফর্ম পূরণের নমুনা তথ্য ও কপি সুবিধা</p>
+            <label class="block text-[11px] font-bold text-gray-500 mb-1">성명 (Name)</label>
+            <input type="text" placeholder="영문 이름 입력" class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:border-[#03c75a]" />
           </div>
-          <button onclick="copySampleForm()" class="px-3 py-1.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-bold text-gray-800 cursor-pointer">
-            📋 복사
-          </button>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
-          <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
-            <div class="text-[11px] text-gray-400">성명</div>
-            <div class="font-bold text-gray-900 mt-0.5">MD SABBIR HOSSAIN</div>
+          <div>
+            <label class="block text-[11px] font-bold text-gray-500 mb-1">국적 (Nationality)</label>
+            <input type="text" placeholder="국적 입력" class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:border-[#03c75a]" />
           </div>
-          <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
-            <div class="text-[11px] text-gray-400">국적</div>
-            <div class="font-bold text-gray-900 mt-0.5">BANGLADESH</div>
+          <div>
+            <label class="block text-[11px] font-bold text-gray-500 mb-1">생년월일 (Birth Date)</label>
+            <input type="text" placeholder="YYYY.MM.DD" class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:border-[#03c75a]" />
           </div>
-          <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
-            <div class="text-[11px] text-gray-400">생년월일</div>
-            <div class="font-bold text-gray-900 mt-0.5">1993.05.10</div>
+          <div>
+            <label class="block text-[11px] font-bold text-gray-500 mb-1">연락처 (Phone)</label>
+            <input type="text" placeholder="010-0000-0000" class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:border-[#03c75a]" />
           </div>
-          <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
-            <div class="text-[11px] text-gray-400">외국인등록번호</div>
-            <div class="font-bold text-gray-900 mt-0.5">930510-5XXXXXX</div>
-          </div>
-          <div class="sm:col-span-2 p-3 rounded-xl bg-gray-50 border border-gray-200">
-            <div class="text-[11px] text-gray-400">체류지</div>
-            <div class="font-bold text-gray-900 mt-0.5">충청남도 아산시 신창면 서부북로 929</div>
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold text-gray-500 mb-1">주소 (Address)</label>
+            <input type="text" placeholder="주소를 입력하세요" class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:border-[#03c75a]" />
           </div>
         </div>
       </section>
-    </div>
 
-  </main>
+    </main>
+  </div>
 
   <!-- Add Word Modal -->
-  <div id="modal-add-word" class="fixed inset-0 z-50 hidden bg-black/50 items-center justify-center p-4">
-    <div class="w-full max-w-md bg-white rounded-2xl p-5 shadow-2xl space-y-4">
+  <div id="word-modal" class="fixed inset-0 z-50 hidden bg-black/50 items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-2xl p-5 shadow-2xl space-y-3.5">
       <div class="flex items-center justify-between border-b border-gray-100 pb-2.5">
         <h3 class="text-sm font-black text-gray-900">단어 추가</h3>
-        <button onclick="closeAddWordModal()" class="text-gray-400 text-base cursor-pointer">✕</button>
+        <button onclick="closeWordModal()" class="text-gray-400 text-base cursor-pointer">✕</button>
       </div>
-      <div class="space-y-2.5 text-sm">
-        <input id="w-kr" type="text" placeholder="한국어 단어" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:border-[#03c75a]" />
-        <input id="w-bn" type="text" placeholder="বাংলা অর্থ" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bn focus:outline-none focus:border-[#03c75a]" />
-        <input id="w-ex" type="text" placeholder="예문" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:border-[#03c75a]" />
-      </div>
-      <div class="flex justify-end gap-2">
-        <button onclick="closeAddWordModal()" class="px-4 py-2 rounded-xl bg-gray-100 text-xs font-bold text-gray-700 cursor-pointer">취소</button>
-        <button onclick="addNewWord()" class="px-4 py-2 rounded-xl bg-[#03c75a] text-white text-xs font-bold cursor-pointer">저장</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Hidden Owner Auth Modal (Secret Trigger: Triple tap N or enter secret PIN in search) -->
-  <div id="modal-secret-auth" class="fixed inset-0 z-[60] hidden bg-black/60 items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-white rounded-2xl p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-gray-100 pb-2.5">
-        <span class="text-sm font-black text-gray-900">인증</span>
-        <button onclick="closeSecretAuth()" class="text-gray-400 text-base cursor-pointer">✕</button>
-      </div>
-      <input
-        id="secret-pin-input"
-        type="password"
-        inputmode="numeric"
-        onkeydown="if(event.key==='Enter') checkSecretPin()"
-        placeholder="PIN (기본: 7788)"
-        class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#03c75a]"
-      />
-      <button onclick="checkSecretPin()" class="w-full py-2.5 rounded-xl bg-[#03c75a] text-white text-sm font-bold cursor-pointer">
-        확인
-      </button>
-      <div class="grid grid-cols-2 gap-2">
-        <button onclick="biometricAuth()" class="py-2 px-3 rounded-xl border border-gray-200 text-xs font-bold text-gray-700 cursor-pointer">👆 생체인증</button>
-        <button onclick="biometricEnroll()" class="py-2 px-3 rounded-xl border border-gray-200 text-xs font-bold text-gray-600 cursor-pointer">+ 생체등록</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Hidden Owner Vault Modal -->
-  <div id="modal-secret-vault" class="fixed inset-0 z-[70] hidden bg-black/60 items-center justify-center p-4">
-    <div class="w-full max-w-lg bg-white rounded-2xl p-5 shadow-2xl space-y-4 max-h-[88vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-gray-100 pb-2.5">
-        <h3 class="text-sm font-black text-gray-900">보관함</h3>
-        <button onclick="closeSecretVault()" class="text-gray-400 text-base cursor-pointer">✕</button>
-      </div>
-      <div class="grid grid-cols-2 gap-2 text-xs">
-        <a href="https://www.hikorea.go.kr" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-gray-50 border border-gray-200 font-bold text-blue-700">HiKorea ↗</a>
-        <a href="https://www.visaforkorea-bd.com/index.html" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-gray-50 border border-gray-200 font-bold text-emerald-700">KVAC Dhaka ↗</a>
-        <a href="https://bd.mofa.go.kr/bd-en/brd/m_23302/view.do?seq=3" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-gray-50 border border-gray-200 font-bold text-indigo-700">Korea Embassy BD ↗</a>
-        <a href="https://seoul.mofa.gov.bd/pages/static-pages/6952667c35ce18e1c05a9791" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-gray-50 border border-gray-200 font-bold text-teal-700">BD Embassy Seoul ↗</a>
-      </div>
-      <textarea id="vault-notes" rows="5" class="w-full p-3 rounded-xl border border-gray-300 text-xs bn focus:outline-none focus:border-[#03c75a]"></textarea>
-      <div class="flex items-center justify-between">
-        <button onclick="changeSecretPin()" class="text-xs font-bold text-gray-500 cursor-pointer">PIN 변경</button>
-        <div class="flex gap-2">
-          <button onclick="closeSecretVault()" class="px-4 py-2 rounded-xl bg-gray-100 text-xs font-bold text-gray-700 cursor-pointer">닫기</button>
-          <button onclick="saveVault()" class="px-4 py-2 rounded-xl bg-[#03c75a] text-white text-xs font-bold cursor-pointer">저장</button>
-        </div>
+      <input id="add-kr" type="text" placeholder="한국어 단어" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#03c75a]" />
+      <input id="add-bn" type="text" placeholder="বাংলা অর্থ" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm bn focus:outline-none focus:border-[#03c75a]" />
+      <input id="add-ex" type="text" placeholder="예문" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#03c75a]" />
+      <div class="flex justify-end gap-2 pt-1">
+        <button onclick="closeWordModal()" class="px-4 py-2 rounded-xl bg-gray-100 text-xs font-bold text-gray-700 cursor-pointer">취소</button>
+        <button onclick="saveWord()" class="px-4 py-2 rounded-xl bg-[#03c75a] text-white text-xs font-bold cursor-pointer">저장</button>
       </div>
     </div>
   </div>
 
   <script>
-    const DB = {
-      pin: 'naver_clean_pin_v3',
-      bio: 'naver_clean_bio_v3',
-      words: 'naver_clean_words_v3',
-      notes: 'naver_clean_notes_v3'
+    const STORE = {
+      pin: 'onepage_kr_pin_v1',
+      bio: 'onepage_kr_bio_v1',
+      words: 'onepage_kr_words_v1',
+      unlocked: 'onepage_kr_unlocked_v1'
     };
-    const FALLBACK_PIN = '7788';
 
-    const SEED_WORDS = [
-      { kr: "적응하다", bn: "মানিয়ে নেওয়া / খাপ খাওয়ানো", pos: "동사", ex: "한국 생활에 잘 적응하다." },
-      { kr: "향상되다", bn: "উন্নত হওয়া / বৃদ্ধি পাওয়া", pos: "동사", ex: "한국어 실력이 많이 향상되었다." },
-      { kr: "수요", bn: "চাহিদা", pos: "명사", ex: "소형 주택의 수요가 늘었다." },
-      { kr: "승진", bn: "পদোন্নতি", pos: "명사", ex: "열심히 일해서 승진했다." },
-      { kr: "긍정적이다", bn: "ইতিবাচক হওয়া", pos: "형용사", ex: "매사에 긍정적인 태도를 갖다." },
-      { kr: "사업", bn: "ব্যবসা / প্রকল্প", pos: "명사", ex: "새로운 사업을 시작하다." },
-      { kr: "수익", bn: "আয় / মুনাফা", pos: "명사", ex: "회사 수익이 크게 증가했다." },
-      { kr: "회상", bn: "স্মৃতিচারণ", pos: "명사", ex: "어린 시절을 회상하다." },
-      { kr: "체험 수기", bn: "অভিজ্ঞতার বিবরণ / স্মৃতিকথা", pos: "명사", ex: "한국 생활 체험 수기를 쓰다." },
-      { kr: "번역자", bn: "অনুবাদক", pos: "명사", ex: "전문 번역자로 활동하고 있다." },
-      { kr: "읽다", bn: "পড়া", pos: "동사", ex: "매일 저녁 책을 읽다." },
-      { kr: "없다", bn: "না থাকা / অনুপস্থিত থাকা", pos: "형용사", ex: "오늘은 시간이 없다." }
+    const DEFAULT_WORDS = [
+      { kr: "적응하다", bn: "মানিয়ে নেওয়া / খাপ খাওয়ানো", ex: "새로운 환경에 잘 적응하다." },
+      { kr: "향상되다", bn: "উন্নত হওয়া / বৃদ্ধি পাওয়া", ex: "한국어 실력이 많이 향상되었다." },
+      { kr: "수요", bn: "চাহিদা", ex: "소형 주택의 수요가 늘었다." },
+      { kr: "승진", bn: "পদোন্নতি", ex: "열심히 일해서 승진했다." },
+      { kr: "긍정적이다", bn: "ইতিবাচক হওয়া", ex: "매사에 긍정적인 태도를 갖다." },
+      { kr: "사업", bn: "ব্যবসা / উদ্যোগ", ex: "새로운 사업을 시작하다." },
+      { kr: "수익", bn: "আয় / মুনাফা", ex: "회사 수익이 크게 증가했다." },
+      { kr: "회상", bn: "স্মৃতিচারণ", ex: "어린 시절을 회상하다." },
+      { kr: "체험 수기", bn: "অভিজ্ঞতার বিবরণ", ex: "생활 체험 수기를 쓰다." },
+      { kr: "번역자", bn: "অনুবাদক", ex: "전문 번역자로 활동하다." },
+      { kr: "읽다", bn: "পড়া", ex: "매일 책을 읽다." },
+      { kr: "없다", bn: "না থাকা", ex: "오늘은 시간이 없다." }
     ];
 
     const CHO = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
@@ -378,63 +363,68 @@
       "ㄿ": "ㄹ+ㅍ", "ㅀ": "ㄹ+ㅎ", "ㅄ": "ㅂ+ㅅ"
     };
 
-    let logoTaps = 0;
-    let logoTimer = null;
-    let quizScore = 0;
-    let activeQuiz = null;
+    let score = 0;
+    let currentQuiz = null;
 
-    function notify(msg) {
+    function toast(msg) {
       const box = document.getElementById("toast");
       document.getElementById("toast-msg").textContent = msg;
       box.classList.remove("hidden");
       box.classList.add("flex");
-      clearTimeout(window.__nt);
-      window.__nt = setTimeout(() => {
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => {
         box.classList.add("hidden");
         box.classList.remove("flex");
       }, 2000);
     }
 
-    function getSecretPin() {
-      return localStorage.getItem(DB.pin) || FALLBACK_PIN;
+    async function hashPin(str) {
+      const buf = new TextEncoder().encode(str);
+      const digest = await crypto.subtle.digest("SHA-256", buf);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
     }
 
-    function onLogoTap() {
-      logoTaps += 1;
-      clearTimeout(logoTimer);
-      if (logoTaps >= 3) {
-        logoTaps = 0;
-        openSecretAuth();
+    function setupLockState() {
+      const exists = Boolean(localStorage.getItem(STORE.pin));
+      document.getElementById("pin-setup").classList.toggle("hidden", exists);
+      document.getElementById("pin-unlock").classList.toggle("hidden", !exists);
+    }
+
+    async function createPin() {
+      const p1 = document.getElementById("setup-pin-1").value.trim();
+      const p2 = document.getElementById("setup-pin-2").value.trim();
+      if (p1.length < 4) {
+        toast("4자리 이상 입력하세요");
         return;
       }
-      logoTimer = setTimeout(() => { logoTaps = 0; }, 650);
+      if (p1 !== p2) {
+        toast("PIN이 일치하지 않습니다");
+        return;
+      }
+      localStorage.setItem(STORE.pin, await hashPin(p1));
+      sessionStorage.setItem(STORE.unlocked, "1");
+      unlockScreen();
     }
 
-    function openSecretAuth() {
-      document.getElementById("secret-pin-input").value = "";
-      const m = document.getElementById("modal-secret-auth");
-      m.classList.remove("hidden");
-      m.classList.add("flex");
-    }
-
-    function closeSecretAuth() {
-      const m = document.getElementById("modal-secret-auth");
-      m.classList.add("hidden");
-      m.classList.remove("flex");
-    }
-
-    function checkSecretPin() {
-      if (document.getElementById("secret-pin-input").value.trim() === getSecretPin()) {
-        closeSecretAuth();
-        openSecretVault();
+    async function verifyPin() {
+      const input = document.getElementById("unlock-pin").value.trim();
+      const saved = localStorage.getItem(STORE.pin);
+      if (!saved) {
+        setupLockState();
+        return;
+      }
+      if (await hashPin(input) === saved) {
+        document.getElementById("unlock-pin").value = "";
+        sessionStorage.setItem(STORE.unlocked, "1");
+        unlockScreen();
       } else {
-        notify("PIN 오류");
+        toast("PIN이 틀렸습니다");
       }
     }
 
-    async function biometricEnroll() {
+    async function registerBiometric() {
       if (!window.PublicKeyCredential || !navigator.credentials) {
-        notify("생체인증 미지원");
+        toast("생체인증을 지원하지 않습니다");
         return;
       }
       try {
@@ -449,22 +439,22 @@
           }
         });
         if (cred && cred.rawId) {
-          localStorage.setItem(DB.bio, btoa(String.fromCharCode(...new Uint8Array(cred.rawId))));
-          notify("생체등록 완료");
+          localStorage.setItem(STORE.bio, btoa(String.fromCharCode(...new Uint8Array(cred.rawId))));
+          toast("지문이 등록되었습니다");
         }
       } catch (e) {
-        notify("등록 취소됨");
+        toast("등록이 취소되었습니다");
       }
     }
 
-    async function biometricAuth() {
-      const saved = localStorage.getItem(DB.bio);
-      if (!saved) {
-        notify("먼저 + 생체등록을 하세요");
+    async function unlockBiometric() {
+      const savedId = localStorage.getItem(STORE.bio);
+      if (!savedId) {
+        toast("먼저 + 지문 등록을 하세요");
         return;
       }
       try {
-        const rawId = Uint8Array.from(atob(saved), c => c.charCodeAt(0));
+        const rawId = Uint8Array.from(atob(savedId), c => c.charCodeAt(0));
         const res = await navigator.credentials.get({
           publicKey: {
             challenge: crypto.getRandomValues(new Uint8Array(32)),
@@ -474,58 +464,43 @@
           }
         });
         if (res) {
-          closeSecretAuth();
-          openSecretVault();
+          sessionStorage.setItem(STORE.unlocked, "1");
+          unlockScreen();
         }
       } catch (e) {
-        notify("인증 실패");
+        toast("생체인증에 실패했습니다");
       }
     }
 
-    function openSecretVault() {
-      document.getElementById("vault-notes").value = localStorage.getItem(DB.notes) || "";
-      const m = document.getElementById("modal-secret-vault");
-      m.classList.remove("hidden");
-      m.classList.add("flex");
+    function lockNow() {
+      sessionStorage.removeItem(STORE.unlocked);
+      document.getElementById("main-content").classList.add("hidden");
+      document.getElementById("lock-overlay").classList.remove("hidden");
+      setupLockState();
     }
 
-    function closeSecretVault() {
-      const m = document.getElementById("modal-secret-vault");
-      m.classList.add("hidden");
-      m.classList.remove("flex");
+    function unlockScreen() {
+      document.getElementById("lock-overlay").classList.add("hidden");
+      document.getElementById("main-content").classList.remove("hidden");
+      renderAll();
     }
 
-    function saveVault() {
-      localStorage.setItem(DB.notes, document.getElementById("vault-notes").value);
-      notify("저장됨");
-    }
-
-    function changeSecretPin() {
-      const next = prompt("새 PIN (4자리 이상):");
-      if (!next || next.trim().length < 4) {
-        notify("4자리 이상 입력하세요");
-        return;
-      }
-      localStorage.setItem(DB.pin, next.trim());
-      notify("PIN 변경됨");
-    }
-
-    function getAllWords() {
+    function getWords() {
       let custom = [];
       try {
-        custom = JSON.parse(localStorage.getItem(DB.words) || "[]");
+        custom = JSON.parse(localStorage.getItem(STORE.words) || "[]");
       } catch (e) {
         custom = [];
       }
-      return [...custom, ...SEED_WORDS];
+      return [...custom, ...DEFAULT_WORDS];
     }
 
-    function currentQuery() {
-      return document.getElementById("main-search").value.trim();
+    function getTarget() {
+      return document.getElementById("search-box").value.trim() || "적응하다";
     }
 
-    function decompose(text) {
-      const chars = Array.from(text || "적응하다");
+    function decomposeText(str) {
+      const chars = Array.from(str);
       const parts = [];
       const stream = [];
 
@@ -538,14 +513,14 @@
           const jong = JONG[idx % 28];
           parts.push({
             ch,
-            hangul: true,
+            ok: true,
             cho,
             jung,
             jong: jong ? (DOUBLE_JONG[jong] ? `${jong} (${DOUBLE_JONG[jong]})` : jong) : "없음"
           });
           stream.push(cho + jung + jong);
         } else {
-          parts.push({ ch, hangul: false });
+          parts.push({ ch, ok: false });
           stream.push(ch);
         }
       });
@@ -554,20 +529,19 @@
     }
 
     function renderDecomposer() {
-      const word = currentQuery() || "적응하다";
-      const { parts, stream } = decompose(word);
+      const w = getTarget();
+      const { parts, stream } = decomposeText(w);
+      document.getElementById("target-word-label").textContent = w;
+      document.getElementById("target-jamo-label").textContent = stream;
+      document.getElementById("naver-link").href = `https://dict.naver.com/kodict/#/search?query=${encodeURIComponent(w)}`;
 
-      document.getElementById("decomposer-word").textContent = word;
-      document.getElementById("decomposer-stream").textContent = stream;
-      document.getElementById("ext-naver").href = `https://dict.naver.com/kodict/#/search?query=${encodeURIComponent(word)}`;
-
-      const grid = document.getElementById("decomposer-grid");
+      const grid = document.getElementById("jamo-cards");
       grid.innerHTML = "";
 
       parts.forEach((p) => {
         const card = document.createElement("div");
         card.className = "p-3 rounded-xl border border-gray-200 bg-[#fcfcfd] space-y-2";
-        if (!p.hangul) {
+        if (!p.ok) {
           card.innerHTML = `<div class="text-xl font-black text-gray-800">${esc(p.ch)}</div><div class="text-[11px] text-gray-400">문자</div>`;
         } else {
           card.innerHTML = `
@@ -595,72 +569,49 @@
       });
     }
 
-    function renderMatches() {
-      const q = currentQuery().toLowerCase();
-      const all = getAllWords();
-      document.getElementById("total-words-badge").textContent = all.length;
+    function renderOffline() {
+      const q = document.getElementById("search-box").value.trim().toLowerCase();
+      const all = getWords();
+      document.getElementById("dict-count").textContent = all.length;
 
-      const list = all.filter(w => !q || w.kr.toLowerCase().includes(q) || w.bn.toLowerCase().includes(q) || w.ex.toLowerCase().includes(q));
-      const box = document.getElementById("dict-matches");
+      const list = all.filter(item =>
+        !q || item.kr.toLowerCase().includes(q) || item.bn.toLowerCase().includes(q) || item.ex.toLowerCase().includes(q)
+      );
+
+      const box = document.getElementById("offline-items");
       box.innerHTML = "";
 
-      list.slice(0, 6).forEach((w) => {
-        const { stream } = decompose(w.kr);
+      list.forEach((item) => {
+        const { stream } = decomposeText(item.kr);
         const row = document.createElement("div");
         row.className = "py-3 flex items-start justify-between gap-3";
         row.innerHTML = `
           <div class="space-y-0.5">
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="text-base font-black text-gray-900">${esc(w.kr)}</span>
-              <span class="text-[11px] px-2 py-0.5 rounded bg-gray-100 text-gray-600 font-bold">${esc(w.pos || "단어")}</span>
+              <span class="text-base font-black text-gray-900">${esc(item.kr)}</span>
               <span class="text-xs font-mono font-bold text-[#029e47]">[${esc(stream)}]</span>
             </div>
-            <div class="text-xs sm:text-[13px] font-bold text-gray-800 bn">${esc(w.bn)}</div>
-            <div class="text-xs text-gray-500">${esc(w.ex)}</div>
-          </div>
-          <button type="button" class="listen-btn px-3 py-1.5 rounded-lg border border-gray-200 text-xs font-bold text-gray-700 shrink-0 cursor-pointer">🔊</button>
-        `;
-        row.querySelector(".listen-btn").addEventListener("click", () => speak(w.kr));
-        box.appendChild(row);
-      });
-    }
-
-    function renderFullWordlist() {
-      const all = getAllWords();
-      const box = document.getElementById("full-wordlist");
-      box.innerHTML = "";
-
-      all.forEach((w, idx) => {
-        const { stream } = decompose(w.kr);
-        const row = document.createElement("div");
-        row.className = "py-3.5 flex items-start justify-between gap-3";
-        row.innerHTML = `
-          <div class="space-y-1">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="text-sm font-black text-gray-900">${idx + 1}. ${esc(w.kr)}</span>
-              <span class="text-xs font-mono font-bold text-[#029e47]">[${esc(stream)}]</span>
-            </div>
-            <div class="text-xs sm:text-[13px] font-bold text-gray-800 bn">${esc(w.bn)}</div>
-            <div class="text-xs text-gray-500">${esc(w.ex)}</div>
+            <div class="text-xs sm:text-[13px] font-bold text-gray-800 bn">${esc(item.bn)}</div>
+            <div class="text-xs text-gray-500">${esc(item.ex)}</div>
           </div>
           <div class="flex gap-1.5 shrink-0">
-            <button type="button" class="w-split px-2.5 py-1.5 rounded-lg bg-emerald-50 text-xs font-bold text-[#029e47] cursor-pointer">분해</button>
-            <button type="button" class="w-speak px-2.5 py-1.5 rounded-lg border border-gray-200 text-xs font-bold text-gray-700 cursor-pointer">🔊</button>
+            <button type="button" class="btn-pick px-2.5 py-1.5 rounded-lg bg-emerald-50 text-xs font-bold text-[#029e47] cursor-pointer">분해</button>
+            <button type="button" class="btn-tts px-2.5 py-1.5 rounded-lg border border-gray-200 text-xs font-bold text-gray-700 cursor-pointer">🔊</button>
           </div>
         `;
-        row.querySelector(".w-split").addEventListener("click", () => {
-          selectSample(w.kr);
-          setActiveTab("dict");
-        });
-        row.querySelector(".w-speak").addEventListener("click", () => speak(w.kr));
+        row.querySelector(".btn-pick").addEventListener("click", () => setWord(item.kr));
+        row.querySelector(".btn-tts").addEventListener("click", () => speakWord(item.kr));
         box.appendChild(row);
       });
     }
 
-    async function lookupOnline() {
-      const term = currentQuery() || "적응하다";
+    async function runOnlineSearch() {
+      const term = getTarget();
+      renderDecomposer();
+      renderOffline();
+
       const status = document.getElementById("online-status");
-      const out = document.getElementById("online-results");
+      const out = document.getElementById("online-items");
       out.innerHTML = "";
       status.textContent = `"${term}" 검색 중...`;
 
@@ -671,12 +622,12 @@
         const page = pages.find(p => !p.missing && p.extract);
 
         if (!page) {
-          status.innerHTML = `<strong>${esc(term)}</strong>의 온라인 요약 항목이 없습니다. 위 <strong>네이버 사전 ↗</strong>에서 확인하세요.`;
+          status.innerHTML = `<strong>${esc(term)}</strong> অনলাইন সারাংশে পাওয়া যায়নি। <strong>네이버 사전 ↗</strong> লিংকে দেখুন।`;
           return;
         }
 
         const lines = page.extract.split("\n").map(l => l.trim()).filter(l => l && !l.startsWith("=")).slice(0, 4);
-        status.innerHTML = `<strong>${esc(page.title)}</strong> 온라인 사전:`;
+        status.innerHTML = `<strong>${esc(page.title)}</strong> 온라인 사전 결과:`;
         lines.forEach((line) => {
           const d = document.createElement("div");
           d.className = "p-3 rounded-xl bg-gray-50 border border-gray-200 text-xs sm:text-[13px] text-gray-800 leading-relaxed";
@@ -684,48 +635,48 @@
           out.appendChild(d);
         });
       } catch (e) {
-        status.textContent = "오프라인 상태입니다. 오프라인 단어장과 단어 쪼개기는 정상 작동합니다.";
+        status.textContent = "অফলাইন মোড সক্রিয়—অফলাইন ডিকশনারি ও শব্দ ভাঙার টুল কাজ করছে।";
       }
     }
 
-    function loadQuizQuestion() {
-      const words = getAllWords();
+    function newQuiz() {
+      const words = getWords();
       const target = words[Math.floor(Math.random() * words.length)];
-      activeQuiz = target;
-      document.getElementById("quiz-prompt-word").textContent = target.kr;
-      document.getElementById("quiz-msg").textContent = "";
+      currentQuiz = target;
+      document.getElementById("quiz-question-word").textContent = target.kr;
+      document.getElementById("quiz-result").textContent = "";
 
-      const others = words.filter(w => w.kr !== target.kr).sort(() => Math.random() - 0.5).slice(0, 3);
-      const choices = [target, ...others].sort(() => Math.random() - 0.5);
-      const box = document.getElementById("quiz-choices");
-      box.innerHTML = "";
+      const distractors = words.filter(w => w.kr !== target.kr).sort(() => Math.random() - 0.5).slice(0, 3);
+      const choices = [target, ...distractors].sort(() => Math.random() - 0.5);
+      const wrap = document.getElementById("quiz-options");
+      wrap.innerHTML = "";
 
-      choices.forEach((c) => {
+      choices.forEach((opt) => {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "p-3 rounded-xl border border-gray-200 hover:bg-gray-50 text-left text-xs sm:text-sm font-bold text-gray-800 bn cursor-pointer";
-        b.textContent = c.bn;
+        b.textContent = opt.bn;
         b.addEventListener("click", () => {
-          const msg = document.getElementById("quiz-msg");
-          if (c.kr === activeQuiz.kr) {
-            quizScore += 1;
-            document.getElementById("quiz-score-badge").textContent = `점수: ${quizScore}`;
-            msg.className = "text-xs font-bold text-[#029e47] bn";
-            msg.textContent = "সঠিক উত্তর!";
+          const resEl = document.getElementById("quiz-result");
+          if (opt.kr === currentQuiz.kr) {
+            score += 1;
+            document.getElementById("quiz-score").textContent = `점수: ${score}`;
+            resEl.className = "text-xs font-bold text-[#029e47] bn";
+            resEl.textContent = "সঠিক উত্তর!";
           } else {
-            msg.className = "text-xs font-bold text-rose-600 bn";
-            msg.textContent = `ভুল হয়েছে — সঠিক অর্থ: ${activeQuiz.bn}`;
+            resEl.className = "text-xs font-bold text-rose-600 bn";
+            resEl.textContent = `ভুল হয়েছে — সঠিক অর্থ: ${currentQuiz.bn}`;
           }
         });
-        box.appendChild(b);
+        wrap.appendChild(b);
       });
     }
 
-    function drawWonguji() {
-      const raw = (document.getElementById("wonguji-text").value || "").replace(/\r?\n/g, " ").slice(0, 99);
+    function renderWon() {
+      const raw = (document.getElementById("won-textarea").value || "").replace(/\r?\n/g, " ").slice(0, 99);
       const chars = Array.from(raw);
-      document.getElementById("wonguji-badge").textContent = `${chars.length} / 99`;
-      const grid = document.getElementById("wonguji-grid");
+      document.getElementById("won-counter").textContent = `${chars.length} / 99`;
+      const grid = document.getElementById("won-grid");
       grid.innerHTML = "";
       for (let i = 0; i < 100; i++) {
         const cell = document.createElement("div");
@@ -736,65 +687,25 @@
       }
     }
 
-    function copySampleForm() {
-      const txt = "성명: MD SABBIR HOSSAIN\n국적: BANGLADESH\n생년월일: 1993.05.10\n외국인등록번호: 930510-5XXXXXX\n체류지: 충청남도 아산시 신창면 서부북로 929";
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => notify("복사됨"));
-      }
+    function onTypeSearch() {
+      renderDecomposer();
+      renderOffline();
     }
 
-    function onSearchInput() {
+    function setWord(w) {
+      document.getElementById("search-box").value = w;
       renderDecomposer();
-      renderMatches();
-    }
-
-    function onSearchSubmit() {
-      const q = currentQuery();
-      if (q && q === getSecretPin()) {
-        document.getElementById("main-search").value = "";
-        openSecretAuth();
-        return;
-      }
-      renderDecomposer();
-      renderMatches();
-      lookupOnline();
-    }
-
-    function selectSample(word) {
-      document.getElementById("main-search").value = word;
-      renderDecomposer();
-      renderMatches();
-      lookupOnline();
+      renderOffline();
     }
 
     function clearSearch() {
-      document.getElementById("main-search").value = "";
+      document.getElementById("search-box").value = "";
       renderDecomposer();
-      renderMatches();
-      document.getElementById("online-results").innerHTML = "";
+      renderOffline();
+      document.getElementById("online-items").innerHTML = "";
     }
 
-    function setActiveTab(name) {
-      const tabs = ["dict", "words", "quiz", "writing", "forms"];
-      tabs.forEach((t) => {
-        const panel = document.getElementById(`view-${t}`);
-        if (panel) panel.classList.toggle("hidden", t !== name);
-        const btn = document.getElementById(`tab-${t}`);
-        if (btn) {
-          const active = t === name;
-          btn.classList.toggle("border-[#03c75a]", active);
-          btn.classList.toggle("text-[#03c75a]", active);
-          btn.classList.toggle("border-transparent", !active);
-          btn.classList.toggle("text-gray-500", !active);
-        }
-      });
-
-      if (name === "words") renderFullWordlist();
-      if (name === "quiz") loadQuizQuestion();
-      if (name === "writing") drawWonguji();
-    }
-
-    function speak(text) {
+    function speakWord(text) {
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
@@ -803,50 +714,54 @@
       window.speechSynthesis.speak(u);
     }
 
-    function speakTarget() {
-      speak(currentQuery() || "적응하다");
-    }
-
-    function openAddWordModal() {
-      const m = document.getElementById("modal-add-word");
+    function openWordModal() {
+      const m = document.getElementById("word-modal");
       m.classList.remove("hidden");
       m.classList.add("flex");
     }
 
-    function closeAddWordModal() {
-      const m = document.getElementById("modal-add-word");
+    function closeWordModal() {
+      const m = document.getElementById("word-modal");
       m.classList.add("hidden");
       m.classList.remove("flex");
     }
 
-    function addNewWord() {
-      const kr = document.getElementById("w-kr").value.trim();
-      const bn = document.getElementById("w-bn").value.trim();
-      const ex = document.getElementById("w-ex").value.trim();
+    function saveWord() {
+      const kr = document.getElementById("add-kr").value.trim();
+      const bn = document.getElementById("add-bn").value.trim();
+      const ex = document.getElementById("add-ex").value.trim();
       if (!kr || !bn) {
-        notify("단어와 뜻 입력 필요");
+        toast("단어와 বাংলা অর্থ 입력 필요");
         return;
       }
-      const list = JSON.parse(localStorage.getItem(DB.words) || "[]");
-      list.unshift({ kr, bn, pos: "내 단어", ex: ex || `${kr} 예문.` });
-      localStorage.setItem(DB.words, JSON.stringify(list));
-      document.getElementById("w-kr").value = "";
-      document.getElementById("w-bn").value = "";
-      document.getElementById("w-ex").value = "";
-      closeAddWordModal();
-      renderMatches();
-      renderFullWordlist();
-      notify("단어 저장됨");
+      const list = JSON.parse(localStorage.getItem(STORE.words) || "[]");
+      list.unshift({ kr, bn, ex: ex || `${kr} 예문.` });
+      localStorage.setItem(STORE.words, JSON.stringify(list));
+      document.getElementById("add-kr").value = "";
+      document.getElementById("add-bn").value = "";
+      document.getElementById("add-ex").value = "";
+      closeWordModal();
+      renderOffline();
+      toast("저장됨");
+    }
+
+    function renderAll() {
+      renderDecomposer();
+      renderOffline();
+      newQuiz();
+      renderWon();
     }
 
     function esc(s) {
       return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    (function start() {
-      renderDecomposer();
-      renderMatches();
-      lookupOnline();
+    (function init() {
+      if (sessionStorage.getItem(STORE.unlocked) === "1" && localStorage.getItem(STORE.pin)) {
+        unlockScreen();
+      } else {
+        setupLockState();
+      }
     })();
   </script>
 </body>

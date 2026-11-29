@@ -812,7 +812,7 @@
         <div class="card hero-card">
           <h2 class="bn" style="font-size:1.3rem;font-weight:800;">SABBIR KOREAN LANGUAGE</h2>
           <p class="bn" style="font-size:0.9rem;color:#DBEAFE;margin-top:4px;margin-bottom:14px;">
-            যেকোনো কোরিয়ান শব্দ লিখুন—বাংলা ও ইংরেজি অর্থ, উচ্চারণ, শব্দভাঙন, ব্যবহার ও উদাহরণ বাক্য জানুন।
+            যেকোনো কোরিয়ান শব্দ লিখুন—বাংলা ও ইংরেজি অর্থ, উচ্চারণ, শব্দভাঙন, হান্জা/উৎপত্তি ও উদাহরণ বাক্য জানুন।
           </p>
 
           <div class="search-box">
@@ -941,7 +941,7 @@
         </div>
 
         <div class="card">
-          <div class="section-title bn">📘 অর্থ ও বিস্তারিত বিশ্লেষণ</div>
+          <div class="section-title bn">📘 অর্থ, শব্দভাঙন ও উৎপত্তি বিশ্লেষণ</div>
           <div id="aiResult" class="ai-result-box bn">যেকোনো কোরিয়ান শব্দ লিখে Search চাপুন।</div>
         </div>
       </section>
@@ -1149,32 +1149,6 @@
       });
     }
 
-    function setupDynamicPwa() {
-      try {
-        const manifest = {
-          name: "SABBIR KOREAN LANGUAGE",
-          short_name: "Sabbir Korean",
-          start_url: window.location.href,
-          display: "standalone",
-          background_color: "#0038A8",
-          theme_color: "#0038A8",
-          icons: [
-            { src: FALLBACK_LOGO_URI, sizes: "192x192", type: "image/svg+xml" },
-            { src: FALLBACK_LOGO_URI, sizes: "512x512", type: "image/svg+xml" }
-          ]
-        };
-        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-        const url = URL.createObjectURL(blob);
-        let link = document.querySelector('link[rel="manifest"]');
-        if (!link) {
-          link = document.createElement("link");
-          link.rel = "manifest";
-          document.head.appendChild(link);
-        }
-        link.href = url;
-      } catch {}
-    }
-
     function getShareableWebsiteUrl() {
       if (CUSTOM_WEBSITE_URL && CUSTOM_WEBSITE_URL.trim()) return CUSTOM_WEBSITE_URL.trim();
       if (window.location.href && window.location.href.startsWith("http")) return window.location.href;
@@ -1211,7 +1185,7 @@
         gain2.gain.linearRampToValueAtTime(0.20, now + 0.14);
         gain2.gain.exponentialRampToValueAtTime(0.0008, now + 0.30);
         osc2.connect(gain2);
-        gain2.connect(ctx.destination);
+        osc2.connect(ctx.destination);
         osc2.start(now + 0.11);
         osc2.stop(now + 0.31);
       } catch {}
@@ -1232,12 +1206,55 @@
       { id: "w-5", kr: "마음", bnMain: "মন / অনুভূতি", enMain: "Heart / Mind", wordType: "순우리말", category: "অনুভূতি ও জীবন", favorite: true, learned: false, difficult: false, note: "마음에 들다", createdAt: Date.now() - 10000 }
     ];
 
+    const HANKUL_HANJA_LEXICON = {
+      "준": { hanja: "遵", bn: "মেনে চলা / অনুসরণ করা", en: "obey / comply" },
+      "법": { hanja: "法", bn: "আইন / নিয়ম / পদ্ধতি", en: "law / rule / method" },
+      "투": { hanja: "鬪", bn: "লড়াই / সংগ্রাম করা", en: "fight / struggle" },
+      "쟁": { hanja: "爭", bn: "প্রতিদ্বন্দ্বিতা / দাবি আদায়ের লড়াই", en: "contend / dispute" },
+      "존": { hanja: "尊", bn: "সম্মান / শ্রদ্ধা করা", en: "respect / honor" },
+      "중": { hanja: "重", bn: "গুরুত্ব / ভারী / মূল", en: "important / weight" },
+      "가": { hanja: "家", bn: "পরিবার / ঘর / ব্যক্তি", en: "family / house" },
+      "족": { hanja: "族", bn: "বংশ / গোষ্ঠী / দল", en: "clan / tribe / group" },
+      "약": { hanja: "約", bn: "চুক্তি / অঙ্গীকার / প্রায়", en: "promise / contract" },
+      "속": { hanja: "束", bn: "বাঁধা / প্রতিশ্রুতিবদ্ধ হওয়া", en: "bind / promise" },
+      "노": { hanja: "努", bn: "পরিশ্রম / চেষ্টা করা", en: "toil / exert" },
+      "력": { hanja: "力", bn: "শক্তি / সামর্থ্য / প্রচেষ্টা", en: "power / effort" },
+      "공": { hanja: "功 / 共", bn: "অধ্যয়ন / কাজ / একসাথে", en: "study / merit / together" },
+      "부": { hanja: "夫 / 部", bn: "শেখা / অনুশীলন / বিভাগ", en: "study / section" },
+      "학": { hanja: "學", bn: "শেখা / বিদ্যা / শিক্ষা", en: "learn / study" },
+      "교": { hanja: "敎", bn: "শিক্ষা দেওয়া / শেখানো", en: "teach / instruct" },
+      "생": { hanja: "生", bn: "জীবন / জন্ম / ছাত্র", en: "life / birth / student" },
+      "활": { hanja: "活", bn: "জীবন্ত / সক্রিয় / জীবনযাপন", en: "life / active" },
+      "사": { hanja: "事 / 社", bn: "কাজ / বিষয় / সমাজ বা প্রতিষ্ঠান", en: "affair / society / company" },
+      "회": { hanja: "會", bn: "সমিতি / সভা / মিলন", en: "association / meeting" },
+      "국": { hanja: "國", bn: "দেশ / রাষ্ট্র", en: "country / nation" },
+      "어": { hanja: "語", bn: "ভাষা / কথা", en: "language / word" },
+      "문": { hanja: "文 / 門", bn: "লেখা / সংস্কৃতি / দরজা", en: "writing / culture / gate" },
+      "화": { hanja: "化 / 花", bn: "পরিণত হওয়া / ফুল / পরিবর্তন", en: "change / flower" },
+      "정": { hanja: "情 / 政", bn: "আবেগ-অনুভূতি / নীতি বা শাসন", en: "feeling / politics" },
+      "신": { hanja: "信 / 新", bn: "বিশ্বাস / নতুন", en: "trust / new" },
+      "뢰": { hanja: "賴", bn: "নির্ভর করা / আস্থা রাখা", en: "rely on / trust" },
+      "행": { hanja: "行", bn: "চলা / আচরণ / কাজ", en: "go / act / behavior" },
+      "동": { hanja: "動 / 同", bn: "নড়াচড়া / সক্রিয় / একই", en: "move / same" },
+      "작": { hanja: "作", bn: "তৈরি করা / কাজ করা", en: "make / work" },
+      "업": { hanja: "業", bn: "কাজ / পেশা / কর্ম", en: "work / business / industry" },
+      "경": { hanja: "經 / 景", bn: "পরিচালনা / অভিজ্ঞতা / দৃশ্য", en: "manage / experience / scenery" },
+      "제": { hanja: "濟 / 制", bn: "উদ্ধার বা কল্যাণ / নিয়ম বা ব্যবস্থা", en: "relief / system / rule" },
+      "안": { hanja: "安", bn: "নিরাপদ / শান্তি / স্থির", en: "safe / peace" },
+      "전": { hanja: "全 / 戰", bn: "সম্পূর্ণ বা নিরাপদ / যুদ্ধ বা লড়াই", en: "whole / safety / battle" },
+      "자": { hanja: "自 / 者", bn: "নিজে / ব্যক্তি বা বিষয়", en: "self / person" },
+      "유": { hanja: "由 / 類", bn: "কারণ বা স্বাধীনতা / প্রকার", en: "reason / freedom / kind" },
+      "평": { hanja: "平", bn: "সমান / শান্ত / সমতল", en: "flat / equal / peace" },
+      "등": { hanja: "等", bn: "সমান / শ্রেণি / ইত্যাদি", en: "equal / class / etc." }
+    };
+
     const CURATED_DICTIONARY = {
       "준법 투쟁": {
         kr: "준법 투쟁",
         roman: "junbeop tujaeng",
         bnPron: "জুনবপ তুজ্যাং",
-        breakdown: "준법 (遵法 - আইন/নিয়ম মেনে চলা) + 투쟁 (鬪爭 - সংগ্রাম/দাবি আদায়ের লড়াই)",
+        partsBreakdown: "준법 (আইন/নিয়ম মানা) + 투쟁 (সংগ্রাম/দাবি আদায়ের লড়াই)",
+        originDetail: "한자어(漢字語) গঠন:\n• 준 (遵): মেনে চলা / অনুসরণ করা\n• 법 (法): আইন / নিয়মকানুন\n  → 준법 (遵法) = আইন ও নিয়মকানুন মেনে চলা\n• 투 (鬪): লড়াই করা\n• 쟁 (爭): দাবি আদায়ের সংগ্রাম বা বিরোধ\n  → 투쟁 (鬪爭) = দাবি আদায়ের সংগ্রাম\nউৎপত্তি ও ভাবার্থ: সরাসরি সংঘর্ষ বা আইন ভাঙার বদলে আইন ও নিয়মকানুনকে কঠোরভাবে মেনে চলে দাবি আদায় বা প্রতিবাদ করার কৌশল থেকেই এই শব্দগুচ্ছের উৎপত্তি।",
         bnMeaning: "আইনসম্মত আন্দোলন / নিয়মকানুন অক্ষরে অক্ষরে মেনে দাবি আদায়ের প্রতিবাদ",
         enMeaning: "Work-to-rule protest / lawful struggle / strictly following rules as a form of protest",
         usage: "কর্মক্ষেত্র, শ্রমিক আন্দোলন বা প্রাতিষ্ঠানিক প্রতিবাদে যখন কর্মীরা ওভারটাইম না করে বা প্রতিটি নিয়ম কড়াকড়িভাবে মেনে কাজ বন্ধ বা ধীর করে দাবি জানায়, তখন একে 준법 투쟁 বলা হয়।",
@@ -1255,13 +1272,14 @@
             en: "Unlike an illegal strike, a lawful struggle takes place within legal boundaries."
           }
         ],
-        tip: "준법 (নিয়ম মানা) + 투쟁 (লড়াই) — দুটো শব্দ একসাথে মনে রাখলে 'নিয়ম মেনে দাবি আদায়ের লড়াই' সহজে মনে থাকবে।"
+        tip: "준법 (নিয়ম মানা) + 투쟁 (লড়াই) — দুটো অংশ আলাদা করে মনে রাখলে 'নিয়ম মেনে দাবি আদায়ের লড়াই' সহজে মনে থাকবে।"
       },
       "사랑": {
         kr: "사랑",
         roman: "sarang",
         bnPron: "সারং",
-        breakdown: "순우리말 (Native Korean noun & verb root 사랑하다)",
+        partsBreakdown: "사랑 (ভালোবাসা / স্নেহ) — খাঁটি কোরিয়ান শব্দ (순우리말)",
+        originDetail: "순우리말(純우리말 - খাঁটি কোরিয়ান শব্দ) উৎপত্তি:\n• মধ্য কোরিয়ান ভাষায় এর পূর্বরূপ ছিল '사' (saram — ভাব বা ভালোবাসা/মমতা অর্থে ব্যবহৃত হতো)।\n• সময়ের সাথে তা আধুনিক কোরিয়ান '사랑' রূপে এসে ভালোবাসা, স্নেহ ও গভীর টানের অর্থে প্রতিষ্ঠিত হয়েছে।",
         bnMeaning: "ভালোবাসা / স্নেহ / গভীর মমতা",
         enMeaning: "Love / affection",
         usage: "পরিবার, সঙ্গী, বন্ধু বা কোনো কিছুর প্রতি গভীর ভালোবাসা বোঝাতে 사랑 ব্যবহৃত হয়। ক্রিয়া হিসেবে 사랑하다 (ভালোবাসা) হয়।",
@@ -1285,7 +1303,8 @@
         kr: "존중",
         roman: "jonjung",
         bnPron: "জোনজুং",
-        breakdown: "존 (尊 - সম্মান করা) + 중 (重 - গুরুত্ব দেওয়া)",
+        partsBreakdown: "존 (সম্মান করা) + 중 (গুরুত্ব দেওয়া)",
+        originDetail: "한자어(漢字語) গঠন:\n• 존 (尊): সম্মান বা শ্রদ্ধা করা\n• 중 (重): গুরুত্ব দেওয়া বা মূল্যবান মনে করা\nউৎপত্তি ও ভাবার্থ: কারও ব্যক্তিত্ব, মতামত বা অবস্থানকে মূল্যবান ও গুরুত্বপূর্ণ মনে করে সম্মান জানানোর ধারণা থেকে 존중 শব্দটি তৈরি হয়েছে।",
         bnMeaning: "সম্মান / শ্রদ্ধা / গুরুত্ব প্রদান",
         enMeaning: "Respect / esteem / regard",
         usage: "অন্যের মতামত, সংস্কৃতি বা ব্যক্তিত্বকে সম্মান ও গুরুত্ব দেওয়ার ক্ষেত্রে 존중하다 ব্যবহার করা হয়।",
@@ -1338,7 +1357,6 @@
     let currentStudyTab = "flashcards";
     let flashcardIndex = 0;
     let flashcardFlipped = false;
-    let deferredInstallPrompt = null;
     let failedAttempts = 0;
     let lockoutUntil = 0;
 
@@ -1687,6 +1705,42 @@
       return out.trim();
     }
 
+    async function buildBrokenPartsAndOrigin(krForm) {
+      const words = krForm.trim().split(/\s+/).filter(Boolean);
+      const syllableChars = [...krForm].filter((ch) => /[가-힣]/.test(ch));
+
+      const matchedLexicon = syllableChars
+        .map((ch) => (HANKUL_HANJA_LEXICON[ch] ? { ch, ...HANKUL_HANJA_LEXICON[ch] } : null))
+        .filter(Boolean);
+
+      const partMeanings = [];
+      for (const w of words) {
+        const m = await translateViaFreeApi(w, "ko", "bn");
+        partMeanings.push(`${w} (${m || estimateRomanization(w)})`);
+      }
+
+      const partsBreakdown = partMeanings.join(" + ");
+
+      let originDetail = "";
+      if (matchedLexicon.length > 0) {
+        const lexLines = matchedLexicon.map(
+          (item) => `• ${item.ch} (${item.hanja} — ${item.bn} / ${item.en})`
+        );
+        originDetail = [
+          `সম্ভবত হান্জা (漢字語) বা যৌগিক শব্দ হিসেবে গঠিত:`,
+          ...lexLines,
+          `উৎপত্তি ও অর্থের গড়ন: আলাদা অংশগুলোর অর্থ (${partMeanings.join(" + ")}) মিলে মূল শব্দ "${krForm}"-এর সামগ্রিক অর্থ তৈরি হয়েছে।`
+        ].join("\n");
+      } else {
+        originDetail = [
+          `শব্দভাঙন: ${partsBreakdown}`,
+          `উৎপত্তি ও অর্থের গড়ন: "${krForm}" শব্দটির খণ্ডাংশ (${partMeanings.join(" + ")}) একত্রিত হয়ে প্রেক্ষাপট অনুযায়ী এর নির্দিষ্ট অর্থ ও ব্যবহার তৈরি করেছে।`
+        ].join("\n");
+      }
+
+      return { partsBreakdown, originDetail };
+    }
+
     function formatPeakDetailBlock(data) {
       const exLines = (data.examples || []).map((ex, idx) =>
         `${idx + 1}) ${ex.kr}\n   • উচ্চারণ: ${ex.roman}\n   • বাংলা: ${ex.bn}\n   • English: ${ex.en}`
@@ -1695,7 +1749,8 @@
       return [
         `🇰🇷 শব্দ / বাক্য: ${data.kr}`,
         `🔊 উচ্চারণ: ${data.bnPron} (${data.roman})`,
-        `🧩 শব্দভাঙন ও গঠন: ${data.breakdown}`,
+        `🧩 শব্দ ভেঙে ভাঙা অর্থ: ${data.partsBreakdown}`,
+        `🧬 কীভাবে উৎপত্তি ও হান্জা/মূল ব্যাখ্যা:\n${data.originDetail}`,
         `🇧🇩 বাংলা অর্থ: ${data.bnMeaning}`,
         `🇺🇸 English Meaning: ${data.enMeaning}`,
         `📌 ব্যবহার ও প্রেক্ষাপট: ${data.usage}`,
@@ -1748,10 +1803,7 @@
         bnMeaning = trimmed;
       }
 
-      const syllables = [...krForm].filter((ch) => ch.trim() !== "");
-      const syllableBreakdown = syllables.length > 1
-        ? syllables.map((s) => `${s} [${estimateRomanization(s)}]`).join(" + ")
-        : `${krForm} [${estimateRomanization(krForm)}]`;
+      const { partsBreakdown, originDetail } = await buildBrokenPartsAndOrigin(krForm);
 
       const ex1Kr = `${krForm}에 대해 잘 알아요.`;
       const ex2Kr = `오늘 ${krForm} 연습을 했어요.`;
@@ -1767,7 +1819,8 @@
         kr: krForm,
         roman: estimateRomanization(krForm) || "-",
         bnPron: "কোরিয়ান উচ্চারণ (🔊 শুনুন বোতাম চাপুন)",
-        breakdown: `${syllableBreakdown}${localMatch?.wordType ? ` • ধরন: ${localMatch.wordType}` : ""}`,
+        partsBreakdown: `${partsBreakdown}${localMatch?.wordType ? ` [${localMatch.wordType}]` : ""}`,
+        originDetail,
         bnMeaning,
         enMeaning,
         usage: localMatch?.note
@@ -1787,7 +1840,7 @@
             en: ex2En || `Today I practiced "${enMeaning}".`
           }
         ],
-        tip: `"${krForm}" (${bnMeaning} / ${enMeaning}) শব্দটি ফ্ল্যাশকার্ডে বা উদাহরণ বাক্যের সাথে জোরে উচ্চারণ করে পড়লে দ্রুত মনে থাকে।`
+        tip: `${partsBreakdown} — অংশগুলো আলাদা করে বুঝে নিলে "${krForm}" (${bnMeaning}) সহজে মনে থাকবে।`
       });
     }
 
@@ -1815,7 +1868,7 @@
 
       searchBtn.disabled = true;
       searchBtn.textContent = "খুঁজছে...";
-      resultBox.textContent = `"${word}"-এর বিস্তারিত বিশ্লেষণ তৈরি করা হচ্ছে...`;
+      resultBox.textContent = `"${word}"-এর শব্দভাঙন, উৎপত্তি ও অর্থ বিশ্লেষণ করা হচ্ছে...`;
 
       try {
         resultBox.textContent = await buildPeakDetailForQuery(word, languageMode.value);
@@ -1938,21 +1991,6 @@
       `;
       document.getElementById("closeInstallModalBtn").addEventListener("click", () => modal.classList.add("hidden"));
       document.getElementById("gotInstallGuideBtn").addEventListener("click", () => modal.classList.add("hidden"));
-    }
-
-    async function triggerAppInstall() {
-      if (deferredInstallPrompt) {
-        try {
-          deferredInstallPrompt.prompt();
-          const choice = await deferredInstallPrompt.userChoice;
-          deferredInstallPrompt = null;
-          if (choice && choice.outcome === "accepted") {
-            showToast("অ্যাপ ইনস্টল শুরু হয়েছে!");
-            return;
-          }
-        } catch {}
-      }
-      openInstallGuideModal();
     }
 
     async function runTranslation() {
@@ -2404,11 +2442,6 @@
       document.getElementById("settingsGuestSelect").value = appSettings.guestEnabled ? "enabled" : "disabled";
     }
 
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-    });
-
     function dismissSplashSafely() {
       const splash = document.getElementById("splashScreen");
       if (!splash || splash.dataset.done === "1") return;
@@ -2423,7 +2456,6 @@
     document.addEventListener("DOMContentLoaded", () => {
       try {
         applyBrandLogos();
-        setupDynamicPwa();
         applyTheme(appSettings.theme);
         initPatternGrid();
 
@@ -2522,7 +2554,7 @@
       });
       document.getElementById("copyWebsiteBtn").addEventListener("click", () => copyTextToClipboard(getShareableWebsiteUrl(), "ওয়েবসাইট লিংক কপি করা হয়েছে।"));
       document.getElementById("openQrModalBtn").addEventListener("click", openQrModal);
-      document.getElementById("installAppBtn").addEventListener("click", triggerAppInstall);
+      document.getElementById("installAppBtn").addEventListener("click", openInstallGuideModal);
 
       document.getElementById("searchBtn").addEventListener("click", () => searchAIWord());
       document.getElementById("wordInput").addEventListener("keydown", (event) => {

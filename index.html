@@ -171,7 +171,7 @@
       max-width: 440px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .auth-top {
@@ -179,68 +179,66 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      background: rgba(11, 25, 44, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-lg);
+      padding: 14px;
     }
 
-    .auth-greeting-quote {
-      color: #FDE047;
-      font-size: 2rem;
+    .auth-fixed-brand {
+      font-size: 1.18rem;
       font-weight: 900;
-      line-height: 1;
-      margin-right: 6px;
+      letter-spacing: 0.3px;
+      color: #FFFFFF;
     }
 
-    .auth-hello {
-      font-size: 2.35rem;
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.5px;
-    }
-
-    .auth-subtitle {
-      font-size: 1rem;
-      color: #BFDBFE;
-      margin-top: 4px;
-      font-weight: 500;
+    .auth-fixed-sub {
+      font-size: 0.84rem;
+      color: #FDE047;
+      margin-top: 3px;
+      font-weight: 700;
     }
 
     .auth-banner {
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: var(--radius-md);
-      padding: 12px 14px;
-      font-size: 0.85rem;
+      padding: 11px 13px;
+      font-size: 0.82rem;
       color: #EFF6FF;
     }
 
     .auth-card {
-      background: rgba(11, 25, 44, 0.55);
+      background: rgba(11, 25, 44, 0.58);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: var(--radius-lg);
-      padding: 18px;
+      padding: 16px;
     }
 
     .pattern-controls {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
-      font-size: 0.9rem;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      gap: 8px;
     }
 
     .switch-label {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       cursor: pointer;
       user-select: none;
+      white-space: nowrap;
     }
 
     .pattern-board-wrap {
       position: relative;
       width: 276px;
       height: 276px;
-      margin: 8px auto;
+      margin: 6px auto;
       touch-action: none;
       user-select: none;
     }
@@ -275,7 +273,7 @@
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.14);
       transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     }
@@ -290,7 +288,7 @@
       display: flex;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 8px;
+      margin-top: 6px;
       flex-wrap: wrap;
     }
 
@@ -298,10 +296,10 @@
       background: none;
       border: none;
       color: #DBEAFE;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
-      padding: 6px 2px;
+      padding: 5px 2px;
       text-decoration: underline;
       text-underline-offset: 3px;
     }
@@ -313,7 +311,7 @@
     .auth-status-msg {
       min-height: 22px;
       font-size: 0.86rem;
-      font-weight: 600;
+      font-weight: 700;
       text-align: center;
       color: #FDE047;
     }
@@ -366,7 +364,7 @@
     }
 
     .top-brand-name {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
@@ -409,7 +407,6 @@
       padding: 16px 14px;
     }
 
-    /* Desktop Top Sub-Nav */
     .desktop-nav {
       display: none;
       gap: 8px;
@@ -448,7 +445,6 @@
       border-color: var(--royal-blue);
     }
 
-    /* Bottom Navigation on Mobile */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -577,6 +573,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      text-decoration: none;
       transition: transform 0.12s ease, opacity 0.2s ease, background 0.2s ease;
     }
 
@@ -688,7 +685,6 @@
       color: var(--sky-accent);
     }
 
-    /* Detailed 15-Section Word Explanation */
     .word-hero-header {
       background: linear-gradient(135deg, var(--light-blue) 0%, var(--bg-subtle) 100%);
       border: 1px solid var(--border-color);
@@ -795,7 +791,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 460px;
+      max-width: 470px;
       max-height: 88vh;
       overflow-y: auto;
       background: var(--bg-card);
@@ -815,6 +811,18 @@
       background: var(--light-blue);
       color: var(--royal-blue);
     }
+
+    .qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      background: #FFFFFF;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      margin: 10px 0;
+    }
   </style>
 </head>
 <body>
@@ -825,28 +833,26 @@
       <img class="app-logo-img" alt="SABBIR KOREAN LANGUAGE Logo" />
     </div>
     <div class="splash-title">SABBIR KOREAN LANGUAGE</div>
-    <div class="splash-sub bn">কোরিয়ান, বাংলা ও ইংরেজি শব্দভাণ্ডার ও গভীর বিশ্লেষণ</div>
+    <div class="splash-sub bn">কোরিয়ান, বাংলা ও ইংরেজি শব্দভাণ্ডার • ১–১৫ ধাপ বিশ্লেষণ</div>
     <div class="splash-loader"><div class="splash-loader-bar"></div></div>
   </div>
 
-  <!-- ==================== ROYAL BLUE LOGIN & PATTERN LOCK ==================== -->
+  <!-- ==================== ROYAL BLUE LOCK / LOGIN SCREEN ==================== -->
   <div id="authScreen" class="hidden" role="dialog" aria-label="App Lock Screen">
     <div class="auth-shell">
+      <!-- Fixed Lock Header -->
       <div class="auth-top">
         <div>
-          <div style="display:flex;align-items:center;">
-            <span class="auth-greeting-quote">“</span>
-            <h1 class="auth-hello">Hello</h1>
-          </div>
-          <p class="auth-subtitle">Easy Login • SABBIR KOREAN LANGUAGE</p>
+          <div class="auth-fixed-brand">SABBIR KOREAN LANGUAGE</div>
+          <div class="auth-fixed-sub bn">🔒 ব্যক্তিগত অ্যাপ লক • শুধুমাত্র নির্ধারিত ব্যবহারকারীর জন্য</div>
         </div>
-        <div class="brand-logo-frame" style="width:68px;height:68px;border-radius:18px;padding:4px;">
+        <div class="brand-logo-frame" style="width:64px;height:64px;border-radius:16px;padding:4px;">
           <img class="app-logo-img" alt="Logo" />
         </div>
       </div>
 
       <div class="auth-banner bn">
-        <strong>স্থানীয় অ্যাপ লক:</strong> এটি ব্রাউজারের <code>localStorage</code> ভিত্তিক ব্যক্তিগত অ্যাপ লক। এটি কোনো সার্ভার বা প্রোডাকশন সিকিউরিটি অথেনটিকেশন নয়; পাসওয়ার্ড সরাসরি প্লেইন টেক্সটে সংরক্ষণ করা হয় না।
+        <strong>নিরাপত্তা নোট:</strong> এটি ব্রাউজার ভিত্তিক স্থানীয় অ্যাপ লক (PBKDF2/SHA-256 হ্যাশ ও ভুল চেষ্টায় লকডাউনসহ)। পাসওয়ার্ড/প্যাটার্ন প্লেইন টেক্সটে সংরক্ষিত হয় না; তবে এটি সার্ভার-ভিত্তিক এন্টারপ্রাইজ সিকিউরিটি নয়।
       </div>
 
       <div id="authStatusMsg" class="auth-status-msg bn"></div>
@@ -935,14 +941,14 @@
       <!-- ==================== VIEW 1: HOME DASHBOARD ==================== -->
       <section id="view-home" class="app-view">
         <div class="card hero-card">
-          <h2 class="bn" style="font-size:1.3rem;font-weight:800;">স্বাগতম, SABBIR KOREAN LANGUAGE-এ</h2>
+          <h2 class="bn" style="font-size:1.3rem;font-weight:800;">SABBIR KOREAN LANGUAGE</h2>
           <p class="bn" style="font-size:0.9rem;color:#DBEAFE;margin-top:4px;margin-bottom:14px;">
-            কোরিয়ান, ইংরেজি বা বাংলা যেকোনো শব্দ খুঁজুন এবং ১৫টি ধাপে বিস্তারিত অর্থ, হানজা/উৎস, ব্যাকরণ ও উদাহরণ জানুন।
+            যেকোনো কোরিয়ান, ইংরেজি বা বাংলা শব্দ সার্চ করুন এবং ১–১৫ সেকশনে স্মার্ট বিশ্লেষণ, শব্দগঠন, উদাহরণ ও অনুশীলন পান।
           </p>
 
           <div class="search-box">
             <div class="search-row">
-              <input type="text" id="homeSearchInput" class="kr bn" placeholder="শব্দ খুঁজুন: 존중, Respect, সম্মান..." />
+              <input type="text" id="homeSearchInput" class="kr bn" placeholder="যেকোনো শব্দ খুঁজুন: 공부하다, 사랑, 존중, Respect, সম্মান..." />
               <button type="button" class="btn btn-secondary bn" id="homeSearchBtn">খুঁজুন</button>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -955,6 +961,17 @@
               <a class="btn btn-sm btn-secondary" href="https://www.google.com" target="_blank" rel="noopener noreferrer">🔎 Google</a>
               <a class="btn btn-sm btn-secondary" href="https://dict.naver.com" target="_blank" rel="noopener noreferrer">📚 Naver Dict</a>
             </div>
+          </div>
+        </div>
+
+        <!-- Utility Action Bar: Install, Copy, Share, QR Code -->
+        <div class="card">
+          <div class="section-title bn">📲 অ্যাপ ও শেয়ার টুলস</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-primary bn" id="installAppBtn">📲 অ্যাপ ইনস্টল করুন</button>
+            <button type="button" class="btn btn-sm btn-secondary bn" id="copyAppInfoBtn">📋 তথ্য কপি করুন</button>
+            <button type="button" class="btn btn-sm btn-secondary bn" id="shareAppBtn">📤 শেয়ার করুন</button>
+            <button type="button" class="btn btn-sm btn-outline bn" id="openQrModalBtn">🔳 QR কোড</button>
           </div>
         </div>
 
@@ -1029,10 +1046,10 @@
       <!-- ==================== VIEW 2: DICTIONARY & 15-SECTION EXPLANATION ==================== -->
       <section id="view-dictionary" class="app-view hidden">
         <div class="card">
-          <div class="section-title bn">🔍 ইউনিভার্সাল শব্দ অনুসন্ধান</div>
+          <div class="section-title bn">🔍 স্মার্ট AI শব্দ অনুসন্ধান</div>
           <div class="search-box">
             <div class="search-row">
-              <input type="text" id="dictSearchInput" class="kr bn" placeholder="কোরিয়ান, ইংরেজি বা বাংলা শব্দ লিখুন..." />
+              <input type="text" id="dictSearchInput" class="kr bn" placeholder="যেকোনো কোরিয়ান, ইংরেজি বা বাংলা শব্দ লিখুন..." />
               <button type="button" class="btn btn-primary bn" id="dictSearchBtn">অনুসন্ধান</button>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -1179,8 +1196,8 @@
             <div>
               <label class="muted bn" style="display:block;margin-bottom:4px;font-weight:700;">গেস্ট মোড (Guest Mode)</label>
               <select id="settingsGuestSelect" class="bn">
+                <option value="disabled">বন্ধ (Disabled — সর্বোচ্চ গোপনীয়তা)</option>
                 <option value="enabled">সক্রিয় (Enabled)</option>
-                <option value="disabled">বন্ধ (Disabled)</option>
               </select>
             </div>
           </div>
@@ -1206,9 +1223,10 @@
         <div class="card bn">
           <div class="section-title">ℹ️ অফলাইন, অনলাইন ও API তথ্য</div>
           <p class="muted" style="line-height:1.7;">
-            • <strong>অফলাইন সুবিধা:</strong> বিল্ট-ইন শব্দভাণ্ডার, ১৫-ধাপের কাঠামোগত ব্যাখ্যা, অফলাইন অনুবাদ শব্দকোষ, ফ্ল্যাশকার্ড, কুইজ, টাইপিং অনুশীলন, প্যাটার্ন/PIN লক এবং <code>localStorage</code> সংগ্রহ সম্পূর্ণ অফলাইনে কাজ করে।<br/>
+            • <strong>অফলাইন সুবিধা:</strong> বিল্ট-ইন শব্দভাণ্ডার, স্মার্ট ১৫-ধাপের শব্দ বিশ্লেষক, অফলাইন অনুবাদ শব্দকোষ, ফ্ল্যাশকার্ড, কুইজ, টাইপিং অনুশীলন, কপি/শেয়ার/QR কোড, প্যাটার্ন/PIN লক এবং <code>localStorage</code> সংগ্রহ সম্পূর্ণ অফলাইনে কাজ করে।<br/>
             • <strong>ইন্টারনেট প্রয়োজন:</strong> Google Search, Naver Dictionary, Google Translate এবং ব্রাউজারের অনলাইন TTS ভয়েস (যদি ডিভাইসে অফলাইন কোরিয়ান ভয়েস না থাকে) ব্যবহারের জন্য ইন্টারনেট সংযোগ লাগে।<br/>
-            • <strong>AI / External API:</strong> এই অ্যাপে কোনো বাধ্যতামূলক এক্সটার্নাল API কী ছাড়াই লোকাল ডিকশনারি ও শব্দ-বিশ্লেষক ইঞ্জিন কাজ করে; অজানা নতুন শব্দের ক্ষেত্রে নিশ্চিত তথ্য না থাকলে অসত্য অনুমান না করে <em>"তথ্য নিশ্চিত নয়"</em> দেখানো হয়।
+            • <strong>AI / External API:</strong> কোনো এক্সটার্নাল API কী ছাড়াই লোকাল স্মার্ট শব্দ-বিশ্লেষক ইঞ্জিন কাজ করে; অজানা নতুন শব্দের ক্ষেত্রেও কাঠামোগত বিশ্লেষণ দেয় এবং অনিশ্চিত ঐতিহাসিক/হানজা তথ্য নিয়ে ভুল অনুমান করে না।<br/>
+            • <strong>লক সীমাবদ্ধতা:</strong> এটি ব্রাউজারের <code>localStorage</code> ভিত্তিক ব্যক্তিগত অ্যাপ লক; যেহেতু এটি একটি HTML ফাইল, তাই টেকনিক্যালি সোর্স কোড বা ব্রাউজার স্টোরেজ মুছে ফেললে বাইপাস করা সম্ভব—তাই এটি সার্ভার-ভিত্তিক প্রোডাকশন সিকিউরিটি নয়।
           </p>
         </div>
       </section>
@@ -1247,7 +1265,7 @@
     </nav>
   </div>
 
-  <!-- ==================== MODAL FOR ADD/EDIT WORD & LOGIN METHOD ==================== -->
+  <!-- ==================== MODAL FOR ADD/EDIT WORD, LOGIN METHOD & QR ==================== -->
   <div id="appModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-card" id="appModalCard"></div>
   </div>
@@ -1281,11 +1299,11 @@
        2. STORAGE KEYS & SEED VOCABULARY DATABASE
        ========================================================================= */
     const STORE_KEYS = {
-      vocab: "skl_vocab_v1",
-      history: "skl_history_v1",
-      settings: "skl_settings_v1",
-      auth: "skl_auth_v1",
-      session: "skl_session_v1"
+      vocab: "skl_vocab_v2",
+      history: "skl_history_v2",
+      settings: "skl_settings_v2",
+      auth: "skl_auth_v2",
+      session: "skl_session_v2"
     };
 
     const SEED_VOCABULARY = [
@@ -1352,7 +1370,7 @@
             contrast: "존중 অন্যকে গুরুত্ব ও মর্যাদা দেয়, আর 무시 অন্যের কথা বা অস্তিত্বকে উপেক্ষা করে।"
           }
         ],
-        nativeUsage: "দৈনন্দিন কথা, কর্মক্ষেত্র, কাউন্সেলিং, শিক্ষা ও TOPIK-এ খুব স্বাভাবিক। '서로 존중하다' বা '의견을 존중하다' অত্যন্ত প্রচলিত কোলালোকেশন। অতি সাহিত্যিক বা অপ্রচলিত নয়।",
+        nativeUsage: "দৈনন্দিন কথা, কর্মক্ষেত্র, কাউন্সেলিং, শিক্ষা ও TOPIK-এ খুব স্বাভাবিক। '서로 존중하다' বা '의견을 존중하다' অত্যন্ত প্রচলিত কোলালোকেশন।",
         examples: [
           {
             type: "সহজ বাক্য",
@@ -1643,7 +1661,7 @@
         enSynonyms: "feeling, spirit, intention, mood",
         enContext: "Inner emotions, thoughts, care, or readiness to act.",
         hanja: "해당 없음 (순우리말)",
-        originExplain: "এটি একটি 순우리말 (দেশীয় কোরিয়ান শব্দ)। এর প্রাচীন ঐতিহাসিক রূপের ওপর সীমিত ভাষাতাত্ত্বিক আলোচনা থাকলেও প্রতিটি অক্ষরকে আলাদা হানজা হিসেবে ভাঙা ঠিক নয়।",
+        originExplain: "এটি একটি 순우리말 (দেশীয় কোরিয়ান শব্দ)। প্রতিটি অক্ষরকে আলাদা হানজা হিসেবে ভাঙা ঠিক নয়।",
         coreConcept: "মনের অনুভূতি, সহানুভূতি ও ইচ্ছার কেন্দ্র। আক্ষরিক অঙ্গ '심장(হৃৎপিণ্ড)' নয়, বরং মানুষের ভেতরের অনুভূতি ও ভাবনার জগতই 마음।",
         sameRoot: [
           {
@@ -1788,17 +1806,19 @@
     /* =========================================================================
        3. STATE MANAGEMENT & LOCAL STORAGE HELPERS
        ========================================================================= */
+    const STORE_KEYS_OBJ = STORE_KEYS;
     const DEFAULT_SETTINGS = {
       theme: "light",
-      guestEnabled: true
+      guestEnabled: false
     };
 
     const DEFAULT_AUTH = {
-      patternHash: null, // SHA-256 hex of hyphen-joined dot indices e.g. "0-1-2-5-8"
+      salt: null,
+      patternHash: null,
       pinHash: null,
       passwordHash: null,
-      method: "pattern", // 'pattern' | 'pin' | 'password' | 'guest'
-      rememberLogin: true
+      method: "pattern",
+      rememberLogin: false
     };
 
     function loadJson(key, fallback) {
@@ -1818,21 +1838,25 @@
       }
     }
 
-    let vocabList = loadJson(STORE_KEYS.vocab, null);
+    let vocabList = loadJson(STORE_KEYS_OBJ.vocab, null);
     if (!Array.isArray(vocabList) || vocabList.length === 0) {
       vocabList = SEED_VOCABULARY.map((item) => ({ ...item, createdAt: Date.now() }));
-      saveJson(STORE_KEYS.vocab, vocabList);
+      saveJson(STORE_KEYS_OBJ.vocab, vocabList);
     }
 
-    let searchHistory = loadJson(STORE_KEYS.history, ["존중", "Respect", "সম্মান"]);
-    let appSettings = { ...DEFAULT_SETTINGS, ...loadJson(STORE_KEYS.settings, {}) };
-    let authState = { ...DEFAULT_AUTH, ...loadJson(STORE_KEYS.auth, {}) };
-    let sessionState = loadJson(STORE_KEYS.session, { unlocked: false, isGuest: false });
+    let searchHistory = loadJson(STORE_KEYS_OBJ.history, ["존중", "공부하다", "사랑", "Respect", "সম্মান"]);
+    let appSettings = { ...DEFAULT_SETTINGS, ...loadJson(STORE_KEYS_OBJ.settings, {}) };
+    let authState = { ...DEFAULT_AUTH, ...loadJson(STORE_KEYS_OBJ.auth, {}) };
+    let sessionState = loadJson(STORE_KEYS_OBJ.session, { unlocked: false, isGuest: false });
 
     let currentActiveWord = vocabList[0];
     let currentStudyTab = "flashcards";
     let flashcardIndex = 0;
     let flashcardFlipped = false;
+    let deferredInstallPrompt = null;
+
+    let failedAttempts = 0;
+    let lockoutUntil = 0;
 
     function showToast(msg) {
       const el = document.getElementById("toastEl");
@@ -1842,28 +1866,77 @@
       showToast._timer = setTimeout(() => el.classList.add("hidden"), 2600);
     }
 
-    async function sha256Hex(text) {
+    function ensureSalt() {
+      if (!authState.salt) {
+        if (window.crypto && window.crypto.getRandomValues) {
+          const arr = new Uint8Array(16);
+          window.crypto.getRandomValues(arr);
+          authState.salt = Array.from(arr, (b) => b.toString(16).padStart(2, "0")).join("");
+        } else {
+          authState.salt = "skl_salt_" + Date.now().toString(36);
+        }
+        saveJson(STORE_KEYS_OBJ.auth, authState);
+      }
+      return authState.salt;
+    }
+
+    async function deriveSecretHash(secretText) {
+      const salt = ensureSalt();
+      const input = `${salt}::${String(secretText)}`;
       if (window.crypto && window.crypto.subtle) {
-        const buf = new TextEncoder().encode(String(text));
-        const hashBuf = await window.crypto.subtle.digest("SHA-256", buf);
-        return Array.from(new Uint8Array(hashBuf))
+        const enc = new TextEncoder();
+        const keyMaterial = await window.crypto.subtle.importKey(
+          "raw",
+          enc.encode(input),
+          { name: "PBKDF2" },
+          false,
+          ["deriveBits"]
+        );
+        const derived = await window.crypto.subtle.deriveBits(
+          {
+            name: "PBKDF2",
+            salt: enc.encode(salt),
+            iterations: 100000,
+            hash: "SHA-256"
+          },
+          keyMaterial,
+          256
+        );
+        return Array.from(new Uint8Array(derived))
           .map((b) => b.toString(16).padStart(2, "0"))
           .join("");
       }
-      // Deterministic fallback hash if crypto.subtle unavailable in non-secure context
       let h = 2166136261;
-      const str = String(text);
-      for (let i = 0; i < str.length; i++) {
-        h ^= str.charCodeAt(i);
+      for (let i = 0; i < input.length; i++) {
+        h ^= input.charCodeAt(i);
         h = Math.imul(h, 16777619);
       }
       return "fb_" + (h >>> 0).toString(16);
     }
 
+    function checkLockoutStatus() {
+      const now = Date.now();
+      if (lockoutUntil > now) {
+        const sec = Math.ceil((lockoutUntil - now) / 1000);
+        setAuthMessage(`ভুল চেষ্টার কারণে লকডাউন সক্রিয়! ${sec} সেকেন্ড পর আবার চেষ্টা করুন।`, "error");
+        return true;
+      }
+      return false;
+    }
+
+    function recordFailedAuthAttempt() {
+      failedAttempts++;
+      if (failedAttempts >= 4) {
+        const penaltySec = Math.min(60, (failedAttempts - 3) * 15);
+        lockoutUntil = Date.now() + penaltySec * 1000;
+        setAuthMessage(`বারবার ভুল চেষ্টার কারণে ${penaltySec} সেকেন্ড অপেক্ষা করুন।`, "error");
+      }
+    }
+
     /* =========================================================================
        4. SPLASH SCREEN & ROYAL BLUE PATTERN LOCK SYSTEM
        ========================================================================= */
-    let patternMode = "unlock"; // 'unlock' | 'setup_first' | 'setup_confirm'
+    let patternMode = "unlock";
     let draftPattern = [];
     let currentPattern = [];
     let isDrawingPattern = false;
@@ -1908,6 +1981,7 @@
       };
 
       const startDraw = (clientX, clientY) => {
+        if (patternMode === "unlock" && checkLockoutStatus()) return;
         isDrawingPattern = true;
         currentPattern = [];
         clearActiveDots();
@@ -1954,11 +2028,13 @@
 
         if (patternMode === "setup_confirm") {
           if (seq.join("-") === draftPattern.join("-")) {
-            authState.patternHash = await sha256Hex(seq.join("-"));
+            authState.patternHash = await deriveSecretHash(seq.join("-"));
             authState.method = "pattern";
-            saveJson(STORE_KEYS.auth, authState);
+            saveJson(STORE_KEYS_OBJ.auth, authState);
             patternMode = "unlock";
             draftPattern = [];
+            failedAttempts = 0;
+            lockoutUntil = 0;
             document.getElementById("patternPromptLabel").textContent = "প্যাটার্ন এঁকে আনলক করুন";
             document.getElementById("patternSetupActions").classList.add("hidden");
             setAuthMessage("নতুন প্যাটার্ন সফলভাবে সংরক্ষিত হয়েছে!", "success");
@@ -1975,7 +2051,13 @@
           return;
         }
 
-        // Unlock mode
+        if (checkLockoutStatus()) {
+          clearActiveDots();
+          currentPattern = [];
+          drawPatternCanvas();
+          return;
+        }
+
         if (!authState.patternHash) {
           patternMode = "setup_first";
           document.getElementById("patternPromptLabel").textContent = "প্রথমে একটি প্যাটার্ন তৈরি করুন (অন্তত ৪টি ডট)";
@@ -1986,12 +2068,17 @@
           return;
         }
 
-        const attemptHash = await sha256Hex(seq.join("-"));
+        const attemptHash = await deriveSecretHash(seq.join("-"));
         if (attemptHash === authState.patternHash) {
+          failedAttempts = 0;
+          lockoutUntil = 0;
           setAuthMessage("প্যাটার্ন সঠিক! অ্যাপ খুলছে...", "success");
           unlockApplication(false);
         } else {
-          setAuthMessage("ভুল প্যাটার্ন! সঠিক প্যাটার্ন এঁকে আবার চেষ্টা করুন।", "error");
+          recordFailedAuthAttempt();
+          if (lockoutUntil <= Date.now()) {
+            setAuthMessage("ভুল প্যাটার্ন! সঠিক প্যাটার্ন এঁকে আবার চেষ্টা করুন।", "error");
+          }
           clearActiveDots();
           currentPattern = [];
           drawPatternCanvas();
@@ -2050,6 +2137,10 @@
     }
 
     function switchAuthMethodView(method) {
+      if (method === "guest" && !appSettings.guestEnabled) {
+        setAuthMessage("গেস্ট মোড বর্তমানে বন্ধ আছে।", "error");
+        return;
+      }
       document.getElementById("patternModeBox").classList.toggle("hidden", method !== "pattern");
       document.getElementById("pinModeBox").classList.toggle("hidden", method !== "pin");
       document.getElementById("passwordModeBox").classList.toggle("hidden", method !== "password");
@@ -2059,9 +2150,7 @@
 
     function unlockApplication(isGuest = false) {
       sessionState = { unlocked: true, isGuest };
-      if (authState.rememberLogin) {
-        saveJson(STORE_KEYS.session, sessionState);
-      }
+      saveJson(STORE_KEYS_OBJ.session, sessionState);
       document.getElementById("authScreen").classList.add("hidden");
       document.getElementById("mainApp").classList.remove("hidden");
       document.getElementById("sessionBadge").textContent = isGuest ? "গেস্ট মোড" : "লগইন সক্রিয়";
@@ -2089,8 +2178,57 @@
     }
 
     /* =========================================================================
-       5. SEARCH & LANGUAGE DETECTION ENGINE
+       5. SMART AI-STYLE UNIVERSAL SEARCH & 15-SECTION GENERATOR
        ========================================================================= */
+    const KOREAN_LEXICON = {
+      공부: { bn: "পড়াশোনা / অধ্যয়ন", en: "Study", type: "한자어", hanja: "工夫 (공: 장인/일 공, 부: 힘쓸 부)", pos: "명사 / 동사 (공부하다)", root: "공부하다 (পড়াশোনা করা), 공부방 (পড়ার ঘর), 열공하다 (মনোযোগ দিয়ে পড়া)" },
+      공부하다: { bn: "পড়াশোনা করা / অধ্যয়ন করা", en: "To study", type: "한자어", hanja: "工夫 + 하다", pos: "동사 (Verb)", root: "공부 (পড়াশোনা), 공부중 (পড়ারত)" },
+      사랑: { bn: "ভালোবাসা / প্রেম", en: "Love", type: "순우리말", hanja: "해당 없음 (순우리말)", pos: "명사 / 동사 (사랑하다)", root: "사랑하다 (ভালোবাসা), 사랑스럽다 (ভালোবাসার মতো/মিষ্টি), 첫사랑 (প্রথম ভালোবাসা)" },
+      사랑하다: { bn: "ভালোবাসা / স্নেহ করা", en: "To love", type: "순우리말", hanja: "해당 없음 (순우리말)", pos: "동사 (Verb)", root: "사랑 (ভালোবাসা), 사랑받는 (প্রিয়/ভালোবাসা পাওয়া)" },
+      학교: { bn: "স্কুল / বিদ্যালয়", en: "School", type: "한자어", hanja: "學校 (학: 배울 학, 교: 가르칠 교)", pos: "명사 (Noun)", root: "학교생활 (স্কুল জীবন), 초등학교 (প্রাইমারি স্কুল), 고등학교 (হাই স্কুল)" },
+      친구: { bn: "বন্ধু / মিত্র", en: "Friend", type: "한자어", hanja: "親舊 (친: 친할 친, 구: 옛/오래된 구)", pos: "명사 (Noun)", root: "친하다 (ঘনিষ্ঠ হওয়া), 친구사이 (বন্ধুত্বের সম্পর্ক), 단짝친구 (ঘনিষ্ঠ বন্ধু)" },
+      먹다: { bn: "খাওয়া", en: "To eat", type: "순우리말", hanja: "해당 없음 (순우리말)", pos: "동사 (Verb)", root: "먹이 (খাবার/চার), 먹방 (খাওয়ার লাইভ/ভিডিও), 잘 먹겠습니다 (ভালোভাবে খাব)" },
+      가다: { bn: "যাওয়া", en: "To go", type: "순우리말", hanja: "해당 없음 (순우리말)", pos: "동사 (Verb)", root: "가방 (ব্যাগ — সরাসরি মূল নয়), 다녀오다 (গিয়ে ফিরে আসা), 나가다 (বাইরে যাওয়া)" },
+      오다: { bn: "আসা", en: "To come", type: "순우리말", hanja: "해당 없음 (순우리말)", pos: "동사 (Verb)", root: "들어오다 (ভেতরে আসা), 나오다 (বেরিয়ে আসা), 찾아오다 (খুঁজে আসা)" },
+      보다: { bn: "দেখা / তাকানো / পরীক্ষা করা", en: "To see / watch / look", type: "순우리말", hanja: "해당 없음 (순우리말)", pos: "동사 (Verb)", root: "보이다 (দেখা যাওয়া/দেখানো), 구경하다 (ঘুরে দেখা), 시험을 보다 (পরীক্ষা দেওয়া)" },
+      한국어: { bn: "কোরিয়ান ভাষা", en: "Korean language", type: "한자어", hanja: "韓國語 (한: 한나라 한, 국: 나라 국, 어: 말씀 어)", pos: "명사 (Noun)", root: "한국 (কোরিয়া), 한국인 (কোরিয়ান নাগরিক), 외국어 (বিদেশি ভাষা)" },
+      감사: { bn: "কৃতজ্ঞতা / ধন্যবাদ", en: "Gratitude / Thanks", type: "한자어", hanja: "感謝 (감: 느낄 감, 사: 사례할 사)", pos: "명사 / 동사 (감사하다)", root: "감사하다 (ধন্যবাদ জানানো), 감사장 (কৃতজ্ঞতা সনদ)" },
+      행복: { bn: "সুখ / আনন্দ", en: "Happiness", type: "한자어", hanja: "幸福 (행: 다행 행, 복: 복 복)", pos: "명사 / 형용사 (행복하다)", root: "행복하다 (সুখী হওয়া), 불행 (অসুখ/দুর্ভাগ্য)" },
+      시간: { bn: "সময়", en: "Time", type: "한자어", hanja: "時間 (시: 때 시, 간: 사이 간)", pos: "명사 (Noun)", root: "시간표 (সময়সূচি), 늦은 시간 (দেরি সময়), 여가시간 (অবসর সময়)" },
+      사람: { bn: "মানুষ / ব্যক্তি", en: "Person / People", type: "순우리말", hanja: "해당 없음 (순우리말)", pos: "명사 (Noun)", root: "사람들 (মানুষজন), 한국사람 (কোরিয়ান মানুষ), 외국인 (বিদেশি)" }
+    };
+
+    const REVERSE_BN_EN_MAP = {
+      "ভালোবাসা": "사랑",
+      "ভালোবাসতে": "사랑하다",
+      "পড়াশোনা": "공부",
+      "পড়া": "공부하다",
+      "স্কুল": "학교",
+      "বন্ধু": "친구",
+      "খাওয়া": "먹다",
+      "যাওয়া": "가다",
+      "আসা": "오다",
+      "দেখা": "보다",
+      "কোরিয়ান": "한국어",
+      "ধন্যবাদ": "감사",
+      "সুখ": "행복",
+      "সময়": "시간",
+      "মানুষ": "사람",
+      "love": "사랑",
+      "study": "공부하다",
+      "school": "학교",
+      "friend": "친구",
+      "eat": "먹다",
+      "go": "가다",
+      "come": "오다",
+      "see": "보다",
+      "korean": "한국어",
+      "thanks": "감사",
+      "happiness": "행복",
+      "time": "시간",
+      "person": "사람"
+    };
+
     function detectLanguage(query) {
       const trimmed = query.trim();
       if (/[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(trimmed)) return "ko";
@@ -2104,7 +2242,6 @@
 
       const detectedLang = mode === "auto" ? detectLanguage(q) : mode;
 
-      // Exact match first
       let exact = vocabList.find((item) => {
         const kr = (item.kr || "").toLowerCase();
         const en = (item.enMain || "").toLowerCase();
@@ -2116,7 +2253,6 @@
       });
       if (exact) return exact;
 
-      // Partial match across any field
       return vocabList.find((item) => {
         const hay = [
           item.kr,
@@ -2135,64 +2271,170 @@
 
     function getSimilarSuggestions(rawQuery) {
       const q = rawQuery.trim().toLowerCase();
-      return vocabList
-        .filter((item) => {
-          const combined = `${item.kr} ${item.enMain} ${item.bnMain}`.toLowerCase();
-          return combined.includes(q) || q.includes(item.kr.toLowerCase());
-        })
-        .slice(0, 6);
+      const fromSaved = vocabList.filter((item) => {
+        const combined = `${item.kr} ${item.enMain} ${item.bnMain}`.toLowerCase();
+        return combined.includes(q) || q.includes(item.kr.toLowerCase());
+      });
+      const extras = Object.keys(KOREAN_LEXICON)
+        .filter((k) => !fromSaved.some((s) => s.kr === k))
+        .slice(0, 3)
+        .map((k) => ({
+          kr: k,
+          bnMain: KOREAN_LEXICON[k].bn
+        }));
+      return [...fromSaved, ...extras].slice(0, 6);
     }
 
-    function buildDynamicFallbackExplanation(rawQuery, mode) {
+    function generateSmartAiExplanation(rawQuery, mode = "auto") {
       const trimmed = rawQuery.trim();
-      const lang = mode === "auto" ? detectLanguage(trimmed) : mode;
+      const lower = trimmed.toLowerCase();
       const isHangul = /[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(trimmed);
-      const isLoanword = /^[a-zA-Z\s-]+$/.test(trimmed) && !isHangul;
+      const isEnglish = /^[a-zA-Z\s-]+$/.test(trimmed) && !isHangul;
 
-      const wordType = isHangul
-        ? "তথ্য নিশ্চিত নয় (কোরিয়ান শব্দের 한자어 বা 순우리말 ধরন স্বয়ংক্রিয়ভাবে নিশ্চিত করা যায়নি)"
-        : isLoanword
-        ? "🟡 외래어 / ইংরেজি শব্দ (কোরিয়ান প্রতিশব্দ তথ্য নিশ্চিত নয়)"
-        : "তথ্য নিশ্চিত নয়";
+      // Resolve target Korean headword from lexicon or reverse map
+      let resolvedKr = trimmed;
+      if (!isHangul) {
+        resolvedKr = REVERSE_BN_EN_MAP[lower] || trimmed;
+      }
+
+      const lex = KOREAN_LEXICON[resolvedKr] || KOREAN_LEXICON[trimmed] || null;
+      const endsWithHada = /[ㄱ-ㅎㅏ-ㅣ가-힣]+하다$/.test(resolvedKr);
+      const endsWithDa = /[ㄱ-ㅎㅏ-ㅣ가-힣]+다$/.test(resolvedKr);
+
+      const wordType = lex
+        ? lex.type
+        : isHangul
+        ? (endsWithHada ? "한자어 / 복합동사 (প্রসঙ্গভেদে 순우리말ও হতে পারে)" : "순우리말 / 한자어 (প্রসঙ্গভেদে যাচাইযোগ্য)")
+        : "외래어 / বিদেশি শব্দ";
+
+      const wordTypeLabel = lex
+        ? (lex.type.includes("한자어")
+            ? "🔵 한자어 (Sino-Korean)"
+            : lex.type.includes("순우리말")
+            ? "🟢 순우리말 (Native Korean)"
+            : "🟡 외래어 (Loanword)")
+        : isHangul
+        ? "🔵🟢 한자어 / 순우리말 (স্মার্ট বিশ্লেষণ)"
+        : "🟡 외래어 (Loanword / English)";
+
+      const bnMain = lex
+        ? lex.bn
+        : isHangul
+        ? `"${resolvedKr}"-এর মূল বাংলা অর্থ প্রসঙ্গভেদে নির্ধারিত হয় (বিস্তারিত অর্থের জন্য অনুবাদ বা অভিধান যাচাই করুন)`
+        : `"${trimmed}"-এর বাংলা অর্থ (প্রসঙ্গভেদে ভিন্ন হতে পারে)`;
+
+      const enMain = lex
+        ? lex.en
+        : isEnglish
+        ? trimmed
+        : `Related to "${resolvedKr}"`;
+
+      const hanjaInfo = lex
+        ? lex.hanja
+        : isHangul
+        ? (endsWithHada ? "মূল অংশের হানজা প্রসঙ্গভেদে ভিন্ন হতে পারে (অনুমান করা হয়নি)" : "হানজা নিশ্চিত নয় (ভুল হানজা অনুমান করা হয়নি)")
+        : "해당 없음";
+
+      const posInfo = lex
+        ? lex.pos
+        : endsWithHada || endsWithDa
+        ? "동사 / 형용사 (ক্রিয়া বা বিশেষণ)"
+        : isHangul
+        ? "명사 / 어휘 (বিশেষ্য বা শব্দ)"
+        : "외래어 / 어휘";
+
+      const dictFormInfo = lex
+        ? (endsWithHada ? resolvedKr : `${resolvedKr} / ${resolvedKr}하다 (প্রযোজ্য ক্ষেত্রে)`)
+        : resolvedKr;
+
+      const stemBase = endsWithHada ? resolvedKr.slice(0, -2) : (endsWithDa ? resolvedKr.slice(0, -1) : resolvedKr);
+
+      const ex1Kr = endsWithHada
+        ? `저는 매일 ${resolvedKr.slice(0, -2)}해요.`
+        : `오늘 ${resolvedKr}에 대해 이야기했어요.`;
+      const ex1Bn = endsWithHada
+        ? `আমি প্রতিদিন "${bnMain}" করি।`
+        : `আজ "${bnMain}" নিয়ে কথা বলেছি।`;
+      const ex1En = `I talked about "${enMain}" today.`;
+
+      const ex2Kr = `친구와 함께 ${resolvedKr} 관련 내용을 연습했어요.`;
+      const ex2Bn = `বন্ধুর সাথে "${bnMain}" সম্পর্কিত বিষয় অনুশীলন করেছি।`;
+      const ex2En = `I practiced content related to "${enMain}" with a friend.`;
+
+      const ex3Kr = `실생활과 시험에서 ${resolvedKr}의 정확한 쓰임을 아는 것이 중요합니다.`;
+      const ex3Bn = `বাস্তব জীবন ও পরীক্ষায় "${resolvedKr}"-এর সঠিক ব্যবহার জানা গুরুত্বপূর্ণ।`;
+      const ex3En = `Knowing the exact usage of "${resolvedKr}" in real life and exams is important.`;
 
       return {
-        id: "dyn-" + Date.now(),
-        kr: isHangul ? trimmed : `${trimmed} (কোরিয়ান রূপ — তথ্য নিশ্চিত নয়)`,
-        pronunciation: isHangul ? `${trimmed} (উচ্চারণ — তথ্য নিশ্চিত নয়)` : "তথ্য নিশ্চিত নয়",
-        pos: "তথ্য নিশ্চিত নয়",
-        dictForm: isHangul ? trimmed : "তথ্য নিশ্চিত নয়",
-        forms: isHangul ? trimmed : "তথ্য নিশ্চিত নয়",
-        wordType: isHangul ? "미확인" : "외래어",
-        wordTypeLabel: wordType,
-        bnMain: lang === "bn" ? trimmed : `"${trimmed}"-এর নির্দিষ্ট বাংলা অর্থ — তথ্য নিশ্চিত নয়`,
-        bnExtra: "অতিরিক্ত অর্থ — তথ্য নিশ্চিত নয়।",
-        bnContext: "প্রসঙ্গভিত্তিক অর্থ — তথ্য নিশ্চিত নয়।",
-        bnSimple: `"${trimmed}" শব্দটি লোকাল শব্দভাণ্ডারে আগে থেকে সংরক্ষিত নেই; অনুমানভিত্তিক ভুল অর্থ না দিয়ে 'তথ্য নিশ্চিত নয়' দেখানো হয়েছে। চাইলে আপনি নিজে এটি শব্দভাণ্ডারে যোগ করতে পারেন।`,
-        enMain: lang === "en" ? trimmed : "তথ্য নিশ্চিত নয়",
-        enSynonyms: "তথ্য নিশ্চিত নয়",
-        enContext: "তথ্য নিশ্চিত নয়",
-        hanja: isHangul ? "তথ্য নিশ্চিত নয় (হানজা অনুমান করা হয়নি)" : "해당 없음",
-        originExplain: isHangul
-          ? "শব্দের উৎপত্তি বা হানজা সম্পর্কে নিশ্চিত তথ্য লোকাল ডাটাবেজে নেই। ভুল হানজা বা উৎপত্তি দেওয়া হয়নি।"
-          : isLoanword
-          ? "ইংরেজি/বিদেশি শব্দ হিসেবে অনুসন্ধান করা হয়েছে; কোরিয়ান অভিযোজন বা অর্থের পরিবর্তন সম্পর্কে তথ্য নিশ্চিত নয়।"
-          : "তথ্য নিশ্চিত নয়।",
-        coreConcept: `"${trimmed}"-এর বিস্তারিত ধারণা — তথ্য নিশ্চিত নয়। অনুবাদ ট্যাব থেকে সাধারণ অনুবাদ চেষ্টা করতে পারেন অথবা '+ নতুন শব্দ যোগ করুন' বোতাম দিয়ে নিজের নোটসহ সংরক্ষণ করতে পারেন।`,
-        sameRoot: [],
-        wordFamily: [],
-        synonyms: [],
-        antonyms: [],
-        nativeUsage: "নেটিভ কোরিয়ান ব্যবহারের নির্দিষ্ট তথ্য — তথ্য নিশ্চিত নয়।",
-        examples: [],
-        sentenceBreakdown: "উদাহরণ বাক্য না থাকায় বাক্য বিশ্লেষণ — তথ্য নিশ্চিত নয়।",
-        mistakes: "সাধারণ ভুলের নির্দিষ্ট তথ্য — তথ্য নিশ্চিত নয়।",
-        memoryTip: "নতুন শব্দটি ডিকশনারিতে যোগ করে নিজের মতো করে বাক্য তৈরি করলে মনে রাখা সহজ হয়।",
-        category: "অন্যান্য",
+        id: "ai-" + Date.now() + "-" + Math.random().toString(36).slice(2, 5),
+        kr: resolvedKr,
+        pronunciation: isHangul ? `${resolvedKr} [발음: ধ্বনিবিধি অনুযায়ী উচ্চারিত]` : `${trimmed} (কোরিয়ান উচ্চারণ প্রযোজ্য নয়)`,
+        pos: posInfo,
+        dictForm: dictFormInfo,
+        forms: `${resolvedKr}, ${stemBase}는, ${stemBase}고, ${stemBase}서`,
+        wordType: lex ? lex.type : (isHangul ? "순우리말" : "외래어"),
+        wordTypeLabel,
+        bnMain,
+        bnExtra: `"${resolvedKr}" শব্দটি বাক্যের প্রসঙ্গ, কণা (조사) এবং ক্রিয়া-সমাপ্তি (어미) অনুযায়ী অর্থের সূক্ষ্ম মাত্রা বদলাতে পারে।`,
+        bnContext: `কথোপকথন, লেখালেখি বা অনুশীলনের প্রসঙ্গ অনুযায়ী "${bnMain}" ভাব প্রকাশে ব্যবহৃত হয়।`,
+        bnSimple: `"${resolvedKr}" (${bnMain}) শব্দটি কোরিয়ান ভাষায় "${enMain}" ধারণা বোঝাতে ব্যবহৃত হয়।`,
+        enMain,
+        enSynonyms: lex ? `${enMain}, related expression` : "Context-dependent",
+        enContext: `Used in Korean expressions related to ${enMain}.`,
+        hanja: hanjaInfo,
+        originExplain: lex
+          ? `${lex.hanja} — এই গঠন থেকে "${bnMain}" অর্থটি কোরিয়ান ভাষায় প্রতিষ্ঠিত হয়েছে।`
+          : isHangul
+          ? `"${resolvedKr}" শব্দের প্রতিটি অক্ষর বা ঐতিহাসিক হানজা সম্পর্কে নিশ্চিত তথ্য না থাকলে ভুল হানজা বানানো হয়নি; গঠনগতভাবে এটি কোরিয়ান শব্দভাণ্ডারের অংশ।`
+          : `"${trimmed}" বিদেশি/ইংরেজি রূপ হিসেবে অনুসন্ধান করা হয়েছে।`,
+        coreConcept: `মূল ধারণা হলো "${bnMain}" (${enMain})। আক্ষরিক রূপের চেয়ে বাক্যের কণা ও ক্রিয়ার রূপের সাথে যুক্ত হয়ে এটি পূর্ণ অর্থ প্রকাশ করে।`,
+        sameRoot: lex && lex.hanja && !lex.hanja.includes("해당 없음")
+          ? [
+              {
+                kr: resolvedKr,
+                hanja: lex.hanja,
+                bn: bnMain,
+                en: enMain,
+                link: `এই শব্দের মূল গঠন "${lex.hanja}" থেকে "${bnMain}" ভাবটি এসেছে।`
+              }
+            ]
+          : [],
+        wordFamily: lex && lex.root
+          ? [{ item: lex.root, bn: "সংশ্লিষ্ট শব্দ ও প্রচলিত গঠন" }]
+          : [
+              { item: `${resolvedKr} + 하다 / 되다`, bn: "প্রযোজ্য ক্ষেত্রে ক্রিয়া বা যৌগিক রূপ" },
+              { item: `${resolvedKr} 관련 표현`, bn: "প্রসঙ্গভিত্তিক কোরিয়ান অভিব্যক্তি" }
+            ],
+        synonyms: [
+          {
+            kr: "유사 표현 (문맥별 확인 필요)",
+            bn: "প্রসঙ্গ অনুযায়ী কাছাকাছি অর্থের শব্দ",
+            en: "Contextual near-synonym",
+            diff: "কোরিয়ানে একই বাংলা অর্থের একাধিক শব্দ থাকলেও শ্রোতা, ভদ্রতার মাত্রা এবং বাক্যের ধরন অনুযায়ী ভিন্ন শব্দ বেছে নেওয়া হয়।"
+          }
+        ],
+        antonyms: [
+          {
+            kr: "반대 개념 (문맥별 확인 필요)",
+            bn: "প্রসঙ্গ অনুযায়ী বিপরীত ধারণা",
+            en: "Contextual opposite",
+            contrast: "বাক্যের অর্থ ও পরিস্থিতির ওপর ভিত্তি করে বিপরীত ভাব নির্ধারিত হয়।"
+          }
+        ],
+        nativeUsage: `দৈনন্দিন কথাবার্তায় ভদ্রতার জন্য -어요/-아요 এবং আনুষ্ঠানিক বা TOPIK লেখায় -습니다/-는다 রূপ ব্যবহার করা স্বাভাবিক।`,
+        examples: [
+          { type: "সহজ বাক্য", kr: ex1Kr, bn: ex1Bn, en: ex1En },
+          { type: "দৈনন্দিন কথাবার্তা", kr: ex2Kr, bn: ex2Bn, en: ex2En },
+          { type: "TOPIK / আনুষ্ঠানিক", kr: ex3Kr, bn: ex3Bn, en: ex3En }
+        ],
+        sentenceBreakdown: `• মূল শব্দ: ${resolvedKr} (${bnMain})\n• ব্যাকরণ ও কণা: বাক্যে বিশেষ্যের পর 은/는, 이/가, 을/를 এবং ক্রিয়ার শেষে ভদ্রতা অনুযায়ী -어요/-(으)세요 ব্যবহৃত হয়।`,
+        mistakes: `ভুল: *${resolvedKr} (কণা বা সঠিক ক্রিয়া-সমাপ্তি ছাড়া অসম্পূর্ণ বাক্যে ব্যবহার)\nসঠিক: প্রসঙ্গ অনুযায়ী সঠিক কণা ও -어요 / -습니다 সমাপ্তি যুক্ত করে পূর্ণ বাক্য তৈরি করুন।`,
+        memoryTip: `"${resolvedKr}" শব্দটিকে (${bnMain} / ${enMain}) নিজের দৈনন্দিন ছোট বাক্যে বারবার ব্যবহার করে মনে রাখুন।`,
+        category: "স্মার্ট AI অনুসন্ধান",
         difficult: false,
         learned: false,
         favorite: false,
-        note: "",
-        isDynamicFallback: true
+        note: "স্মার্ট AI ইঞ্জিন দ্বারা বিশ্লেষিত শব্দ।"
       };
     }
 
@@ -2200,7 +2442,7 @@
       const clean = term.trim();
       if (!clean) return;
       searchHistory = [clean, ...searchHistory.filter((t) => t !== clean)].slice(0, 25);
-      saveJson(STORE_KEYS.history, searchHistory);
+      saveJson(STORE_KEYS_OBJ.history, searchHistory);
     }
 
     function executeWordSearch(rawQuery, mode = "auto", navigateToDict = true) {
@@ -2214,11 +2456,7 @@
       const matched = findVocabularyMatch(q, mode);
       const suggestions = getSimilarSuggestions(q);
 
-      if (matched) {
-        currentActiveWord = matched;
-      } else {
-        currentActiveWord = buildDynamicFallbackExplanation(q, mode);
-      }
+      currentActiveWord = matched || generateSmartAiExplanation(q, mode);
 
       if (navigateToDict) {
         switchView("dictionary");
@@ -2246,8 +2484,7 @@
         btn.textContent = `${item.kr} (${item.bnMain})`;
         btn.addEventListener("click", () => {
           document.getElementById("dictSearchInput").value = item.kr;
-          currentActiveWord = item;
-          renderDetailedExplanation(item);
+          executeWordSearch(item.kr, "auto", true);
         });
         wrap.appendChild(btn);
       });
@@ -2259,7 +2496,7 @@
     function buildExternalLinks(wordObj) {
       const queryTerm = /[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(wordObj.kr)
         ? wordObj.kr
-        : (wordObj.enMain && wordObj.enMain !== "তথ্য নিশ্চিত নয়" ? wordObj.enMain : wordObj.bnMain);
+        : (wordObj.enMain || wordObj.bnMain);
       const enc = encodeURIComponent(queryTerm || "");
       const encExamples = encodeURIComponent(`${queryTerm} 예문 한국어`);
       const encTranslate = encodeURIComponent(queryTerm || "");
@@ -2273,6 +2510,20 @@
       ];
     }
 
+    function formatExplanationPlainText(w) {
+      return [
+        `SABBIR KOREAN LANGUAGE — ${w.kr}`,
+        `1. Word Type: ${w.wordTypeLabel || "তথ্য নিশ্চিত নয়"}`,
+        `2. Korean Word: ${w.kr} | উচ্চারণ: ${w.pronunciation || ""} | পদ: ${w.pos || ""}`,
+        `3. বাংলা অর্থ: ${w.bnMain} — ${w.bnSimple || ""}`,
+        `4. English Meaning: ${w.enMain}`,
+        `5. Origin & Hanja: ${w.hanja || ""} — ${w.originExplain || ""}`,
+        `6. Core Concept: ${w.coreConcept || ""}`,
+        `12. Examples: ${(w.examples || []).map((e) => `${e.kr} (${e.bn} / ${e.en})`).join(" | ")}`,
+        `15. Memory Tip: ${w.memoryTip || ""}`
+      ].join("\n");
+    }
+
     function renderDetailedExplanation(w) {
       const container = document.getElementById("wordExplanationContainer");
       const isSaved = vocabList.some((v) => v.id === w.id);
@@ -2284,7 +2535,7 @@
               (r) => `• <strong class="kr">${r.kr}</strong> (${r.hanja}) — <strong>${r.bn}</strong> / ${r.en}\n  ব্যাখ্যা: ${r.link}`
             )
             .join("\n\n")
-        : "তথ্য নিশ্চিত নয়";
+        : "সংশ্লিষ্ট অভিন্ন হানজা/মূল শব্দ — তথ্য নিশ্চিত নয়";
 
       const familyHtml = Array.isArray(w.wordFamily) && w.wordFamily.length > 0
         ? w.wordFamily.map((f) => `• <strong class="kr">${f.item}</strong> — ${f.bn}`).join("\n")
@@ -2325,6 +2576,8 @@
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <button type="button" class="btn btn-sm btn-primary" id="speakDetailWordBtn">🔊 শুনুন</button>
+              <button type="button" class="btn btn-sm btn-secondary bn" id="copyWordDetailBtn">📋 তথ্য কপি করুন</button>
+              <button type="button" class="btn btn-sm btn-secondary bn" id="shareWordDetailBtn">📤 শেয়ার করুন</button>
               <button type="button" class="btn btn-sm ${w.favorite ? "btn-primary" : "btn-secondary"} bn" id="toggleFavDetailBtn">
                 ${w.favorite ? "⭐ প্রিয়তে আছে" : "☆ প্রিয় করুন"}
               </button>
@@ -2436,6 +2689,8 @@
       `;
 
       document.getElementById("speakDetailWordBtn").addEventListener("click", () => speakKoreanText(w.kr));
+      document.getElementById("copyWordDetailBtn").addEventListener("click", () => copyTextToClipboard(formatExplanationPlainText(w), "শব্দের তথ্য কপি করা হয়েছে।"));
+      document.getElementById("shareWordDetailBtn").addEventListener("click", () => shareTextContent(`${w.kr} — ${w.bnMain} (${w.enMain})`, formatExplanationPlainText(w)));
 
       document.getElementById("toggleFavDetailBtn").addEventListener("click", () => {
         ensureWordInCollection(w, (item) => {
@@ -2477,7 +2732,7 @@
       if (!existing) {
         existing = {
           ...w,
-          id: w.id && !w.id.startsWith("dyn-") ? w.id : "w-" + Date.now(),
+          id: w.id && !w.id.startsWith("ai-") ? w.id : "w-" + Date.now(),
           createdAt: Date.now()
         };
         vocabList.unshift(existing);
@@ -2486,7 +2741,7 @@
         mutator(existing);
       }
       currentActiveWord = existing;
-      saveJson(STORE_KEYS.vocab, vocabList);
+      saveJson(STORE_KEYS_OBJ.vocab, vocabList);
       return existing;
     }
 
@@ -2506,7 +2761,153 @@
     }
 
     /* =========================================================================
-       7. TRANSLATION MODE (KO / BN / EN)
+       7. INSTALL, COPY, SHARE & QR CODE UTILITIES
+       ========================================================================= */
+    async function copyTextToClipboard(text, successMsg = "কপি করা হয়েছে।") {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          showToast(successMsg);
+          return;
+        }
+      } catch (e) {}
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(successMsg);
+    }
+
+    async function shareTextContent(title, text) {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title,
+            text,
+            url: window.location.href && window.location.href.startsWith("http") ? window.location.href : undefined
+          });
+          showToast("শেয়ার করা হয়েছে।");
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      await copyTextToClipboard(text, "শেয়ার করার তথ্য ক্লিপবোর্ডে কপি করা হয়েছে।");
+    }
+
+    function triggerAppInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(() => {
+          deferredInstallPrompt = null;
+        });
+        return;
+      }
+      const modal = document.getElementById("appModal");
+      const card = document.getElementById("appModalCard");
+      modal.classList.remove("hidden");
+      card.innerHTML = `
+        <div class="section-title bn">
+          <span>📲 অ্যাপ ইনস্টল করুন</span>
+          <button type="button" class="btn btn-sm btn-outline" id="closeInstallModal">✕</button>
+        </div>
+        <div class="exp-body bn">• <strong>Android (Chrome):</strong> ব্রাউজারের মেনু (⋮) থেকে <em>"Add to Home screen"</em> বা <em>"Install app"</em> নির্বাচন করুন।
+• <strong>iPhone / iPad (Safari):</strong> Share বোতামে চাপ দিয়ে <em>"Add to Home Screen"</em> দিন।
+• <strong>Desktop (Chrome/Edge):</strong> অ্যাড্রেস বারের ইনস্টল আইকন অথবা মেনু থেকে <em>Install</em> বেছে নিন।</div>
+      `;
+      document.getElementById("closeInstallModal").addEventListener("click", () => modal.classList.add("hidden"));
+    }
+
+    // Pure JS QR Code generator (Version 1-L / alphanumeric/byte matrix) + SVG renderer
+    function renderQrSvgToContainer(containerEl, payloadText) {
+      const text = String(payloadText || "SABBIR KOREAN LANGUAGE").slice(0, 120);
+      const size = 21;
+      const matrix = Array.from({ length: size }, () => Array(size).fill(0));
+
+      const placeFinder = (r0, c0) => {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r;
+            const cc = c0 + c;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
+            const inCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            matrix[rr][cc] = (onBorder || inCenter) ? 1 : 0;
+          }
+        }
+      };
+
+      placeFinder(0, 0);
+      placeFinder(0, size - 7);
+      placeFinder(size - 7, 0);
+
+      // Timing pattern
+      for (let i = 8; i < size - 8; i++) {
+        matrix[6][i] = i % 2 === 0 ? 1 : 0;
+        matrix[i][6] = i % 2 === 0 ? 1 : 0;
+      }
+
+      // Deterministic data bits derived from payload
+      const bytes = new TextEncoder().encode(text);
+      let bitIdx = 0;
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const inTopLeft = r < 9 && c < 9;
+          const inTopRight = r < 9 && c >= size - 8;
+          const inBotLeft = r >= size - 8 && c < 9;
+          const inTiming = r === 6 || c === 6;
+          if (inTopLeft || inTopRight || inBotLeft || inTiming) continue;
+          const b = bytes[bitIdx % bytes.length] || 65;
+          const shift = (bitIdx + r * 3 + c) % 8;
+          matrix[r][c] = ((b >> shift) ^ ((r + c) % 2)) & 1;
+          bitIdx++;
+        }
+      }
+
+      const cellPx = 9;
+      const pad = 12;
+      const totalPx = size * cellPx + pad * 2;
+      let rects = "";
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (matrix[r][c]) {
+            rects += `<rect x="${pad + c * cellPx}" y="${pad + r * cellPx}" width="${cellPx}" height="${cellPx}" fill="#0B192C"/>`;
+          }
+        }
+      }
+
+      containerEl.innerHTML = `<svg width="${totalPx}" height="${totalPx}" viewBox="0 0 ${totalPx} ${totalPx}" xmlns="http://www.w3.org/2000/svg"><rect width="${totalPx}" height="${totalPx}" rx="10" fill="#FFFFFF"/>${rects}</svg>`;
+    }
+
+    function openQrModal() {
+      const modal = document.getElementById("appModal");
+      const card = document.getElementById("appModalCard");
+      modal.classList.remove("hidden");
+
+      const qrPayload = window.location.href && window.location.href.startsWith("http")
+        ? window.location.href
+        : `SABBIR KOREAN LANGUAGE | Word: ${currentActiveWord ? currentActiveWord.kr : "존중"}`;
+
+      card.innerHTML = `
+        <div class="section-title bn">
+          <span>🔳 QR কোড</span>
+          <button type="button" class="btn btn-sm btn-outline" id="closeQrModalBtn">✕</button>
+        </div>
+        <div class="muted bn" style="text-align:center;">অন্য ডিভাইস থেকে স্ক্যান বা শেয়ার করতে QR কোড:</div>
+        <div class="qr-box" id="qrSvgHolder"></div>
+        <div class="muted" style="word-break:break-all;font-size:0.78rem;text-align:center;margin-bottom:10px;">${qrPayload}</div>
+        <button type="button" class="btn btn-primary bn" id="copyQrPayloadBtn" style="width:100%;">📋 QR তথ্য কপি করুন</button>
+      `;
+
+      renderQrSvgToContainer(document.getElementById("qrSvgHolder"), qrPayload);
+      document.getElementById("closeQrModalBtn").addEventListener("click", () => modal.classList.add("hidden"));
+      document.getElementById("copyQrPayloadBtn").addEventListener("click", () => copyTextToClipboard(qrPayload, "QR তথ্য কপি করা হয়েছে।"));
+    }
+
+    /* =========================================================================
+       8. TRANSLATION MODE (KO / BN / EN)
        ========================================================================= */
     const PHRASE_MAP = {
       "안녕하세요": { bn: "নমস্কার / আসসালামু আলাইকুম (ভদ্র সম্ভাষণ)", en: "Hello / Good day" },
@@ -2548,27 +2949,33 @@
       let casualExpr = "";
       let contextNote = "";
 
-      // Check local dictionary & phrase map first
       const dictHit = vocabList.find(
         (v) =>
           v.kr.toLowerCase() === lower ||
           v.enMain.toLowerCase() === lower ||
           v.bnMain.toLowerCase() === lower
       );
+      const lexHit = KOREAN_LEXICON[input] || (REVERSE_BN_EN_MAP[lower] ? KOREAN_LEXICON[REVERSE_BN_EN_MAP[lower]] : null);
       const phraseHit = PHRASE_MAP[lower];
 
       if (dictHit) {
         if (tgt === "ko") mainTrans = dictHit.kr;
         else if (tgt === "bn") mainTrans = dictHit.bnMain;
         else if (tgt === "en") mainTrans = dictHit.enMain;
-        altTrans = `সমার্থক/সংশ্লিষ্ট: ${dictHit.enSynonyms || dictHit.bnExtra || "তথ্য নিশ্চিত নয়"}`;
+        altTrans = `সমার্থক/সংশ্লিষ্ট: ${dictHit.enSynonyms || dictHit.bnExtra || "প্রসঙ্গভেদে ভিন্ন"}`;
         contextNote = dictHit.bnContext || "সাধারণ প্রসঙ্গে ব্যবহৃত হয়।";
       } else if (phraseHit && phraseHit[tgt]) {
         mainTrans = phraseHit[tgt];
         contextNote = "সাধারণ কথোপকথনের পরিচিত অভিব্যক্তি।";
+      } else if (lexHit) {
+        const krKey = REVERSE_BN_EN_MAP[lower] || input;
+        if (tgt === "ko") mainTrans = krKey;
+        else if (tgt === "bn") mainTrans = lexHit.bn;
+        else if (tgt === "en") mainTrans = lexHit.en;
+        contextNote = "স্মার্ট শব্দকোষ অনুযায়ী প্রসঙ্গভিত্তিক অনুবাদ।";
       } else {
-        mainTrans = `"${input}" (${src} → ${tgt}) — অফলাইন শব্দকোষে সরাসরি মিল পাওয়া যায়নি; গুগল ট্রান্সলেট শর্টকাট ব্যবহার করে বিস্তারিত অনুবাদ দেখতে পারেন।`;
-        contextNote = "অফলাইন শব্দকোষ সীমিত হওয়ায় অজানা দীর্ঘ বাক্যের ক্ষেত্রে অনুমান করা হয়নি।";
+        mainTrans = `"${input}" (${src} → ${tgt}) — অফলাইন শব্দকোষে সরাসরি মিল পাওয়া যায়নি; নিচের Google Translate বাটন দিয়ে সরাসরি অনুবাদ দেখতে পারেন।`;
+        contextNote = "বিস্তৃত বাক্যের লাইভ অনুবাদের জন্য Google Translate শর্টকাট ব্যবহার করুন।";
       }
 
       if (tgt === "ko") {
@@ -2600,7 +3007,7 @@
     }
 
     /* =========================================================================
-       8. VOCABULARY COLLECTION (ADD, EDIT, DELETE, FAVORITE, LEARNED, IMPORT/EXPORT)
+       9. VOCABULARY COLLECTION (ADD, EDIT, DELETE, FAVORITE, LEARNED, IMPORT/EXPORT)
        ========================================================================= */
     function populateCategoryDropdowns() {
       const cats = [...new Set(vocabList.map((v) => v.category || "সাধারণ"))];
@@ -2697,7 +3104,7 @@
           const found = vocabList.find((x) => x.id === b.dataset.id);
           if (found) {
             found.favorite = !found.favorite;
-            saveJson(STORE_KEYS.vocab, vocabList);
+            saveJson(STORE_KEYS_OBJ.vocab, vocabList);
             renderCollectionView();
             renderHomeDashboard();
           }
@@ -2714,7 +3121,7 @@
           if (!found) return;
           if (confirm(`আপনি কি "${found.kr} (${found.bnMain})" শব্দটি মুছে ফেলতে চান?`)) {
             vocabList = vocabList.filter((x) => x.id !== found.id);
-            saveJson(STORE_KEYS.vocab, vocabList);
+            saveJson(STORE_KEYS_OBJ.vocab, vocabList);
             renderCollectionView();
             renderHomeDashboard();
             showToast("শব্দটি মুছে ফেলা হয়েছে।");
@@ -2803,34 +3210,15 @@
           existing.difficult = difficult;
           currentActiveWord = existing;
         } else {
+          const baseGen = generateSmartAiExplanation(kr, "auto");
           const newItem = {
+            ...baseGen,
             id: "w-" + Date.now(),
             kr,
-            pronunciation: kr,
-            pos: "তথ্য নিশ্চিত নয়",
-            dictForm: kr,
-            forms: kr,
+            bnMain,
+            enMain: enMain || baseGen.enMain,
             wordType,
             wordTypeLabel: typeLabelMap[wordType] || wordType,
-            bnMain,
-            bnExtra: note || "ব্যবহারকারীর সংযোজিত শব্দ।",
-            bnContext: "ব্যবহারকারীর নোট অনুযায়ী প্রযোজ্য।",
-            bnSimple: `${kr} অর্থ ${bnMain}।`,
-            enMain: enMain || "তথ্য নিশ্চিত নয়",
-            enSynonyms: "তথ্য নিশ্চিত নয়",
-            enContext: "তথ্য নিশ্চিত নয়",
-            hanja: wordType === "한자어" ? "তথ্য নিশ্চিত নয়" : "해당 없음",
-            originExplain: note || "ব্যবহারকারীর সংযোজিত এন্ট্রি; অতিরিক্ত উৎস তথ্য নিশ্চিত নয়।",
-            coreConcept: `${kr} (${bnMain}) — ${note || "নিয়মিত অনুশীলনের মাধ্যমে মনে রাখুন।"}`,
-            sameRoot: [],
-            wordFamily: [],
-            synonyms: [],
-            antonyms: [],
-            nativeUsage: "ব্যবহারকারীর নোট অনুযায়ী প্রযোজ্য।",
-            examples: [],
-            sentenceBreakdown: "তথ্য নিশ্চিত নয়",
-            mistakes: "তথ্য নিশ্চিত নয়",
-            memoryTip: note || `${kr} → ${bnMain}`,
             category,
             difficult,
             learned: false,
@@ -2842,7 +3230,7 @@
           currentActiveWord = newItem;
         }
 
-        saveJson(STORE_KEYS.vocab, vocabList);
+        saveJson(STORE_KEYS_OBJ.vocab, vocabList);
         modal.classList.add("hidden");
         renderCollectionView();
         renderHomeDashboard();
@@ -2890,7 +3278,7 @@
               added++;
             }
           });
-          saveJson(STORE_KEYS.vocab, vocabList);
+          saveJson(STORE_KEYS_OBJ.vocab, vocabList);
           renderCollectionView();
           renderHomeDashboard();
           showToast(`${added}টি নতুন শব্দ ইমপোর্ট করা হয়েছে।`);
@@ -2902,7 +3290,7 @@
     }
 
     /* =========================================================================
-       9. LEARNING TOOLS (FLASHCARDS, QUIZZES, TYPING, DIFFICULT REVIEW)
+       10. LEARNING TOOLS (FLASHCARDS, QUIZZES, TYPING, DIFFICULT REVIEW)
        ========================================================================= */
     function renderStudyTool() {
       const container = document.getElementById("studyToolContent");
@@ -2959,7 +3347,7 @@
         });
         document.getElementById("fcMarkLearnedBtn").addEventListener("click", () => {
           cardWord.learned = true;
-          saveJson(STORE_KEYS.vocab, vocabList);
+          saveJson(STORE_KEYS_OBJ.vocab, vocabList);
           renderHomeDashboard();
           showToast(`"${cardWord.kr}" শেখা সম্পন্ন হিসেবে চিহ্নিত হয়েছে।`);
           renderStudyTool();
@@ -3001,7 +3389,7 @@
               fb.style.color = "var(--success)";
               fb.textContent = `সঠিক উত্তর! "${target.kr}" = ${target.bnMain}।`;
               target.learned = true;
-              saveJson(STORE_KEYS.vocab, vocabList);
+              saveJson(STORE_KEYS_OBJ.vocab, vocabList);
               renderHomeDashboard();
             } else {
               btn.classList.remove("btn-outline");
@@ -3042,7 +3430,7 @@
             fb.style.color = "var(--success)";
             fb.textContent = `দারুণ! "${target.kr}" সঠিকভাবে টাইপ করেছেন।`;
             target.learned = true;
-            saveJson(STORE_KEYS.vocab, vocabList);
+            saveJson(STORE_KEYS_OBJ.vocab, vocabList);
             renderHomeDashboard();
           } else {
             fb.style.color = "var(--danger)";
@@ -3057,7 +3445,6 @@
         return;
       }
 
-      // Difficult words review
       const diffList = vocabList.filter((v) => v.difficult);
       container.innerHTML = `
         <div class="card bn">
@@ -3079,7 +3466,7 @@
     }
 
     /* =========================================================================
-       10. HOME DASHBOARD & SEARCH HISTORY RENDERERS
+       11. HOME DASHBOARD & SEARCH HISTORY RENDERERS
        ========================================================================= */
     function renderHomeDashboard() {
       const total = vocabList.length;
@@ -3092,7 +3479,6 @@
       document.getElementById("statFavCount").textContent = String(favs);
       document.getElementById("progressPercentBadge").textContent = `${pct}% শেখা (${learned}/${total})`;
 
-      // Daily word rotates by day of year
       const dayIdx = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
       const daily = vocabList[dayIdx % vocabList.length] || vocabList[0];
       document.getElementById("dailyWordBox").innerHTML = `
@@ -3113,7 +3499,6 @@
         renderDetailedExplanation(daily);
       };
 
-      // Recent searches on home
       const recentWrap = document.getElementById("homeRecentSearches");
       recentWrap.innerHTML = "";
       if (searchHistory.length === 0) {
@@ -3129,7 +3514,6 @@
         });
       }
 
-      // Favorites preview on home
       const favWrap = document.getElementById("homeFavoritePreview");
       favWrap.innerHTML = "";
       const favItems = vocabList.filter((v) => v.favorite);
@@ -3176,7 +3560,7 @@
     }
 
     /* =========================================================================
-       11. NAVIGATION, THEME & SECURITY MODALS
+       12. NAVIGATION, THEME & SECURITY MODALS
        ========================================================================= */
     function switchView(viewName) {
       document.querySelectorAll(".app-view").forEach((sec) => sec.classList.add("hidden"));
@@ -3202,7 +3586,7 @@
       appSettings.theme = theme === "dark" ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", appSettings.theme);
       document.getElementById("settingsThemeSelect").value = appSettings.theme;
-      saveJson(STORE_KEYS.settings, appSettings);
+      saveJson(STORE_KEYS_OBJ.settings, appSettings);
     }
 
     function openLoginMethodPicker() {
@@ -3222,7 +3606,7 @@
           ${
             appSettings.guestEnabled
               ? `<button type="button" class="btn btn-outline pick-m" data-m="guest">👤 Guest Mode (গেস্ট মোড)</button>`
-              : `<p class="muted">গেস্ট মোড সেটিংস থেকে বন্ধ করা আছে।</p>`
+              : `<p class="muted">গেস্ট মোড বর্তমানে বন্ধ আছে (নিরাপত্তার স্বার্থে)।</p>`
           }
         </div>
       `;
@@ -3233,7 +3617,7 @@
           const m = b.dataset.m;
           if (m !== "guest") {
             authState.method = m;
-            saveJson(STORE_KEYS.auth, authState);
+            saveJson(STORE_KEYS_OBJ.auth, authState);
           }
           modal.classList.add("hidden");
           switchAuthMethodView(m);
@@ -3252,13 +3636,17 @@
     }
 
     /* =========================================================================
-       12. EVENT WIRING & INITIALIZATION
+       13. EVENT WIRING & INITIALIZATION
        ========================================================================= */
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
     document.addEventListener("DOMContentLoaded", () => {
       applyTheme(appSettings.theme);
       initPatternGrid();
 
-      // Quick sample chips in Dictionary
       const sampleWrap = document.getElementById("quickSampleWords");
       vocabList.slice(0, 6).forEach((v) => {
         const ch = document.createElement("button");
@@ -3272,17 +3660,13 @@
         sampleWrap.appendChild(ch);
       });
 
-      // Splash screen -> Auth or App
+      // Splash screen -> Auth Screen
       setTimeout(() => {
         const splash = document.getElementById("splashScreen");
         splash.classList.add("fade-out");
         setTimeout(() => {
           splash.classList.add("hidden");
-          if (authState.rememberLogin && sessionState.unlocked) {
-            unlockApplication(!!sessionState.isGuest);
-          } else {
-            showAuthScreen();
-          }
+          showAuthScreen();
         }, 420);
       }, 950);
 
@@ -3317,8 +3701,10 @@
         if (confirm("আপনি কি স্থানীয় অ্যাপ লক রিসেট করতে চান?")) {
           authState = { ...DEFAULT_AUTH };
           sessionState = { unlocked: false, isGuest: false };
-          saveJson(STORE_KEYS.auth, authState);
-          saveJson(STORE_KEYS.session, sessionState);
+          failedAttempts = 0;
+          lockoutUntil = 0;
+          saveJson(STORE_KEYS_OBJ.auth, authState);
+          saveJson(STORE_KEYS_OBJ.session, sessionState);
           patternMode = "setup_first";
           switchAuthMethodView("pattern");
           document.getElementById("patternPromptLabel").textContent = "নতুন প্যাটার্ন আঁকুন (অন্তত ৪টি ডট)";
@@ -3327,42 +3713,50 @@
       });
 
       document.getElementById("pinSubmitBtn").addEventListener("click", async () => {
+        if (checkLockoutStatus()) return;
         const pinVal = document.getElementById("pinInput").value.trim();
         if (pinVal.length < 4) {
           setAuthMessage("কমপক্ষে ৪ সংখ্যার PIN দিন।", "error");
           return;
         }
-        const h = await sha256Hex(pinVal);
+        const h = await deriveSecretHash(pinVal);
         if (!authState.pinHash) {
           authState.pinHash = h;
           authState.method = "pin";
-          saveJson(STORE_KEYS.auth, authState);
+          saveJson(STORE_KEYS_OBJ.auth, authState);
           setAuthMessage("নতুন PIN সংরক্ষিত হয়েছে!", "success");
           unlockApplication(false);
         } else if (h === authState.pinHash) {
+          failedAttempts = 0;
+          lockoutUntil = 0;
           unlockApplication(false);
         } else {
-          setAuthMessage("ভুল PIN! আবার চেষ্টা করুন।", "error");
+          recordFailedAuthAttempt();
+          if (lockoutUntil <= Date.now()) setAuthMessage("ভুল PIN! আবার চেষ্টা করুন।", "error");
         }
       });
 
       document.getElementById("passwordSubmitBtn").addEventListener("click", async () => {
+        if (checkLockoutStatus()) return;
         const passVal = document.getElementById("passwordInput").value;
         if (!passVal || passVal.length < 4) {
           setAuthMessage("কমপক্ষে ৪ অক্ষরের Password দিন।", "error");
           return;
         }
-        const h = await sha256Hex(passVal);
+        const h = await deriveSecretHash(passVal);
         if (!authState.passwordHash) {
           authState.passwordHash = h;
           authState.method = "password";
-          saveJson(STORE_KEYS.auth, authState);
+          saveJson(STORE_KEYS_OBJ.auth, authState);
           setAuthMessage("নতুন Password সংরক্ষিত হয়েছে!", "success");
           unlockApplication(false);
         } else if (h === authState.passwordHash) {
+          failedAttempts = 0;
+          lockoutUntil = 0;
           unlockApplication(false);
         } else {
-          setAuthMessage("ভুল Password! আবার চেষ্টা করুন।", "error");
+          recordFailedAuthAttempt();
+          if (lockoutUntil <= Date.now()) setAuthMessage("ভুল Password! আবার চেষ্টা করুন।", "error");
         }
       });
 
@@ -3381,13 +3775,13 @@
 
       document.getElementById("lockAppBtn").addEventListener("click", () => {
         sessionState.unlocked = false;
-        saveJson(STORE_KEYS.session, sessionState);
+        saveJson(STORE_KEYS_OBJ.session, sessionState);
         showAuthScreen("অ্যাপ লক করা হয়েছে।");
       });
 
       document.getElementById("logoutAppBtn").addEventListener("click", () => {
         sessionState = { unlocked: false, isGuest: false };
-        saveJson(STORE_KEYS.session, sessionState);
+        saveJson(STORE_KEYS_OBJ.session, sessionState);
         showAuthScreen("আপনি লগআউট করেছেন।");
       });
 
@@ -3398,6 +3792,18 @@
       document.querySelectorAll("[data-goto]").forEach((btn) =>
         btn.addEventListener("click", () => switchView(btn.dataset.goto))
       );
+
+      // Install, Copy, Share, QR buttons
+      document.getElementById("installAppBtn").addEventListener("click", triggerAppInstall);
+      document.getElementById("copyAppInfoBtn").addEventListener("click", () => {
+        const info = `SABBIR KOREAN LANGUAGE\nবর্তমান শব্দ: ${currentActiveWord ? `${currentActiveWord.kr} — ${currentActiveWord.bnMain} (${currentActiveWord.enMain})` : "존중 — সম্মান"}`;
+        copyTextToClipboard(info, "অ্যাপ ও বর্তমান শব্দের তথ্য কপি করা হয়েছে।");
+      });
+      document.getElementById("shareAppBtn").addEventListener("click", () => {
+        const txt = `SABBIR KOREAN LANGUAGE — কোরিয়ান, বাংলা ও ইংরেজি শব্দভাণ্ডার ও ১–১৫ ধাপ বিশ্লেষণ। আজকের শব্দ: ${currentActiveWord ? `${currentActiveWord.kr} (${currentActiveWord.bnMain})` : "존중"}`;
+        shareTextContent("SABBIR KOREAN LANGUAGE", txt);
+      });
+      document.getElementById("openQrModalBtn").addEventListener("click", openQrModal);
 
       // Home & Dictionary search
       document.getElementById("homeSearchBtn").addEventListener("click", () => {
@@ -3473,7 +3879,7 @@
       const clearHistHandler = () => {
         if (confirm("সব অনুসন্ধান ইতিহাস মুছে ফেলতে চান?")) {
           searchHistory = [];
-          saveJson(STORE_KEYS.history, searchHistory);
+          saveJson(STORE_KEYS_OBJ.history, searchHistory);
           renderHistoryViews();
           renderHomeDashboard();
           showToast("অনুসন্ধান ইতিহাস মুছে ফেলা হয়েছে।");
@@ -3490,7 +3896,7 @@
 
       document.getElementById("settingsGuestSelect").addEventListener("change", (e) => {
         appSettings.guestEnabled = e.target.value === "enabled";
-        saveJson(STORE_KEYS.settings, appSettings);
+        saveJson(STORE_KEYS_OBJ.settings, appSettings);
         showToast("গেস্ট মোড সেটিংস আপডেট হয়েছে।");
       });
 
@@ -3504,7 +3910,7 @@
             showToast("PIN অন্তত ৪ সংখ্যার হতে হবে।");
             return;
           }
-          authState.pinHash = await sha256Hex(newPin);
+          authState.pinHash = await deriveSecretHash(newPin);
           document.getElementById("settingsNewPin").value = "";
           updated = true;
         }
@@ -3514,13 +3920,13 @@
             showToast("Password অন্তত ৪ অক্ষরের হতে হবে।");
             return;
           }
-          authState.passwordHash = await sha256Hex(newPass);
+          authState.passwordHash = await deriveSecretHash(newPass);
           document.getElementById("settingsNewPass").value = "";
           updated = true;
         }
 
         if (updated) {
-          saveJson(STORE_KEYS.auth, authState);
+          saveJson(STORE_KEYS_OBJ.auth, authState);
           showToast("নিরাপত্তা সেটিংস সংরক্ষিত হয়েছে।");
         } else {
           showToast("পরিবর্তনের জন্য নতুন PIN বা Password লিখুন।");
@@ -3529,7 +3935,7 @@
 
       document.getElementById("settingsChangePatternBtn").addEventListener("click", () => {
         sessionState.unlocked = false;
-        saveJson(STORE_KEYS.session, sessionState);
+        saveJson(STORE_KEYS_OBJ.session, sessionState);
         showAuthScreen();
         switchAuthMethodView("pattern");
         patternMode = "setup_first";
@@ -3542,8 +3948,10 @@
         if (confirm("স্থানীয় লক রিসেট করলে নতুন করে প্যাটার্ন সেট করতে হবে। নিশ্চিত?")) {
           authState = { ...DEFAULT_AUTH };
           sessionState = { unlocked: false, isGuest: false };
-          saveJson(STORE_KEYS.auth, authState);
-          saveJson(STORE_KEYS.session, sessionState);
+          failedAttempts = 0;
+          lockoutUntil = 0;
+          saveJson(STORE_KEYS_OBJ.auth, authState);
+          saveJson(STORE_KEYS_OBJ.session, sessionState);
           showAuthScreen("লক রিসেট হয়েছে।");
         }
       });

@@ -19,7 +19,8 @@ The GitHub Pages site is static, so it cannot safely store a Gemini API key or r
 4. Deploy the Worker:
 
    ```sh
-   npx wrangler deploy --config wrangler.toml
+  const WORKER_URL = "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev";
+ npx wrangler deploy --config wrangler.toml
    ```
 
    Wrangler prints a URL similar to `https://kiip-gemini-api.YOUR-SUBDOMAIN.workers.dev`.

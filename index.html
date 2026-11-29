@@ -87,23 +87,23 @@
     }
 
     .brand-logo-frame {
-      width: 112px;
-      height: 112px;
+      width: 116px;
+      height: 116px;
       border-radius: 28px;
       background: var(--white);
-      padding: 8px;
+      padding: 6px;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      border: 3px solid rgba(255, 255, 255, 0.85);
+      border: 3px solid rgba(255, 255, 255, 0.88);
     }
 
     .brand-logo-frame img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
       border-radius: 20px;
     }
 
@@ -169,20 +169,20 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: rgba(11, 25, 44, 0.42);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(11, 25, 44, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: var(--radius-lg);
       padding: 14px;
     }
 
     .auth-fixed-brand {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 900;
       color: #FFFFFF;
     }
 
     .auth-fixed-sub {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: #FDE047;
       margin-top: 3px;
       font-weight: 700;
@@ -340,8 +340,8 @@
       height: 40px;
       border-radius: 11px;
       background: var(--white);
-      padding: 3px;
-      object-fit: contain;
+      padding: 2px;
+      object-fit: cover;
       flex-shrink: 0;
     }
 
@@ -718,15 +718,15 @@
       <div class="auth-top">
         <div>
           <div class="auth-fixed-brand">SABBIR KOREAN LANGUAGE</div>
-          <div class="auth-fixed-sub bn">🔒 ব্যক্তিগত অ্যাপ লক • একবার লগইন করলে রিফ্রেশে আর চাইবে না</div>
+          <div class="auth-fixed-sub bn">🔒 ব্যক্তিগত অ্যাপ লক • প্রবেশ করলে পানির সাউন্ড বাজবে</div>
         </div>
-        <div class="brand-logo-frame" style="width:64px;height:64px;border-radius:16px;padding:4px;">
+        <div class="brand-logo-frame" style="width:64px;height:64px;border-radius:16px;padding:3px;">
           <img class="app-logo-img" alt="Logo" />
         </div>
       </div>
 
       <div class="auth-banner bn">
-        <strong>স্থানীয় অ্যাপ লক:</strong> একবার আনলক করলে ব্রাউজার রিফ্রেশ করলেও সরাসরি অ্যাপ খুলবে (লক/লগআউট না করা পর্যন্ত)। লগইন সফল হলে পানির মতো শব্দ বাজবে।
+        <strong>অ্যাপ লক:</strong> প্রথমে প্যাটার্ন / PIN / Password দিয়ে লগইন করুন। লগইন সফল হলে পানির ফোঁটার মতো শব্দ হবে।
       </div>
 
       <div id="authStatusMsg" class="auth-status-msg bn"></div>
@@ -813,12 +813,12 @@
         <div class="card hero-card">
           <h2 class="bn" style="font-size:1.3rem;font-weight:800;">SABBIR KOREAN LANGUAGE</h2>
           <p class="bn" style="font-size:0.9rem;color:#DBEAFE;margin-top:4px;margin-bottom:14px;">
-            পৃথিবীর যেকোনো কোরিয়ান শব্দ লিখুন—AI থেকে বাংলা ও ইংরেজি অর্থ, হানজা/উৎস, উচ্চারণ, উদাহরণ ও ব্যাকরণ জানুন।
+            যেকোনো কোরিয়ান শব্দ লিখুন—বাংলা ও ইংরেজি অর্থ, উচ্চারণ, ব্যবহার ও উদাহরণ বাক্য জানুন।
           </p>
 
           <div class="search-box">
             <div class="search-row">
-              <input type="text" id="homeSearchInput" class="kr bn" placeholder="যেকোনো কোরিয়ান শব্দ লিখুন: 사랑, 행복하다, 떡볶이, 괜찮아요..." />
+              <input type="text" id="homeSearchInput" class="kr bn" placeholder="কোরিয়ান শব্দ লিখুন: 사랑, 내가 너무 미안해, 공부하다..." />
               <button type="button" class="btn btn-secondary bn" id="homeSearchBtn">Search</button>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -834,7 +834,7 @@
           </div>
         </div>
 
-        <!-- Required Share, Copy, QR & Install Card -->
+        <!-- Share, Copy, QR & Install Card -->
         <div class="card">
           <div class="section-title bn">
             <span>বন্ধুদের সাথে শেয়ার করুন, কপি করুন বা QR কোড স্ক্যান করুন। অ্যাপ ইনস্টল করুন।</span>
@@ -874,7 +874,7 @@
         <div class="card">
           <div class="section-title bn">
             <span>🌟 আজকের শব্দ (Daily Word)</span>
-            <button type="button" class="btn btn-sm btn-secondary bn" id="openDailyWordDetailBtn">AI বিশ্লেষণ দেখুন</button>
+            <button type="button" class="btn btn-sm btn-secondary bn" id="openDailyWordDetailBtn">অর্থ ও ব্যাখ্যা দেখুন</button>
           </div>
           <div id="dailyWordBox" class="bn"></div>
         </div>
@@ -919,10 +919,10 @@
       <!-- ==================== VIEW 2: AI DICTIONARY SEARCH ==================== -->
       <section id="view-dictionary" class="app-view hidden">
         <div class="card">
-          <div class="section-title bn">🤖 AI সর্বজনীন কোরিয়ান শব্দকোষ (/api/word)</div>
+          <div class="section-title bn">🤖 কোরিয়ান শব্দ অনুসন্ধান</div>
           <div class="search-box">
             <div class="search-row">
-              <input type="text" id="wordInput" class="kr bn" placeholder="যেকোনো কোরিয়ান শব্দ লিখুন (যেমন: 감사하다, 대박, 여행)..." />
+              <input type="text" id="wordInput" class="kr bn" placeholder="যেকোনো কোরিয়ান শব্দ বা বাক্য লিখুন..." />
               <button type="button" id="searchBtn" class="btn btn-primary">Search</button>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -947,8 +947,8 @@
         </div>
 
         <div class="card">
-          <div class="section-title bn">📘 AI বিস্তারিত অর্থ ও বিশ্লেষণ</div>
-          <div id="aiResult" class="ai-result-box bn">যেকোনো কোরিয়ান শব্দ লিখে Search চাপুন—AI শব্দটির সম্পূর্ণ অর্থ, উচ্চারণ, ব্যবহার ও উদাহরণ বের করে দেবে।</div>
+          <div class="section-title bn">📘 অর্থ ও বিস্তারিত বিশ্লেষণ</div>
+          <div id="aiResult" class="ai-result-box bn">যেকোনো কোরিয়ান শব্দ লিখে Search চাপুন। (OpenAI API Key দিলে পূর্ণাঙ্গ AI ব্যাখ্যা আসবে, আর Key না থাকলেও লাইভ অনুবাদ/ডিকশনারি থেকে অর্থ দেখাবে।)</div>
         </div>
       </section>
 
@@ -1059,6 +1059,17 @@
       <!-- ==================== VIEW 7: SETTINGS ==================== -->
       <section id="view-settings" class="app-view hidden">
         <div class="card">
+          <div class="section-title bn">🤖 OpenAI API Key (ঐচ্ছিক—পূর্ণাঙ্গ AI ব্যাখ্যার জন্য)</div>
+          <p class="muted bn" style="margin-bottom:8px;">
+            GitHub-এ সরাসরি পূর্ণাঙ্গ AI ব্যাখ্যা পেতে চাইলে নিচে নিজের OpenAI API Key (<code>sk-...</code>) সংরক্ষণ করতে পারেন; না দিলেও বিকল্প ফ্রি অনুবাদ/ডিকশনারি থেকে অর্থ দেখাবে।
+          </p>
+          <div class="search-row">
+            <input type="password" id="settingsOpenAiKey" placeholder="sk-proj-... (ঐচ্ছিক)" />
+            <button type="button" class="btn btn-primary bn" id="saveOpenAiKeyBtn">সংরক্ষণ</button>
+          </div>
+        </div>
+
+        <div class="card">
           <div class="section-title bn">⚙️ অ্যাপ ও নিরাপত্তা সেটিংস</div>
           <div class="grid-2" style="margin-bottom:12px;">
             <div>
@@ -1094,15 +1105,6 @@
             <button type="button" class="btn btn-danger bn" id="settingsResetLockBtn">লক রিসেট</button>
             <button type="button" class="btn btn-outline bn" id="testWaterSoundBtn">💧 পানির সাউন্ড টেস্ট</button>
           </div>
-        </div>
-
-        <div class="card bn">
-          <div class="section-title">ℹ️ অফলাইন, অনলাইন ও API তথ্য</div>
-          <p class="muted" style="line-height:1.7;">
-            • <strong>AI সর্বজনীন কোরিয়ান শব্দকোষ (<code>/api/word</code>):</strong> সার্ভারের AI API ব্যবহার করে যেকোনো কোরিয়ান শব্দের অর্থ ও বিশ্লেষণ আনে; ইন্টারনেট ও সার্ভার এন্ডপয়েন্ট সচল থাকা আবশ্যক।<br/>
-            • <strong>অটো-লগইন সেশন:</strong> একবার লগইন করলে রিফ্রেশে আর লগইন চাইবে না; লক বা লগআউট করলে আবার লক স্ক্রিনে যাবে।<br/>
-            • <strong>অ্যাপ ইনস্টল:</strong> 'অ্যাপ ইনস্টল করুন' বোতামে চাপলে ব্রাউজার প্রম্পট খুলবে (বা সমর্থিত না হলে সহজ ইনস্টল গাইড দেখাবে)।
-          </p>
         </div>
       </section>
     </div>
@@ -1149,28 +1151,35 @@
 
   <script>
     /* =========================================================================
-       1. BRAND LOGO, PWA MANIFEST & SERVICE WORKER SETUP
+       1. BRAND LOGO (SM / SABBIR KOREAN LANGUAGE), PWA & WEBSITE LINK
        ========================================================================= */
-    const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-      <defs>
-        <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#0038A8"/>
-          <stop offset="100%" stop-color="#0B192C"/>
-        </linearGradient>
-      </defs>
-      <rect width="256" height="256" rx="52" fill="url(#bgGrad)"/>
-      <circle cx="128" cy="108" r="64" fill="#FFFFFF" fill-opacity="0.12" stroke="#93C5FD" stroke-width="3"/>
-      <text x="128" y="128" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="64" font-weight="900" fill="#FFFFFF">한</text>
-      <text x="128" y="196" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="22" font-weight="800" fill="#93C5FD" letter-spacing="1.5">SABBIR</text>
-      <text x="128" y="222" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="700" fill="#E2E8F0" letter-spacing="1">KOREAN LANGUAGE</text>
-    </svg>`;
-    const LOGO_DATA_URI = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(LOGO_SVG);
+    // আপনার ৪ নম্বর ছবির লোগোটি GitHub রেপোতে (যেমন logo.png) রেখে "./logo.png" দিন;
+    // খালি রাখলে নিচের fallback লোগো দেখাবে।
+    const CUSTOM_LOGO_URL = "./logo.png";
 
-    document.querySelectorAll(".app-logo-img").forEach((img) => {
-      img.src = LOGO_DATA_URI;
-    });
+    const FALLBACK_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+      <rect width="256" height="256" rx="48" fill="#0038A8"/>
+      <rect x="24" y="24" width="208" height="208" rx="34" fill="#FFFFFF"/>
+      <text x="128" y="125" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="72" font-weight="900" fill="#0038A8">SM</text>
+      <text x="128" y="168" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="22" font-weight="800" fill="#0B192C">SABBIR</text>
+      <text x="128" y="196" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="700" fill="#0B192C">KOREAN LANGUAGE</text>
+    </svg>`;
+    const FALLBACK_LOGO_URI = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(FALLBACK_LOGO_SVG);
+
+    function applyBrandLogos() {
+      const primarySrc = (CUSTOM_LOGO_URL && CUSTOM_LOGO_URL.trim()) ? CUSTOM_LOGO_URL.trim() : FALLBACK_LOGO_URI;
+      document.querySelectorAll(".app-logo-img").forEach((img) => {
+        img.src = primarySrc;
+        img.onerror = () => {
+          if (img.src !== FALLBACK_LOGO_URI) img.src = FALLBACK_LOGO_URI;
+        };
+      });
+    }
 
     function setupDynamicPwa() {
+      const iconUrl = (CUSTOM_LOGO_URL && CUSTOM_LOGO_URL.trim())
+        ? new URL(CUSTOM_LOGO_URL.trim(), window.location.href).href
+        : FALLBACK_LOGO_URI;
       try {
         const manifest = {
           name: "SABBIR KOREAN LANGUAGE",
@@ -1180,8 +1189,8 @@
           background_color: "#0038A8",
           theme_color: "#0038A8",
           icons: [
-            { src: LOGO_DATA_URI, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
-            { src: LOGO_DATA_URI, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+            { src: iconUrl, sizes: "192x192", type: "image/png", purpose: "any" },
+            { src: iconUrl, sizes: "512x512", type: "image/png", purpose: "any" }
           ]
         };
         const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
@@ -1201,9 +1210,7 @@
           self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
           self.addEventListener('fetch', (event) => {
             if (event.request.method !== 'GET') return;
-            event.respondWith(
-              fetch(event.request).catch(() => caches.match(event.request))
-            );
+            event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
           });
         `;
         const swBlob = new Blob([swCode], { type: "application/javascript" });
@@ -1215,17 +1222,13 @@
     const CUSTOM_WEBSITE_URL = "";
 
     function getShareableWebsiteUrl() {
-      if (CUSTOM_WEBSITE_URL && CUSTOM_WEBSITE_URL.trim()) {
-        return CUSTOM_WEBSITE_URL.trim();
-      }
-      if (window.location.href && window.location.href.startsWith("http")) {
-        return window.location.href;
-      }
-      return "http://localhost:3000";
+      if (CUSTOM_WEBSITE_URL && CUSTOM_WEBSITE_URL.trim()) return CUSTOM_WEBSITE_URL.trim();
+      if (window.location.href && window.location.href.startsWith("http")) return window.location.href;
+      return "https://sabbir-korean-language.github.io";
     }
 
     /* =========================================================================
-       2. WATER DROPLET / SPLASH SOUND (WEB AUDIO API)
+       2. WATER DROPLET SOUND (WEB AUDIO API)
        ========================================================================= */
     function playWaterSound() {
       try {
@@ -1233,60 +1236,33 @@
         if (!AudioCtx) return;
         const ctx = new AudioCtx();
         if (ctx.state === "suspended") ctx.resume();
-
         const now = ctx.currentTime;
 
-        // First water droplet chirp (pitch sweep up)
         const osc1 = ctx.createOscillator();
         const gain1 = ctx.createGain();
         osc1.type = "sine";
-        osc1.frequency.setValueAtTime(340, now);
-        osc1.frequency.exponentialRampToValueAtTime(920, now + 0.13);
+        osc1.frequency.setValueAtTime(360, now);
+        osc1.frequency.exponentialRampToValueAtTime(980, now + 0.14);
         gain1.gain.setValueAtTime(0.001, now);
-        gain1.gain.linearRampToValueAtTime(0.22, now + 0.02);
-        gain1.gain.exponentialRampToValueAtTime(0.0008, now + 0.16);
+        gain1.gain.linearRampToValueAtTime(0.24, now + 0.02);
+        gain1.gain.exponentialRampToValueAtTime(0.0008, now + 0.17);
         osc1.connect(gain1);
         gain1.connect(ctx.destination);
         osc1.start(now);
-        osc1.stop(now + 0.17);
+        osc1.stop(now + 0.18);
 
-        // Second gentle ripple droplet
         const osc2 = ctx.createOscillator();
         const gain2 = ctx.createGain();
         osc2.type = "sine";
-        osc2.frequency.setValueAtTime(520, now + 0.11);
-        osc2.frequency.exponentialRampToValueAtTime(1240, now + 0.27);
+        osc2.frequency.setValueAtTime(540, now + 0.11);
+        osc2.frequency.exponentialRampToValueAtTime(1280, now + 0.27);
         gain2.gain.setValueAtTime(0.001, now + 0.11);
-        gain2.gain.linearRampToValueAtTime(0.18, now + 0.14);
+        gain2.gain.linearRampToValueAtTime(0.20, now + 0.14);
         gain2.gain.exponentialRampToValueAtTime(0.0008, now + 0.30);
         osc2.connect(gain2);
         gain2.connect(ctx.destination);
         osc2.start(now + 0.11);
         osc2.stop(now + 0.31);
-
-        // Soft filtered water splash noise
-        const bufferSize = Math.floor(ctx.sampleRate * 0.22);
-        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-        const output = noiseBuffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.065));
-        }
-        const whiteNoise = ctx.createBufferSource();
-        whiteNoise.buffer = noiseBuffer;
-
-        const filter = ctx.createBiquadFilter();
-        filter.type = "bandpass";
-        filter.frequency.setValueAtTime(1100, now);
-        filter.Q.setValueAtTime(2.4, now);
-
-        const noiseGain = ctx.createGain();
-        noiseGain.gain.setValueAtTime(0.08, now + 0.03);
-        noiseGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.23);
-
-        whiteNoise.connect(filter);
-        filter.connect(noiseGain);
-        noiseGain.connect(ctx.destination);
-        whiteNoise.start(now + 0.03);
       } catch {}
     }
 
@@ -1294,11 +1270,11 @@
        3. STORAGE & SEED DATA
        ========================================================================= */
     const STORE_KEYS = {
-      vocab: "skl_ai_vocab_v1",
-      history: "skl_ai_history_v1",
-      settings: "skl_ai_settings_v1",
-      auth: "skl_ai_auth_v1",
-      session: "skl_ai_session_v1"
+      vocab: "skl_ai_vocab_v2",
+      history: "skl_ai_history_v2",
+      settings: "skl_ai_settings_v2",
+      auth: "skl_ai_auth_v2",
+      openaiKey: "skl_openai_api_key_v1"
     };
 
     const SEED_VOCABULARY = [
@@ -1335,10 +1311,9 @@
       saveJson(STORE_KEYS.vocab, vocabList);
     }
 
-    let searchHistory = loadJson(STORE_KEYS.history, ["존중", "공부하다", "사랑", "감사하다"]);
+    let searchHistory = loadJson(STORE_KEYS.history, ["존중", "공부하다", "내가 너무 미안해", "사랑"]);
     let appSettings = { ...DEFAULT_SETTINGS, ...loadJson(STORE_KEYS.settings, {}) };
     let authState = { ...DEFAULT_AUTH, ...loadJson(STORE_KEYS.auth, {}) };
-    let sessionState = loadJson(STORE_KEYS.session, { unlocked: false, isGuest: false });
 
     let currentStudyTab = "flashcards";
     let flashcardIndex = 0;
@@ -1356,7 +1331,7 @@
     }
 
     /* =========================================================================
-       4. LOCK SCREEN (PBKDF2 + PATTERN / PIN / PASSWORD / GUEST)
+       4. LOCK SCREEN (ALWAYS LOCKS ON START/REFRESH UNTIL UNLOCKED)
        ========================================================================= */
     function ensureSalt() {
       if (!authState.salt) {
@@ -1500,7 +1475,7 @@
             document.getElementById("patternPromptLabel").textContent = "প্যাটার্ন এঁকে আনলক করুন";
             document.getElementById("patternSetupActions").classList.add("hidden");
             setAuthMessage("নতুন প্যাটার্ন সফলভাবে সংরক্ষিত হয়েছে!", "success");
-            unlockApplication(false, true);
+            unlockApplication(false);
           } else {
             draftPattern = [];
             patternMode = "setup_first";
@@ -1535,7 +1510,7 @@
           failedAttempts = 0;
           lockoutUntil = 0;
           setAuthMessage("প্যাটার্ন সঠিক! অ্যাপ খুলছে...", "success");
-          unlockApplication(false, true);
+          unlockApplication(false);
         } else {
           recordFailedAuthAttempt();
           if (lockoutUntil <= Date.now()) setAuthMessage("ভুল প্যাটার্ন! আবার চেষ্টা করুন।", "error");
@@ -1600,21 +1575,15 @@
       setAuthMessage("");
     }
 
-    function unlockApplication(isGuest = false, withWaterSound = true) {
-      sessionState = { unlocked: true, isGuest };
-      saveJson(STORE_KEYS.session, sessionState);
+    function unlockApplication(isGuest = false) {
       document.getElementById("authScreen").classList.add("hidden");
       document.getElementById("mainApp").classList.remove("hidden");
       document.getElementById("sessionBadge").textContent = isGuest ? "গেস্ট মোড • সক্রিয়" : "লগইন সক্রিয়";
-      if (withWaterSound) {
-        playWaterSound();
-      }
+      playWaterSound();
       renderAllViews();
     }
 
     function showAuthScreen(reasonMsg = "") {
-      sessionState = { unlocked: false, isGuest: false };
-      saveJson(STORE_KEYS.session, sessionState);
       document.getElementById("mainApp").classList.add("hidden");
       document.getElementById("authScreen").classList.remove("hidden");
       clearActiveDots();
@@ -1634,7 +1603,7 @@
     }
 
     /* =========================================================================
-       5. UNIVERSAL KOREAN AI WORD SEARCH (POST /api/word) & HISTORY
+       5. GITHUB-FRIENDLY KOREAN WORD LOOKUP (OPENAI API OR FREE LIVE API)
        ========================================================================= */
     function recordSearchHistory(term) {
       const clean = term.trim();
@@ -1653,6 +1622,16 @@
       `;
     }
 
+    async function translateViaFreeApi(text, fromLang, toLang) {
+      const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${fromLang}|${toLang}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("Translation API unavailable");
+      const json = await res.json();
+      const out = json?.responseData?.translatedText || "";
+      if (!out || out.toUpperCase().includes("MYMEMORY WARNING")) return "";
+      return out.trim();
+    }
+
     async function searchAIWord(overrideWord = null, overrideLang = null, navigateToDict = false) {
       const wordInput = document.getElementById("wordInput");
       const languageMode = document.getElementById("languageMode");
@@ -1664,7 +1643,7 @@
 
       const word = wordInput.value.trim();
       if (!word) {
-        resultBox.textContent = "প্রথমে একটি কোরিয়ান শব্দ লিখুন।";
+        resultBox.textContent = "প্রথমে একটি শব্দ বা বাক্য লিখুন।";
         return;
       }
 
@@ -1676,38 +1655,89 @@
       renderHomeDashboard();
 
       searchBtn.disabled = true;
-      searchBtn.textContent = "AI খুঁজছে...";
-      resultBox.textContent = `"${word}" শব্দটির সম্পূর্ণ কোরিয়ান অর্থ, উচ্চারণ ও উদাহরণ AI থেকে আনা হচ্ছে...`;
+      searchBtn.textContent = "খুঁজছে...";
+      resultBox.textContent = `"${word}"-এর অর্থ ও বিস্তারিত তথ্য খোঁজা হচ্ছে...`;
+
+      const apiKey = (localStorage.getItem(STORE_KEYS.openaiKey) || "").trim();
 
       try {
-        const response = await fetch("/api/word", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            word,
-            language: languageMode.value || "ko",
-            scope: "all_korean_words",
-            instruction:
-              "Provide comprehensive meaning and explanation for this Korean word (including everyday, slang, formal, idiomatic, compound, or verb/adjective forms) in Bengali and English, with Korean pronunciation/romanization, Hanja/origin if applicable, grammar/usage notes, and natural Korean example sentences with Bengali and English translations."
-          })
-        });
-
-        const data = await response.json();
-        if (!response.ok) {
-          throw new Error(data.error || "AI request failed");
+        if (apiKey) {
+          const res = await fetch("https://api.openai.com/v1/chat/completions", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${apiKey}`
+            },
+            body: JSON.stringify({
+              model: "gpt-4o-mini",
+              messages: [
+                {
+                  role: "system",
+                  content: "You are an expert Korean-Bengali-English dictionary and language tutor. For any Korean word, phrase, verb, slang, or sentence, provide clear Bengali meaning, English meaning, pronunciation/romanization, Hanja/word origin if relevant, usage/grammar note, and 2 natural Korean example sentences with Bengali and English translations."
+                },
+                {
+                  role: "user",
+                  content: `Word/Phrase: ${word}\nMode: ${languageMode.value}`
+                }
+              ],
+              temperature: 0.4
+            })
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            throw new Error(data?.error?.message || "OpenAI API error");
+          }
+          const explanation = data?.choices?.[0]?.message?.content?.trim() || "কোনো উত্তর পাওয়া যায়নি।";
+          resultBox.textContent = explanation;
+          return;
         }
 
-        resultBox.innerHTML = "";
-        const answer = document.createElement("div");
-        answer.style.whiteSpace = "pre-wrap";
-        answer.style.lineHeight = "1.8";
-        answer.textContent = data.explanation || data.result || data.answer || "কোনো ব্যাখ্যা পাওয়া যায়নি।";
-        resultBox.appendChild(answer);
-      } catch (error) {
-        console.error(error);
-        resultBox.textContent = error.message || "AI connection error. আবার চেষ্টা করুন।";
+        // Fallback when running on static GitHub Pages without OpenAI key:
+        const localMatch = vocabList.find((v) => v.kr === word || v.bnMain.includes(word) || v.enMain.toLowerCase() === word.toLowerCase());
+        const hasHangul = /[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(word);
+        const srcLang = languageMode.value === "auto" ? (hasHangul ? "ko" : "en") : languageMode.value;
+
+        let bnMeaning = localMatch ? localMatch.bnMain : "";
+        let enMeaning = localMatch ? localMatch.enMain : "";
+        let krForm = localMatch ? localMatch.kr : word;
+
+        if (srcLang === "ko") {
+          const [bnRes, enRes] = await Promise.all([
+            bnMeaning ? Promise.resolve(bnMeaning) : translateViaFreeApi(word, "ko", "bn"),
+            enMeaning ? Promise.resolve(enMeaning) : translateViaFreeApi(word, "ko", "en")
+          ]);
+          bnMeaning = bnRes || "অনুবাদ পাওয়া যায়নি";
+          enMeaning = enRes || "Not available";
+        } else if (srcLang === "en") {
+          const [bnRes, krRes] = await Promise.all([
+            translateViaFreeApi(word, "en", "bn"),
+            translateViaFreeApi(word, "en", "ko")
+          ]);
+          bnMeaning = bnRes || "অনুবাদ পাওয়া যায়নি";
+          krForm = krRes || word;
+          enMeaning = word;
+        } else {
+          const [krRes, enRes] = await Promise.all([
+            translateViaFreeApi(word, "bn", "ko"),
+            translateViaFreeApi(word, "bn", "en")
+          ]);
+          krForm = krRes || word;
+          enMeaning = enRes || word;
+          bnMeaning = word;
+        }
+
+        const lines = [
+          `🇰🇷 কোরিয়ান: ${krForm}`,
+          `🇧🇩 বাংলা অর্থ: ${bnMeaning}`,
+          `🇺🇸 English Meaning: ${enMeaning}`
+        ];
+        if (localMatch && localMatch.note) {
+          lines.push(`📝 ব্যবহার / উদাহরণ: ${localMatch.note}`);
+        }
+        lines.push(`\n💡 টিপস: সেটিংস থেকে OpenAI API Key দিলে প্রতিটি শব্দের আরও বিস্তারিত AI ব্যাখ্যা ও উদাহরণ বাক্য পাবেন।`);
+        resultBox.textContent = lines.join("\n");
+      } catch (err) {
+        resultBox.textContent = `সমস্যা হয়েছে: ${err.message || "ইন্টারনেট সংযোগ পরীক্ষা করুন।"}`;
       } finally {
         searchBtn.disabled = false;
         searchBtn.textContent = "Search";
@@ -1820,10 +1850,10 @@
           <button type="button" class="btn btn-sm btn-outline" id="closeInstallModalBtn">✕</button>
         </div>
         <div class="bn" style="font-size:0.9rem;line-height:1.75;">
-          <p style="margin-bottom:8px;">আপনার ব্রাউজারে সরাসরি ইনস্টল পপ-আপ না আসলে নিচের সহজ ধাপ অনুসরণ করুন:</p>
-          <p><strong>• Android Chrome:</strong> উপরে ডানদিকের <strong>⋮ (তিন ডট)</strong> মেনুতে চাপুন → <strong>"Install app"</strong> বা <strong>"Add to Home screen"</strong> নির্বাচন করুন।</p>
-          <p style="margin-top:6px;"><strong>• iPhone (Safari):</strong> নিচের <strong>Share (শেয়ার)</strong> বোতামে চাপুন → <strong>"Add to Home Screen"</strong> নির্বাচন করুন।</p>
-          <p style="margin-top:6px;"><strong>• Desktop Chrome/Edge:</strong> অ্যাড্রেস বারের ডানদিকে <strong>Install / Download</strong> আইকনে চাপুন।</p>
+          <p style="margin-bottom:8px;">Chrome বা ব্রাউজার থেকে অ্যাপটি ইনস্টল করতে নিচের ধাপ অনুসরণ করুন:</p>
+          <p><strong>• Android Chrome:</strong> উপরে ডানদিকের <strong>⋮ (তিন ডট)</strong> মেনুতে চাপুন → <strong>"Install app"</strong> বা <strong>"Add to Home screen"</strong> চাপুন।</p>
+          <p style="margin-top:6px;"><strong>• iPhone (Safari):</strong> নিচের <strong>Share</strong> বোতামে চাপুন → <strong>"Add to Home Screen"</strong> দিন।</p>
+          <p style="margin-top:6px;"><strong>• Desktop Chrome/Edge:</strong> অ্যাড্রেস বারের ডানদিকের <strong>Install</strong> আইকনে চাপুন।</p>
         </div>
         <button type="button" class="btn btn-primary bn" id="gotInstallGuideBtn" style="width:100%;margin-top:14px;">ঠিক আছে</button>
       `;
@@ -1849,7 +1879,7 @@
     /* =========================================================================
        7. TRANSLATION, COLLECTION, STUDY, DASHBOARD & NAVIGATION
        ========================================================================= */
-    function runTranslation() {
+    async function runTranslation() {
       const src = document.getElementById("transSourceLang").value;
       const tgt = document.getElementById("transTargetLang").value;
       const input = document.getElementById("transInputText").value.trim();
@@ -1858,14 +1888,20 @@
         showToast("অনুবাদ করার জন্য কিছু লিখুন।");
         return;
       }
-      const gUrl = `https://translate.google.com/?sl=${src}&tl=${tgt}&text=${encodeURIComponent(input)}&op=translate`;
       outCard.classList.remove("hidden");
+      outCard.innerHTML = `<div class="bn muted">অনুবাদ করা হচ্ছে...</div>`;
+      const gUrl = `https://translate.google.com/?sl=${src}&tl=${tgt}&text=${encodeURIComponent(input)}&op=translate`;
+      let translated = "";
+      try {
+        translated = await translateViaFreeApi(input, src, tgt);
+      } catch {}
+
       outCard.innerHTML = `
-        <div class="section-title bn">🌐 অনুবাদ শর্টকাট</div>
-        <p class="bn" style="margin-bottom:10px;">"${input}" (${src} → ${tgt}) অনুবাদ দেখতে নিচের লিংকে যান বা AI শব্দকোষে বিস্তারিত সার্চ করুন।</p>
+        <div class="section-title bn">🌐 অনুবাদ ফলাফল</div>
+        <div class="ai-result-box kr bn" style="margin-bottom:10px;">${translated || "সরাসরি অনুবাদ পাওয়া যায়নি; নিচের Google Translate বা AI শব্দকোষ ব্যবহার করুন।"}</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a class="btn btn-sm btn-primary" href="${gUrl}" target="_blank" rel="noopener noreferrer">🌐 Google Translate</a>
-          <button type="button" class="btn btn-sm btn-secondary bn" id="openInAiSearchBtn">🤖 AI শব্দকোষে বিশ্লেষণ</button>
+          <button type="button" class="btn btn-sm btn-secondary bn" id="openInAiSearchBtn">🤖 বিস্তারিত অর্থ দেখুন</button>
         </div>
       `;
       document.getElementById("openInAiSearchBtn").addEventListener("click", () => searchAIWord(input, src, true));
@@ -1933,7 +1969,7 @@
               ${item.note ? `<div class="muted bn" style="margin-top:4px;">📝 নোট: ${item.note}</div>` : ""}
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-sm btn-primary bn col-ai-btn" data-kr="${encodeURIComponent(item.kr)}">🤖 AI ব্যাখ্যা</button>
+              <button type="button" class="btn btn-sm btn-primary bn col-ai-btn" data-kr="${encodeURIComponent(item.kr)}">🤖 অর্থ ও ব্যাখ্যা</button>
               <button type="button" class="btn btn-sm btn-secondary col-fav-btn" data-id="${item.id}">${item.favorite ? "⭐" : "☆"}</button>
               <button type="button" class="btn btn-sm btn-outline bn col-edit-btn" data-id="${item.id}">এডিট</button>
               <button type="button" class="btn btn-sm btn-danger bn col-del-btn" data-id="${item.id}">মুছুন</button>
@@ -2232,7 +2268,7 @@
       pageList.innerHTML = searchHistory.map((term, i) => `
         <div class="vocab-item" style="display:flex;justify-content:space-between;align-items:center;">
           <span class="kr bn" style="font-weight:700;">${i + 1}. ${term}</span>
-          <button type="button" class="btn btn-sm btn-primary bn hist-open-btn" data-term="${encodeURIComponent(term)}">AI ব্যাখ্যা</button>
+          <button type="button" class="btn btn-sm btn-primary bn hist-open-btn" data-term="${encodeURIComponent(term)}">অর্থ ও ব্যাখ্যা</button>
         </div>
       `).join("");
       pageList.querySelectorAll(".hist-open-btn").forEach((b) => b.addEventListener("click", () => searchAIWord(decodeURIComponent(b.dataset.term), "ko", true)));
@@ -2290,6 +2326,7 @@
       renderHistoryViews();
       document.getElementById("settingsThemeSelect").value = appSettings.theme;
       document.getElementById("settingsGuestSelect").value = appSettings.guestEnabled ? "enabled" : "disabled";
+      document.getElementById("settingsOpenAiKey").value = localStorage.getItem(STORE_KEYS.openaiKey) || "";
     }
 
     /* =========================================================================
@@ -2301,6 +2338,7 @@
     });
 
     document.addEventListener("DOMContentLoaded", () => {
+      applyBrandLogos();
       setupDynamicPwa();
       applyTheme(appSettings.theme);
       initPatternGrid();
@@ -2320,12 +2358,7 @@
         splash.classList.add("fade-out");
         setTimeout(() => {
           splash.classList.add("hidden");
-          const hasAnySecret = Boolean(authState.patternHash || authState.pinHash || authState.passwordHash);
-          if (sessionState.unlocked && (hasAnySecret || sessionState.isGuest)) {
-            unlockApplication(Boolean(sessionState.isGuest), false);
-          } else {
-            showAuthScreen();
-          }
+          showAuthScreen();
         }, 420);
       }, 850);
 
@@ -2346,9 +2379,9 @@
       document.getElementById("openLoginMethodModalBtn").addEventListener("click", openLoginMethodPicker);
       document.getElementById("resetLockBtn").addEventListener("click", () => {
         if (confirm("স্থানীয় অ্যাপ লক রিসেট করতে চান?")) {
-          authState = { ...DEFAULT_AUTH }; sessionState = { unlocked: false, isGuest: false };
+          authState = { ...DEFAULT_AUTH };
           failedAttempts = 0; lockoutUntil = 0;
-          saveJson(STORE_KEYS.auth, authState); saveJson(STORE_KEYS.session, sessionState);
+          saveJson(STORE_KEYS.auth, authState);
           patternMode = "setup_first"; switchAuthMethodView("pattern");
           document.getElementById("patternPromptLabel").textContent = "নতুন প্যাটার্ন আঁকুন (অন্তত ৪টি ডট)";
           setAuthMessage("লক রিসেট হয়েছে।", "success");
@@ -2362,9 +2395,9 @@
         const h = await deriveSecretHash(pinVal);
         if (!authState.pinHash) {
           authState.pinHash = h; authState.method = "pin"; saveJson(STORE_KEYS.auth, authState);
-          unlockApplication(false, true);
+          unlockApplication(false);
         } else if (h === authState.pinHash) {
-          failedAttempts = 0; lockoutUntil = 0; unlockApplication(false, true);
+          failedAttempts = 0; lockoutUntil = 0; unlockApplication(false);
         } else {
           recordFailedAuthAttempt();
           if (lockoutUntil <= Date.now()) setAuthMessage("ভুল PIN!", "error");
@@ -2378,9 +2411,9 @@
         const h = await deriveSecretHash(passVal);
         if (!authState.passwordHash) {
           authState.passwordHash = h; authState.method = "password"; saveJson(STORE_KEYS.auth, authState);
-          unlockApplication(false, true);
+          unlockApplication(false);
         } else if (h === authState.passwordHash) {
-          failedAttempts = 0; lockoutUntil = 0; unlockApplication(false, true);
+          failedAttempts = 0; lockoutUntil = 0; unlockApplication(false);
         } else {
           recordFailedAuthAttempt();
           if (lockoutUntil <= Date.now()) setAuthMessage("ভুল Password!", "error");
@@ -2389,7 +2422,7 @@
 
       document.getElementById("guestEnterBtn").addEventListener("click", () => {
         if (!appSettings.guestEnabled) { setAuthMessage("গেস্ট মোড বন্ধ আছে।", "error"); return; }
-        unlockApplication(true, true);
+        unlockApplication(true);
       });
 
       // Top & Nav
@@ -2413,7 +2446,7 @@
       document.getElementById("openQrModalBtn").addEventListener("click", openQrModal);
       document.getElementById("installAppBtn").addEventListener("click", triggerAppInstall);
 
-      // AI Search controls
+      // Search controls
       document.getElementById("searchBtn").addEventListener("click", () => searchAIWord());
       document.getElementById("wordInput").addEventListener("keydown", (event) => {
         if (event.key === "Enter") searchAIWord();
@@ -2434,7 +2467,7 @@
         speakKoreanText(document.getElementById("wordInput").value.trim());
       });
       document.getElementById("copyAiResultBtn").addEventListener("click", () => {
-        copyTextToClipboard(document.getElementById("aiResult").textContent, "AI ব্যাখ্যা কপি করা হয়েছে।");
+        copyTextToClipboard(document.getElementById("aiResult").textContent, "ব্যাখ্যা কপি করা হয়েছে।");
       });
 
       document.getElementById("openAddWordModalBtn").addEventListener("click", () => openWordFormModal(null));
@@ -2475,6 +2508,17 @@
       document.getElementById("homeClearHistoryBtn").addEventListener("click", clearHistHandler);
       document.getElementById("clearHistoryPageBtn").addEventListener("click", clearHistHandler);
 
+      document.getElementById("saveOpenAiKeyBtn").addEventListener("click", () => {
+        const val = document.getElementById("settingsOpenAiKey").value.trim();
+        if (val) {
+          localStorage.setItem(STORE_KEYS.openaiKey, val);
+          showToast("OpenAI API Key সংরক্ষিত হয়েছে।");
+        } else {
+          localStorage.removeItem(STORE_KEYS.openaiKey);
+          showToast("API Key মুছে ফেলা হয়েছে (ফ্রি অনুবাদ মোড সক্রিয়)।");
+        }
+      });
+
       document.getElementById("settingsThemeSelect").addEventListener("change", (e) => applyTheme(e.target.value));
       document.getElementById("settingsGuestSelect").addEventListener("change", (e) => {
         appSettings.guestEnabled = e.target.value === "enabled";
@@ -2506,9 +2550,9 @@
       });
       document.getElementById("settingsResetLockBtn").addEventListener("click", () => {
         if (confirm("লক রিসেট করতে চান?")) {
-          authState = { ...DEFAULT_AUTH }; sessionState = { unlocked: false, isGuest: false };
+          authState = { ...DEFAULT_AUTH };
           failedAttempts = 0; lockoutUntil = 0;
-          saveJson(STORE_KEYS.auth, authState); saveJson(STORE_KEYS.session, sessionState);
+          saveJson(STORE_KEYS.auth, authState);
           showAuthScreen("লক রিসেট হয়েছে।");
         }
       });
@@ -2520,4 +2564,3 @@
   </script>
 </body>
 </html>
-

@@ -708,7 +708,7 @@
       <img class="app-logo-img" alt="SABBIR KOREAN LANGUAGE Logo" />
     </div>
     <div class="splash-title">SABBIR KOREAN LANGUAGE</div>
-    <div class="splash-sub bn">কোরিয়ান, বাংলা ও ইংরেজি AI শব্দকোষ ও ভাষাশিক্ষা</div>
+    <div class="splash-sub bn">কোরিয়ান, বাংলা ও ইংরেজি শব্দকোষ ও ভাষাশিক্ষা</div>
     <div class="splash-loader"><div class="splash-loader-bar"></div></div>
   </div>
 
@@ -799,7 +799,7 @@
     <div class="container">
       <nav class="desktop-nav" aria-label="Main Navigation">
         <button type="button" class="nav-pill active bn" data-view="home">🏠 হোম</button>
-        <button type="button" class="nav-pill bn" data-view="dictionary">🤖 AI শব্দকোষ</button>
+        <button type="button" class="nav-pill bn" data-view="dictionary">🤖 শব্দকোষ</button>
         <button type="button" class="nav-pill bn" data-view="translate">🌐 অনুবাদ</button>
         <button type="button" class="nav-pill bn" data-view="favorites">⭐ প্রিয় শব্দ</button>
         <button type="button" class="nav-pill bn" data-view="study">🎓 অনুশীলন</button>
@@ -812,12 +812,12 @@
         <div class="card hero-card">
           <h2 class="bn" style="font-size:1.3rem;font-weight:800;">SABBIR KOREAN LANGUAGE</h2>
           <p class="bn" style="font-size:0.9rem;color:#DBEAFE;margin-top:4px;margin-bottom:14px;">
-            যেকোনো কোরিয়ান শব্দ লিখুন—বাংলা ও ইংরেজি অর্থ, উচ্চারণ, ব্যবহার ও উদাহরণ বাক্য জানুন।
+            যেকোনো কোরিয়ান শব্দ লিখুন—বাংলা ও ইংরেজি অর্থ, উচ্চারণ, শব্দভাঙন, ব্যবহার ও উদাহরণ বাক্য জানুন।
           </p>
 
           <div class="search-box">
             <div class="search-row">
-              <input type="text" id="homeSearchInput" class="kr bn" placeholder="কোরিয়ান শব্দ লিখুন: 사랑, 내가 너무 미안해, 공부하다..." />
+              <input type="text" id="homeSearchInput" class="kr bn" placeholder="কোরিয়ান শব্দ লিখুন: 사랑, 준법 투쟁, 공부하다..." />
               <button type="button" class="btn btn-secondary bn" id="homeSearchBtn">Search</button>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -842,7 +842,7 @@
             <button type="button" class="btn btn-sm btn-primary bn" id="shareWebsiteBtn">📤 শেয়ার করুন</button>
             <button type="button" class="btn btn-sm btn-secondary bn" id="copyWebsiteBtn">📋 কপি করুন</button>
             <button type="button" class="btn btn-sm btn-secondary bn" id="openQrModalBtn">🔳 QR কোড</button>
-            <button type="button" class="btn btn-sm btn-success bn" id="installAppBtn">📲 অ্যাপ ইনস্টল করুন</button>
+            <button type="button" class="btn btn-sm btn-success bn" id="installAppBtn">📲 Install</button>
           </div>
         </div>
 
@@ -879,7 +879,7 @@
           <div class="card">
             <div class="section-title bn">⚡ দ্রুত শর্টকাট</div>
             <div class="chips-wrap">
-              <button type="button" class="chip bn" data-goto="dictionary">🤖 AI শব্দকোষ</button>
+              <button type="button" class="chip bn" data-goto="dictionary">🤖 শব্দকোষ</button>
               <button type="button" class="chip bn" data-goto="translate">🌐 অনুবাদক</button>
               <button type="button" class="chip bn" data-goto="favorites">⭐ প্রিয় শব্দ</button>
               <button type="button" class="chip bn" data-goto="study">🎓 ফ্ল্যাশকার্ড ও কুইজ</button>
@@ -910,7 +910,7 @@
         </div>
       </section>
 
-      <!-- VIEW 2: AI DICTIONARY -->
+      <!-- VIEW 2: DICTIONARY -->
       <section id="view-dictionary" class="app-view hidden">
         <div class="card">
           <div class="section-title bn">🤖 কোরিয়ান শব্দ অনুসন্ধান</div>
@@ -1053,28 +1053,6 @@
       <!-- VIEW 7: SETTINGS -->
       <section id="view-settings" class="app-view hidden">
         <div class="card">
-          <div class="section-title bn">✨ Google Gemini API Key (ফ্রি বিস্তারিত ব্যাখ্যার জন্য)</div>
-          <p class="muted bn" style="margin-bottom:8px;">
-            ক্রেডিট ছাড়া শব্দের ভাঙন, উচ্চারণ, হান্জা ও উদাহরণ বাক্যসহ বিস্তারিত ব্যাখ্যা পেতে <strong>aistudio.google.com</strong> থেকে আপনার Gemini API Key এখানে বসিয়ে সংরক্ষণ করুন।
-          </p>
-          <div class="search-row">
-            <input type="password" id="settingsGeminiKey" placeholder="AIzaSy..." />
-            <button type="button" class="btn btn-primary bn" id="saveGeminiKeyBtn">সংরক্ষণ</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="section-title bn">🤖 OpenAI API Key</div>
-          <p class="muted bn" style="margin-bottom:8px;">
-            আপনার OpenAI API Key এখানে সংরক্ষণ করুন (Billing ক্রেডিট থাকলে কাজ করবে)।
-          </p>
-          <div class="search-row">
-            <input type="password" id="settingsOpenAiKey" placeholder="sk-proj-..." />
-            <button type="button" class="btn btn-secondary bn" id="saveOpenAiKeyBtn">সংরক্ষণ</button>
-          </div>
-        </div>
-
-        <div class="card">
           <div class="section-title bn">⚙️ অ্যাপ ও নিরাপত্তা সেটিংস</div>
           <div class="grid-2" style="margin-bottom:12px;">
             <div>
@@ -1121,7 +1099,7 @@
       </button>
       <button type="button" class="bottom-nav-btn bn" data-view="dictionary">
         <span class="emoji">🤖</span>
-        <span>AI শব্দকোষ</span>
+        <span>শব্দকোষ</span>
       </button>
       <button type="button" class="bottom-nav-btn bn" data-view="translate">
         <span class="emoji">🌐</span>
@@ -1153,9 +1131,6 @@
   <div id="toastEl" class="toast hidden bn"></div>
 
   <script>
-    const WORKER_URL = "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev";
-    const DEFAULT_OPENAI_KEY = "Sk-proj-Zykxvzls7AGkWOoAcISo_uBrfricioxzOTyp_NlWYkQT5xO7xxl7r_Ou0s-XOR2bRjrjGFBUUHT3BlbkFJeQ3eJ0mqRu6aQdmPuAx2Ss-OaTnLshCt2bcU2zKyN4Q9c_hlyjhg8yUgA6pQz3NOpBGv2mUKwA";
-    const DEFAULT_GEMINI_KEY = "";
     const CUSTOM_LOGO_URL = "";
     const CUSTOM_WEBSITE_URL = "";
 
@@ -1246,9 +1221,7 @@
       vocab: "skl_ai_vocab_v2",
       history: "skl_ai_history_v2",
       settings: "skl_ai_settings_v2",
-      auth: "skl_ai_auth_v2",
-      openaiKey: "skl_openai_api_key_v1",
-      geminiKey: "skl_gemini_api_key_v1"
+      auth: "skl_ai_auth_v2"
     };
 
     const SEED_VOCABULARY = [
@@ -1258,6 +1231,81 @@
       { id: "w-4", kr: "노력", bnMain: "চেষ্টা / প্রচেষ্টা", enMain: "Effort", wordType: "한자어", category: "শিক্ষা ও উন্নয়ন", favorite: true, learned: false, difficult: false, note: "꾸준한 노력", createdAt: Date.now() - 20000 },
       { id: "w-5", kr: "마음", bnMain: "মন / অনুভূতি", enMain: "Heart / Mind", wordType: "순우리말", category: "অনুভূতি ও জীবন", favorite: true, learned: false, difficult: false, note: "마음에 들다", createdAt: Date.now() - 10000 }
     ];
+
+    const CURATED_DICTIONARY = {
+      "준법 투쟁": {
+        kr: "준법 투쟁",
+        roman: "junbeop tujaeng",
+        bnPron: "জুনবপ তুজ্যাং",
+        breakdown: "준법 (遵法 - আইন/নিয়ম মেনে চলা) + 투쟁 (鬪爭 - সংগ্রাম/দাবি আদায়ের লড়াই)",
+        bnMeaning: "আইনসম্মত আন্দোলন / নিয়মকানুন অক্ষরে অক্ষরে মেনে দাবি আদায়ের প্রতিবাদ",
+        enMeaning: "Work-to-rule protest / lawful struggle / strictly following rules as a form of protest",
+        usage: "কর্মক্ষেত্র, শ্রমিক আন্দোলন বা প্রাতিষ্ঠানিক প্রতিবাদে যখন কর্মীরা ওভারটাইম না করে বা প্রতিটি নিয়ম কড়াকড়িভাবে মেনে কাজ বন্ধ বা ধীর করে দাবি জানায়, তখন একে 준법 투쟁 বলা হয়।",
+        examples: [
+          {
+            kr: "노조는 안전 수칙을 철저히 지키는 방식으로 준법 투쟁을 벌였다.",
+            roman: "Nojoneun anjeon suchigeul cheoljeohi jikineun bangsigeuro junbeop tujaengeul beoryeotda.",
+            bn: "ইউনিয়ন নিরাপত্তার নিয়ম কঠোরভাবে মেনে নিয়মসম্মত আন্দোলন পরিচালনা করেছিল।",
+            en: "The union carried out a work-to-rule protest by strictly following safety rules."
+          },
+          {
+            kr: "준법 투쟁은 불법 파업과 달리 법 테두리 안에서 진행된다.",
+            roman: "Junbeop tujaengeun bulbeop paeopgwa dalli beop teduri aneseo jinhaengdoenda.",
+            bn: "বেআইনি ধর্মঘটের বিপরীতে নিয়মসম্মত আন্দোলন আইনের সীমার ভেতরে পরিচালিত হয়।",
+            en: "Unlike an illegal strike, a lawful struggle takes place within legal boundaries."
+          }
+        ],
+        tip: "준법 (নিয়ম মানা) + 투쟁 (লড়াই) — দুটো শব্দ একসাথে মনে রাখলে 'নিয়ম মেনে দাবি আদায়ের লড়াই' সহজে মনে থাকবে।"
+      },
+      "사랑": {
+        kr: "사랑",
+        roman: "sarang",
+        bnPron: "সারং",
+        breakdown: "순우리말 (Native Korean noun & verb root 사랑하다)",
+        bnMeaning: "ভালোবাসা / স্নেহ / গভীর মমতা",
+        enMeaning: "Love / affection",
+        usage: "পরিবার, সঙ্গী, বন্ধু বা কোনো কিছুর প্রতি গভীর ভালোবাসা বোঝাতে 사랑 ব্যবহৃত হয়। ক্রিয়া হিসেবে 사랑하다 (ভালোবাসা) হয়।",
+        examples: [
+          {
+            kr: "가족의 사랑은 언제나 큰 힘이 됩니다.",
+            roman: "Gajogui sarangeun eonjena keun himi doemnida.",
+            bn: "পরিবারের ভালোবাসা সবসময় বড় শক্তির উৎস হয়।",
+            en: "Family love is always a great source of strength."
+          },
+          {
+            kr: "서로를 믿고 사랑하는 마음이 중요해요.",
+            roman: "Seororeul mitgo saranghaneun maeumi jungyohaeyo.",
+            bn: "একে অপরকে বিশ্বাস ও ভালোবাসার মন থাকা জরুরি।",
+            en: "Having a heart that trusts and loves each other is important."
+          }
+        ],
+        tip: "사랑 (সারং) — কোরিয়ান সবচেয়ে পরিচিত শব্দগুলোর একটি; 사랑해 মানে 'আমি তোমাকে ভালোবাসি'।"
+      },
+      "존중": {
+        kr: "존중",
+        roman: "jonjung",
+        bnPron: "জোনজুং",
+        breakdown: "존 (尊 - সম্মান করা) + 중 (重 - গুরুত্ব দেওয়া)",
+        bnMeaning: "সম্মান / শ্রদ্ধা / গুরুত্ব প্রদান",
+        enMeaning: "Respect / esteem / regard",
+        usage: "অন্যের মতামত, সংস্কৃতি বা ব্যক্তিত্বকে সম্মান ও গুরুত্ব দেওয়ার ক্ষেত্রে 존중하다 ব্যবহার করা হয়।",
+        examples: [
+          {
+            kr: "우리는 서로의 의견을 존중해야 합니다.",
+            roman: "Urineun seoroui uigyeoneul jonjunghaeya hamnida.",
+            bn: "আমাদের একে অপরের মতামতকে সম্মান করা উচিত।",
+            en: "We should respect each other's opinions."
+          },
+          {
+            kr: "다름을 존중하는 사회가 건강한 사회입니다.",
+            roman: "Dareumeul jonjunghaneun sahoega geonganhan sahoeimnida.",
+            bn: "ভিন্নতাকে সম্মান জানায় এমন সমাজই সুস্থ সমাজ।",
+            en: "A society that respects differences is a healthy society."
+          }
+        ],
+        tip: "존 (সম্মান) + 중 (গুরুত্ব) — কারও কথাকে গুরুত্ব দিয়ে সম্মান দেওয়াই 존중।"
+      }
+    };
 
     const DEFAULT_SETTINGS = { theme: "light", guestEnabled: false };
     const DEFAULT_AUTH = { salt: null, patternHash: null, pinHash: null, passwordHash: null, method: "pattern" };
@@ -1275,13 +1323,6 @@
       try {
         localStorage.setItem(key, JSON.stringify(val));
       } catch {}
-    }
-
-    if (!localStorage.getItem(STORE_KEYS.openaiKey) && DEFAULT_OPENAI_KEY) {
-      localStorage.setItem(STORE_KEYS.openaiKey, DEFAULT_OPENAI_KEY);
-    }
-    if (!localStorage.getItem(STORE_KEYS.geminiKey) && DEFAULT_GEMINI_KEY) {
-      localStorage.setItem(STORE_KEYS.geminiKey, DEFAULT_GEMINI_KEY);
     }
 
     let vocabList = loadJson(STORE_KEYS.vocab, null);
@@ -1605,51 +1646,149 @@
       return out.trim();
     }
 
-    function buildDetailedPrompt(word, mode) {
-      return `You are a comprehensive Korean-Bengali-English dictionary and language tutor.
-Analyze the word/phrase "${word}" (Mode: ${mode}).
-Respond in clean Bengali with Korean and English terms using this exact structured format:
+    function estimateRomanization(krText) {
+      const map = {
+        "ㄱ": "g/k", "ㄲ": "kk", "ㄴ": "n", "ㄷ": "d/t", "ㄸ": "tt", "ㄹ": "r/l",
+        "ㅁ": "m", "ㅂ": "b/p", "ㅃ": "pp", "ㅅ": "s", "ㅆ": "ss", "ㅇ": "",
+        "ㅈ": "j", "ㅉ": "jj", "ㅊ": "ch", "ㅋ": "k", "ㅌ": "t", "ㅍ": "p", "ㅎ": "h",
+        "ㅏ": "a", "ㅐ": "ae", "ㅑ": "ya", "ㅒ": "yae", "ㅓ": "eo", "ㅔ": "e",
+        "ㅕ": "yeo", "ㅖ": "ye", "ㅗ": "o", "ㅘ": "wa", "ㅙ": "wae", "ㅚ": "oe",
+        "ㅛ": "yo", "ㅜ": "u", "ㅝ": "wo", "ㅞ": "we", "ㅟ": "wi", "ㅠ": "yu",
+        "ㅡ": "eu", "ㅢ": "ui", "ㅣ": "i"
+      };
+      const cho = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+      const jung = ["ㅏ","ㅐ","ㅑ","ㅒ","ㅓ","ㅔ","ㅕ","ㅖ","ㅗ","ㅘ","ㅙ","ㅚ","ㅛ","ㅜ","ㅝ","ㅞ","ㅟ","ㅠ","ㅡ","ㅢ","ㅣ"];
+      const jong = ["","ㄱ","ㄲ","ㄳ","ㄴ","ㄵ","ㄶ","ㄷ","ㄹ","ㄺ","ㄻ","ㄼ","ㄽ","ㄾ","ㄿ","ㅀ","ㅁ","ㅂ","ㅄ","ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+      const jongRom = {
+        "ㄱ":"k","ㄲ":"k","ㄳ":"k","ㄴ":"n","ㄵ":"n","ㄶ":"n","ㄷ":"t","ㄹ":"l",
+        "ㄺ":"k","ㄻ":"m","ㄼ":"l","ㄽ":"l","ㄾ":"t","ㄿ":"p","ㅀ":"l","ㅁ":"m",
+        "ㅂ":"p","ㅄ":"p","ㅅ":"t","ㅆ":"t","ㅇ":"ng","ㅈ":"t","ㅊ":"t","ㅋ":"k",
+        "ㅌ":"t","ㅍ":"p","ㅎ":"t"
+      };
 
-🇰🇷 শব্দ/বাক্য: ...
-🔊 উচ্চারণ ও Romanization: ...
-🧩 শব্দের গঠন / হান্জা (Hanja) বা মূল অর্থ: ...
-🇧🇩 বাংলা অর্থ: ...
-🇺🇸 English Meaning: ...
-📌 ব্যবহার, প্রেক্ষাপট ও ব্যাকরণ নোট: ...
-💬 উদাহরণ বাক্য:
-1) [Korean sentence]
-   - উচ্চারণ: [Romanization]
-   - বাংলা: [Bengali meaning]
-   - English: [English meaning]
-2) [Korean sentence]
-   - উচ্চারণ: [Romanization]
-   - বাংলা: [Bengali meaning]
-   - English: [English meaning]
-💡 মনে রাখার টিপস: ...`;
+      let out = "";
+      for (const ch of String(krText || "")) {
+        const code = ch.charCodeAt(0);
+        if (code >= 0xAC00 && code <= 0xD7A3) {
+          const base = code - 0xAC00;
+          const cIdx = Math.floor(base / 588);
+          const jIdx = Math.floor((base % 588) / 28);
+          const fIdx = base % 28;
+          const cRom = map[cho[cIdx]] ?? "";
+          const jRom = map[jung[jIdx]] ?? "";
+          const fRom = fIdx > 0 ? (jongRom[jong[fIdx]] ?? "") : "";
+          out += `${cRom}${jRom}${fRom}`;
+        } else if (map[ch] !== undefined) {
+          out += map[ch];
+        } else {
+          out += ch;
+        }
+      }
+      return out.trim();
     }
 
-    async function callGeminiDetailed(word, mode, geminiKey) {
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(geminiKey)}`;
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [
-            {
-              parts: [{ text: buildDetailedPrompt(word, mode) }]
-            }
-          ],
-          generationConfig: { temperature: 0.35 }
-        })
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data?.error?.message || "Gemini API error");
+    function formatPeakDetailBlock(data) {
+      const exLines = (data.examples || []).map((ex, idx) =>
+        `${idx + 1}) ${ex.kr}\n   • উচ্চারণ: ${ex.roman}\n   • বাংলা: ${ex.bn}\n   • English: ${ex.en}`
+      ).join("\n");
+
+      return [
+        `🇰🇷 শব্দ / বাক্য: ${data.kr}`,
+        `🔊 উচ্চারণ: ${data.bnPron} (${data.roman})`,
+        `🧩 শব্দভাঙন ও গঠন: ${data.breakdown}`,
+        `🇧🇩 বাংলা অর্থ: ${data.bnMeaning}`,
+        `🇺🇸 English Meaning: ${data.enMeaning}`,
+        `📌 ব্যবহার ও প্রেক্ষাপট: ${data.usage}`,
+        `💬 উদাহরণ বাক্য:\n${exLines}`,
+        `💡 মনে রাখার টিপস: ${data.tip}`
+      ].join("\n\n");
+    }
+
+    async function buildPeakDetailForQuery(word, mode) {
+      const trimmed = word.trim();
+      if (CURATED_DICTIONARY[trimmed]) {
+        return formatPeakDetailBlock(CURATED_DICTIONARY[trimmed]);
       }
-      const parts = data?.candidates?.[0]?.content?.parts || [];
-      const text = parts.map((p) => p.text || "").join("\n").trim();
-      if (!text) throw new Error("Gemini থেকে কোনো উত্তর পাওয়া যায়নি।");
-      return text;
+
+      const localMatch = vocabList.find((v) =>
+        v.kr === trimmed ||
+        v.bnMain.includes(trimmed) ||
+        v.enMain.toLowerCase() === trimmed.toLowerCase()
+      );
+
+      const hasHangul = /[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(trimmed);
+      const srcLang = mode === "auto" ? (hasHangul ? "ko" : "en") : mode;
+
+      let bnMeaning = localMatch ? localMatch.bnMain : "";
+      let enMeaning = localMatch ? localMatch.enMain : "";
+      let krForm = localMatch ? localMatch.kr : trimmed;
+
+      if (srcLang === "ko") {
+        const [bnRes, enRes] = await Promise.all([
+          bnMeaning ? Promise.resolve(bnMeaning) : translateViaFreeApi(trimmed, "ko", "bn"),
+          enMeaning ? Promise.resolve(enMeaning) : translateViaFreeApi(trimmed, "ko", "en")
+        ]);
+        bnMeaning = bnRes || "অর্থ পাওয়া যায়নি";
+        enMeaning = enRes || "Not available";
+      } else if (srcLang === "en") {
+        const [bnRes, krRes] = await Promise.all([
+          translateViaFreeApi(trimmed, "en", "bn"),
+          translateViaFreeApi(trimmed, "en", "ko")
+        ]);
+        bnMeaning = bnRes || "অর্থ পাওয়া যায়নি";
+        krForm = krRes || trimmed;
+        enMeaning = trimmed;
+      } else {
+        const [krRes, enRes] = await Promise.all([
+          translateViaFreeApi(trimmed, "bn", "ko"),
+          translateViaFreeApi(trimmed, "bn", "en")
+        ]);
+        krForm = krRes || trimmed;
+        enMeaning = enRes || trimmed;
+        bnMeaning = trimmed;
+      }
+
+      const syllables = [...krForm].filter((ch) => ch.trim() !== "");
+      const syllableBreakdown = syllables.length > 1
+        ? syllables.map((s) => `${s} [${estimateRomanization(s)}]`).join(" + ")
+        : `${krForm} [${estimateRomanization(krForm)}]`;
+
+      const ex1Kr = `${krForm}에 대해 잘 알아요.`;
+      const ex2Kr = `오늘 ${krForm} 연습을 했어요.`;
+
+      const [ex1Bn, ex1En, ex2Bn, ex2En] = await Promise.all([
+        translateViaFreeApi(ex1Kr, "ko", "bn"),
+        translateViaFreeApi(ex1Kr, "ko", "en"),
+        translateViaFreeApi(ex2Kr, "ko", "bn"),
+        translateViaFreeApi(ex2Kr, "ko", "en")
+      ]);
+
+      return formatPeakDetailBlock({
+        kr: krForm,
+        roman: estimateRomanization(krForm) || "-",
+        bnPron: "কোরিয়ান উচ্চারণ (🔊 শুনুন বোতাম চাপুন)",
+        breakdown: `${syllableBreakdown}${localMatch?.wordType ? ` • ধরন: ${localMatch.wordType}` : ""}`,
+        bnMeaning,
+        enMeaning,
+        usage: localMatch?.note
+          ? `সংরক্ষিত নোট: ${localMatch.note}। দৈনন্দিন কথাবার্তা বা লেখায় প্রসঙ্গ অনুযায়ী "${krForm}" ব্যবহার করা হয়।`
+          : `দৈনন্দিন কোরিয়ান কথাবার্তা, পড়া বা লেখায় বাক্যের প্রসঙ্গ অনুযায়ী "${krForm}" ব্যবহার করা হয়।`,
+        examples: [
+          {
+            kr: ex1Kr,
+            roman: estimateRomanization(ex1Kr),
+            bn: ex1Bn || `"${krForm}" সম্পর্কে আমি ভালো জানি।`,
+            en: ex1En || `I know well about "${enMeaning}".`
+          },
+          {
+            kr: ex2Kr,
+            roman: estimateRomanization(ex2Kr),
+            bn: ex2Bn || `আজ "${krForm}"-এর অনুশীলন করেছি।`,
+            en: ex2En || `Today I practiced "${enMeaning}".`
+          }
+        ],
+        tip: `"${krForm}" (${bnMeaning} / ${enMeaning}) শব্দটি ফ্ল্যাশকার্ডে বা উদাহরণ বাক্যের সাথে জোরে উচ্চারণ করে পড়লে দ্রুত মনে থাকে।`
+      });
     }
 
     async function searchAIWord(overrideWord = null, overrideLang = null, navigateToDict = false) {
@@ -1676,97 +1815,10 @@ Respond in clean Bengali with Korean and English terms using this exact structur
 
       searchBtn.disabled = true;
       searchBtn.textContent = "খুঁজছে...";
-      resultBox.textContent = `"${word}"-এর বিস্তারিত অর্থ, উচ্চারণ ও উদাহরণ তৈরি করা হচ্ছে...`;
-
-      const geminiKey = (localStorage.getItem(STORE_KEYS.geminiKey) || "").trim();
-      const openaiKey = (localStorage.getItem(STORE_KEYS.openaiKey) || "").trim();
-      const hasValidWorker = WORKER_URL && WORKER_URL.trim() && !WORKER_URL.includes("YOUR-WORKER-NAME");
+      resultBox.textContent = `"${word}"-এর বিস্তারিত বিশ্লেষণ তৈরি করা হচ্ছে...`;
 
       try {
-        if (geminiKey) {
-          resultBox.textContent = await callGeminiDetailed(word, languageMode.value, geminiKey);
-          return;
-        }
-
-        if (openaiKey) {
-          const res = await fetch("https://api.openai.com/v1/chat/completions", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Authorization": `Bearer ${openaiKey}`
-            },
-            body: JSON.stringify({
-              model: "gpt-4o-mini",
-              messages: [
-                { role: "system", content: "You are an expert Korean-Bengali-English dictionary and language tutor." },
-                { role: "user", content: buildDetailedPrompt(word, languageMode.value) }
-              ],
-              temperature: 0.35
-            })
-          });
-          const data = await res.json();
-          if (res.ok && data?.choices?.[0]?.message?.content) {
-            resultBox.textContent = data.choices[0].message.content.trim();
-            return;
-          }
-        }
-
-        if (hasValidWorker) {
-          const wRes = await fetch(WORKER_URL.trim(), {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ word, mode: languageMode.value })
-          });
-          const wData = await wRes.json();
-          if (wRes.ok && (wData.result || wData.reply)) {
-            resultBox.textContent = (wData.result || wData.reply).trim();
-            return;
-          }
-        }
-
-        const localMatch = vocabList.find((v) => v.kr === word || v.bnMain.includes(word) || v.enMain.toLowerCase() === word.toLowerCase());
-        const hasHangul = /[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(word);
-        const srcLang = languageMode.value === "auto" ? (hasHangul ? "ko" : "en") : languageMode.value;
-
-        let bnMeaning = localMatch ? localMatch.bnMain : "";
-        let enMeaning = localMatch ? localMatch.enMain : "";
-        let krForm = localMatch ? localMatch.kr : word;
-
-        if (srcLang === "ko") {
-          const [bnRes, enRes] = await Promise.all([
-            bnMeaning ? Promise.resolve(bnMeaning) : translateViaFreeApi(word, "ko", "bn"),
-            enMeaning ? Promise.resolve(enMeaning) : translateViaFreeApi(word, "ko", "en")
-          ]);
-          bnMeaning = bnRes || "অনুবাদ পাওয়া যায়নি";
-          enMeaning = enRes || "Not available";
-        } else if (srcLang === "en") {
-          const [bnRes, krRes] = await Promise.all([
-            translateViaFreeApi(word, "en", "bn"),
-            translateViaFreeApi(word, "en", "ko")
-          ]);
-          bnMeaning = bnRes || "অনুবাদ পাওয়া যায়নি";
-          krForm = krRes || word;
-          enMeaning = word;
-        } else {
-          const [krRes, enRes] = await Promise.all([
-            translateViaFreeApi(word, "bn", "ko"),
-            translateViaFreeApi(word, "bn", "en")
-          ]);
-          krForm = krRes || word;
-          enMeaning = enRes || word;
-          bnMeaning = word;
-        }
-
-        const lines = [
-          `🇰🇷 কোরিয়ান: ${krForm}`,
-          `🇧🇩 বাংলা অর্থ: ${bnMeaning}`,
-          `🇺🇸 English Meaning: ${enMeaning}`
-        ];
-        if (localMatch && localMatch.note) {
-          lines.push(`📝 ব্যবহার / উদাহরণ: ${localMatch.note}`);
-        }
-        lines.push(`\n💡 পূর্ণ বিস্তারিত ব্যাখ্যা (উচ্চারণ, হান্জা, গঠন ও উদাহরণ বাক্য) পেতে সেটিংস-এ ফ্রি Google Gemini API Key যুক্ত করুন।`);
-        resultBox.textContent = lines.join("\n");
+        resultBox.textContent = await buildPeakDetailForQuery(word, languageMode.value);
       } catch (err) {
         resultBox.textContent = `সমস্যা হয়েছে: ${err.message || "ইন্টারনেট সংযোগ পরীক্ষা করুন।"}`;
       } finally {
@@ -1874,13 +1926,12 @@ Respond in clean Bengali with Korean and English terms using this exact structur
       modal.classList.remove("hidden");
       card.innerHTML = `
         <div class="section-title bn">
-          <span>📲 অ্যাপ ইনস্টল করুন</span>
+          <span>📲 Install</span>
           <button type="button" class="btn btn-sm btn-outline" id="closeInstallModalBtn">✕</button>
         </div>
         <div class="bn" style="font-size:0.9rem;line-height:1.75;">
-          <p style="margin-bottom:8px;">Chrome বা ব্রাউজার থেকে অ্যাপটি ইনস্টল করতে নিচের ধাপ অনুসরণ করুন:</p>
-          <p><strong>• Android Chrome:</strong> উপরে ডানদিকের <strong>⋮ (তিন ডট)</strong> মেনুতে চাপুন → <strong>"Install app"</strong> বা <strong>"Add to Home screen"</strong> চাপুন।</p>
-          <p style="margin-top:6px;"><strong>• iPhone (Safari):</strong> নিচের <strong>Share</strong> বোতামে চাপুন → <strong>"Add to Home Screen"</strong> দিন।</p>
+          <p style="margin-bottom:8px;">অ্যাপটি ইনস্টল করতে নিচের ধাপ অনুসরণ করুন:</p>
+          <p><strong>• Android Chrome:</strong> উপরে ডানদিকের <strong>⋮ (তিন ডট)</strong> মেনুতে চাপুন → <strong>"Install app"</strong> চাপুন।</p>
           <p style="margin-top:6px;"><strong>• Desktop Chrome/Edge:</strong> অ্যাড্রেস বারের ডানদিকের <strong>Install</strong> আইকনে চাপুন।</p>
         </div>
         <button type="button" class="btn btn-primary bn" id="gotInstallGuideBtn" style="width:100%;margin-top:14px;">ঠিক আছে</button>
@@ -1923,7 +1974,7 @@ Respond in clean Bengali with Korean and English terms using this exact structur
 
       outCard.innerHTML = `
         <div class="section-title bn">🌐 অনুবাদ ফলাফল</div>
-        <div class="ai-result-box kr bn" style="margin-bottom:10px;">${translated || "সরাসরি অনুবাদ পাওয়া যায়নি; নিচের Google Translate বা AI শব্দকোষ ব্যবহার করুন।"}</div>
+        <div class="ai-result-box kr bn" style="margin-bottom:10px;">${translated || "সরাসরি অনুবাদ পাওয়া যায়নি; নিচের Google Translate বা শব্দকোষ ব্যবহার করুন।"}</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a class="btn btn-sm btn-primary" href="${gUrl}" target="_blank" rel="noopener noreferrer">🌐 Google Translate</a>
           <button type="button" class="btn btn-sm btn-secondary bn" id="openInAiSearchBtn">🤖 বিস্তারিত অর্থ দেখুন</button>
@@ -2351,8 +2402,6 @@ Respond in clean Bengali with Korean and English terms using this exact structur
       renderHistoryViews();
       document.getElementById("settingsThemeSelect").value = appSettings.theme;
       document.getElementById("settingsGuestSelect").value = appSettings.guestEnabled ? "enabled" : "disabled";
-      document.getElementById("settingsOpenAiKey").value = localStorage.getItem(STORE_KEYS.openaiKey) || "";
-      document.getElementById("settingsGeminiKey").value = localStorage.getItem(STORE_KEYS.geminiKey) || "";
     }
 
     window.addEventListener("beforeinstallprompt", (e) => {
@@ -2532,28 +2581,6 @@ Respond in clean Bengali with Korean and English terms using this exact structur
       };
       document.getElementById("homeClearHistoryBtn").addEventListener("click", clearHistHandler);
       document.getElementById("clearHistoryPageBtn").addEventListener("click", clearHistHandler);
-
-      document.getElementById("saveGeminiKeyBtn").addEventListener("click", () => {
-        const val = document.getElementById("settingsGeminiKey").value.trim();
-        if (val) {
-          localStorage.setItem(STORE_KEYS.geminiKey, val);
-          showToast("Google Gemini API Key সংরক্ষিত হয়েছে।");
-        } else {
-          localStorage.removeItem(STORE_KEYS.geminiKey);
-          showToast("Gemini API Key মুছে ফেলা হয়েছে।");
-        }
-      });
-
-      document.getElementById("saveOpenAiKeyBtn").addEventListener("click", () => {
-        const val = document.getElementById("settingsOpenAiKey").value.trim();
-        if (val) {
-          localStorage.setItem(STORE_KEYS.openaiKey, val);
-          showToast("OpenAI API Key সংরক্ষিত হয়েছে।");
-        } else {
-          localStorage.removeItem(STORE_KEYS.openaiKey);
-          showToast("API Key মুছে ফেলা হয়েছে।");
-        }
-      });
 
       document.getElementById("settingsThemeSelect").addEventListener("change", (e) => applyTheme(e.target.value));
       document.getElementById("settingsGuestSelect").addEventListener("change", (e) => {

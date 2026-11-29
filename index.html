@@ -1059,12 +1059,12 @@
       <!-- ==================== VIEW 7: SETTINGS ==================== -->
       <section id="view-settings" class="app-view hidden">
         <div class="card">
-          <div class="section-title bn">🤖 OpenAI API Key (ঐচ্ছিক বিকল্প)</div>
+          <div class="section-title bn">🤖 OpenAI API Key</div>
           <p class="muted bn" style="margin-bottom:8px;">
-            কোডের ভেতরে <code>WORKER_URL</code> বসানো থাকলে আলাদা API Key না দিলেও কাজ করবে; অথবা চাইলে এখানে নিজের OpenAI API Key (<code>sk-...</code>) সংরক্ষণ করতে পারেন।
+            এখানে আপনার OpenAI API Key (<code>sk-...</code>) বসিয়ে সংরক্ষণ করুন—তাহলে Worker লিংক ছাড়াই সরাসরি শব্দ সার্চের উত্তর পাবেন। অথবা কোডে <code>WORKER_URL</code> বসালে তা থেকেও কাজ করবে।
           </p>
           <div class="search-row">
-            <input type="password" id="settingsOpenAiKey" placeholder="sk-proj-... (ঐচ্ছিক)" />
+            <input type="password" id="settingsOpenAiKey" placeholder="sk-proj-..." />
             <button type="button" class="btn btn-primary bn" id="saveOpenAiKeyBtn">সংরক্ষণ</button>
           </div>
         </div>
@@ -1153,8 +1153,8 @@
     /* =========================================================================
        1. WORKER URL, BRAND LOGO & PWA CONFIG
        ========================================================================= */
-    // আপনার Cloudflare Worker-এর আসল URL এখানে বসান:
-    const WORKER_URL = "https://sabbir-korean-api.YOUR-SUBDOMAIN.workers.dev";
+    // পরে Cloudflare Worker-এর লিংক পেলে এখানে বসিয়ে দিতে পারেন:
+    const WORKER_URL = "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev";
 
     // আপনার লোগো ফাইল (যেমন ./logo.png) GitHub রেপোতে রাখলে তা দেখাবে:
     const CUSTOM_LOGO_URL = "./logo.png";
@@ -1661,7 +1661,7 @@
       resultBox.textContent = `"${word}"-এর অর্থ ও বিস্তারিত তথ্য খোঁজা হচ্ছে...`;
 
       const apiKey = (localStorage.getItem(STORE_KEYS.openaiKey) || "").trim();
-      const hasValidWorker = WORKER_URL && WORKER_URL.trim() && !WORKER_URL.includes("YOUR-SUBDOMAIN");
+      const hasValidWorker = WORKER_URL && WORKER_URL.trim() && !WORKER_URL.includes("YOUR-WORKER-NAME");
 
       try {
         if (apiKey) {
@@ -1704,11 +1704,10 @@
           if (!wRes.ok) {
             throw new Error(wData?.error || "Worker request failed");
           }
-          resultBox.textContent = wData.result || "কোনো উত্তর পাওয়া যায়নি।";
+          resultBox.textContent = wData.result || wData.reply || "কোনো উত্তর পাওয়া যায়নি।";
           return;
         }
 
-        // Fallback when neither OpenAI key nor Worker URL is configured yet:
         const localMatch = vocabList.find((v) => v.kr === word || v.bnMain.includes(word) || v.enMain.toLowerCase() === word.toLowerCase());
         const hasHangul = /[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(word);
         const srcLang = languageMode.value === "auto" ? (hasHangul ? "ko" : "en") : languageMode.value;
@@ -1750,7 +1749,7 @@
         if (localMatch && localMatch.note) {
           lines.push(`📝 ব্যবহার / উদাহরণ: ${localMatch.note}`);
         }
-        lines.push(`\n💡 টিপস: WORKER_URL বসালে পূর্ণাঙ্গ AI উত্তর পাবেন।`);
+        lines.push(`\n💡 টিপস: সেটিংস-এ OpenAI API Key দিলে বা WORKER_URL বসালে আরও বিস্তারিত AI ব্যাখ্যা পাবেন।`);
         resultBox.textContent = lines.join("\n");
       } catch (err) {
         resultBox.textContent = `সমস্যা হয়েছে: ${err.message || "ইন্টারনেট সংযোগ পরীক্ষা করুন।"}`;

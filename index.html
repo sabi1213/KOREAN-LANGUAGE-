@@ -2523,7 +2523,21 @@
       document.getElementById("homeClearHistoryBtn").addEventListener("click", clearHistHandler);
       document.getElementById("clearHistoryPageBtn").addEventListener("click", clearHistHandler);
 
-      document.getElementById("saveOpenAiKeyBtn").addEventListener("click", () => {
+      document.getElementById("const NEW_OPENAI_KEY = "Sk-proj-Zykxvzls7AGkWOoAcISo_uBrfricioxzOTyp_NlWYkQT5xO7xxl7r_Ou0s-XOR2bRjrjGFBUUHT3BlbkFJeQ3eJ0mqRu6aQdmPuAx2Ss-OaTnLshCt2bcU2zKyN4Q9c_hlyjhg8yUgA6pQz3NOpBGv2mUKwA";
+
+document.getElementById("saveOpenAiKeyBtn").addEventListener("click", () => {
+  const inputEl = document.getElementById("settingsOpenAiKey");
+  const val = (inputEl.value || NEW_OPENAI_KEY).trim();
+  if (val) {
+    localStorage.setItem(STORE_KEYS.openaiKey, val);
+    inputEl.value = val;
+    showToast("নতুন OpenAI API Key সংরক্ষিত হয়েছে।");
+  } else {
+    localStorage.removeItem(STORE_KEYS.openaiKey);
+    showToast("API Key মুছে ফেলা হয়েছে।");
+  }
+});
+").addEventListener("click", () => {
         const val = document.getElementById("settingsOpenAiKey").value.trim();
         if (val) {
           localStorage.setItem(STORE_KEYS.openaiKey, val);

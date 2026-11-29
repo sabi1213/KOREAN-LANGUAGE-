@@ -77,7 +77,7 @@
       justify-content: center;
       padding: 24px;
       text-align: center;
-      transition: opacity 0.45s ease, transform 0.45s ease;
+      transition: opacity 0.4s ease, transform 0.4s ease;
     }
 
     #splashScreen.fade-out {
@@ -87,11 +87,11 @@
     }
 
     .brand-logo-frame {
-      width: 116px;
-      height: 116px;
+      width: 112px;
+      height: 112px;
       border-radius: 28px;
       background: var(--white);
-      padding: 6px;
+      padding: 8px;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
       display: flex;
       align-items: center;
@@ -103,25 +103,25 @@
     .brand-logo-frame img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      border-radius: 20px;
+      object-fit: contain;
+      border-radius: 18px;
     }
 
     .splash-title {
       margin-top: 18px;
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 800;
       letter-spacing: 0.4px;
     }
 
     .splash-sub {
       margin-top: 6px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: #DBEAFE;
     }
 
     .splash-loader {
-      margin-top: 24px;
+      margin-top: 22px;
       width: 160px;
       height: 4px;
       border-radius: 999px;
@@ -176,7 +176,7 @@
     }
 
     .auth-fixed-brand {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       font-weight: 900;
       color: #FFFFFF;
     }
@@ -340,8 +340,8 @@
       height: 40px;
       border-radius: 11px;
       background: var(--white);
-      padding: 2px;
-      object-fit: cover;
+      padding: 3px;
+      object-fit: contain;
       flex-shrink: 0;
     }
 
@@ -797,7 +797,6 @@
     </header>
 
     <div class="container">
-      <!-- Desktop Navigation -->
       <nav class="desktop-nav" aria-label="Main Navigation">
         <button type="button" class="nav-pill active bn" data-view="home">🏠 হোম</button>
         <button type="button" class="nav-pill bn" data-view="dictionary">🤖 AI শব্দকোষ</button>
@@ -808,7 +807,7 @@
         <button type="button" class="nav-pill bn" data-view="settings">⚙️ সেটিংস</button>
       </nav>
 
-      <!-- ==================== VIEW 1: HOME DASHBOARD ==================== -->
+      <!-- VIEW 1: HOME -->
       <section id="view-home" class="app-view">
         <div class="card hero-card">
           <h2 class="bn" style="font-size:1.3rem;font-weight:800;">SABBIR KOREAN LANGUAGE</h2>
@@ -834,7 +833,6 @@
           </div>
         </div>
 
-        <!-- Share, Copy, QR & Install Card -->
         <div class="card">
           <div class="section-title bn">
             <span>বন্ধুদের সাথে শেয়ার করুন, কপি করুন বা QR কোড স্ক্যান করুন। অ্যাপ ইনস্টল করুন।</span>
@@ -848,7 +846,6 @@
           </div>
         </div>
 
-        <!-- Learning Progress -->
         <div class="card">
           <div class="section-title bn">
             <span>📊 শেখার অগ্রগতি</span>
@@ -870,7 +867,6 @@
           </div>
         </div>
 
-        <!-- Daily Word -->
         <div class="card">
           <div class="section-title bn">
             <span>🌟 আজকের শব্দ (Daily Word)</span>
@@ -879,7 +875,6 @@
           <div id="dailyWordBox" class="bn"></div>
         </div>
 
-        <!-- Quick Access & Categories -->
         <div class="grid-2">
           <div class="card">
             <div class="section-title bn">⚡ দ্রুত শর্টকাট</div>
@@ -899,7 +894,6 @@
           </div>
         </div>
 
-        <!-- Recent & Favorite Preview -->
         <div class="grid-2">
           <div class="card">
             <div class="section-title bn">
@@ -916,7 +910,7 @@
         </div>
       </section>
 
-      <!-- ==================== VIEW 2: AI DICTIONARY SEARCH ==================== -->
+      <!-- VIEW 2: AI DICTIONARY -->
       <section id="view-dictionary" class="app-view hidden">
         <div class="card">
           <div class="section-title bn">🤖 কোরিয়ান শব্দ অনুসন্ধান</div>
@@ -948,11 +942,11 @@
 
         <div class="card">
           <div class="section-title bn">📘 অর্থ ও বিস্তারিত বিশ্লেষণ</div>
-          <div id="aiResult" class="ai-result-box bn">যেকোনো কোরিয়ান শব্দ লিখে Search চাপুন। Worker URL সেট করা থাকলে তা থেকে, আর OpenAI API Key দিলে সরাসরি তা থেকে বিস্তারিত উত্তর আসবে।</div>
+          <div id="aiResult" class="ai-result-box bn">যেকোনো কোরিয়ান শব্দ লিখে Search চাপুন।</div>
         </div>
       </section>
 
-      <!-- ==================== VIEW 3: TRANSLATION MODE ==================== -->
+      <!-- VIEW 3: TRANSLATE -->
       <section id="view-translate" class="app-view hidden">
         <div class="card">
           <div class="section-title bn">🌐 অনুবাদ মোড (Korean ↔ বাংলা ↔ English)</div>
@@ -987,7 +981,7 @@
         <div id="translationOutputCard" class="card hidden"></div>
       </section>
 
-      <!-- ==================== VIEW 4: FAVORITES & VOCABULARY COLLECTION ==================== -->
+      <!-- VIEW 4: FAVORITES & COLLECTION -->
       <section id="view-favorites" class="app-view hidden">
         <div class="card">
           <div class="section-title bn">
@@ -1030,7 +1024,7 @@
         <div id="collectionListContainer"></div>
       </section>
 
-      <!-- ==================== VIEW 5: LEARNING TOOLS ==================== -->
+      <!-- VIEW 5: STUDY -->
       <section id="view-study" class="app-view hidden">
         <div class="card">
           <div class="section-title bn">🎓 অনুশীলন টুলস</div>
@@ -1045,7 +1039,7 @@
         <div id="studyToolContent"></div>
       </section>
 
-      <!-- ==================== VIEW 6: SEARCH HISTORY ==================== -->
+      <!-- VIEW 6: HISTORY -->
       <section id="view-history" class="app-view hidden">
         <div class="card">
           <div class="section-title bn">
@@ -1056,12 +1050,12 @@
         </div>
       </section>
 
-      <!-- ==================== VIEW 7: SETTINGS ==================== -->
+      <!-- VIEW 7: SETTINGS -->
       <section id="view-settings" class="app-view hidden">
         <div class="card">
           <div class="section-title bn">🤖 OpenAI API Key</div>
           <p class="muted bn" style="margin-bottom:8px;">
-            এখানে আপনার OpenAI API Key (<code>sk-...</code>) বসিয়ে সংরক্ষণ করুন—তাহলে Worker লিংক ছাড়াই সরাসরি শব্দ সার্চের উত্তর পাবেন। অথবা কোডে <code>WORKER_URL</code> বসালে তা থেকেও কাজ করবে।
+            আপনার OpenAI API Key এখানে সংরক্ষণ করুন।
           </p>
           <div class="search-row">
             <input type="password" id="settingsOpenAiKey" placeholder="sk-proj-..." />
@@ -1109,7 +1103,6 @@
       </section>
     </div>
 
-    <!-- Mobile Bottom Navigation -->
     <nav class="bottom-nav" aria-label="Mobile Navigation">
       <button type="button" class="bottom-nav-btn active bn" data-view="home">
         <span class="emoji">🏠</span>
@@ -1142,7 +1135,6 @@
     </nav>
   </div>
 
-  <!-- ==================== MODAL ==================== -->
   <div id="appModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-card" id="appModalCard"></div>
   </div>
@@ -1150,40 +1142,27 @@
   <div id="toastEl" class="toast hidden bn"></div>
 
   <script>
-    /* =========================================================================
-       1. WORKER URL, BRAND LOGO & PWA CONFIG
-       ========================================================================= */
-    // পরে Cloudflare Worker-এর লিংক পেলে এখানে বসিয়ে দিতে পারেন:
     const WORKER_URL = "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev";
-
-    // আপনার লোগো ফাইল (যেমন ./logo.png) GitHub রেপোতে রাখলে তা দেখাবে:
-    const CUSTOM_LOGO_URL = "./logo.png";
-
+    const DEFAULT_OPENAI_KEY = "Sk-proj-Zykxvzls7AGkWOoAcISo_uBrfricioxzOTyp_NlWYkQT5xO7xxl7r_Ou0s-XOR2bRjrjGFBUUHT3BlbkFJeQ3eJ0mqRu6aQdmPuAx2Ss-OaTnLshCt2bcU2zKyN4Q9c_hlyjhg8yUgA6pQz3NOpBGv2mUKwA";
+    const CUSTOM_LOGO_URL = "";
     const CUSTOM_WEBSITE_URL = "";
 
-    const FALLBACK_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-      <rect width="256" height="256" rx="48" fill="#0038A8"/>
-      <rect x="24" y="24" width="208" height="208" rx="34" fill="#FFFFFF"/>
-      <text x="128" y="125" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="72" font-weight="900" fill="#0038A8">SM</text>
-      <text x="128" y="168" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="22" font-weight="800" fill="#0B192C">SABBIR</text>
-      <text x="128" y="196" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="700" fill="#0B192C">KOREAN LANGUAGE</text>
-    </svg>`;
+    const FALLBACK_LOGO_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" rx="48" fill="#0038A8"/><rect x="24" y="24" width="208" height="208" rx="34" fill="#FFFFFF"/><text x="128" y="122" text-anchor="middle" font-family="Arial, sans-serif" font-size="70" font-weight="900" fill="#0038A8">SK</text><text x="128" y="166" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#0B192C">SABBIR</text><text x="128" y="194" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0B192C">KOREAN</text></svg>';
     const FALLBACK_LOGO_URI = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(FALLBACK_LOGO_SVG);
 
     function applyBrandLogos() {
-      const primarySrc = (CUSTOM_LOGO_URL && CUSTOM_LOGO_URL.trim()) ? CUSTOM_LOGO_URL.trim() : FALLBACK_LOGO_URI;
+      const hasCustom = CUSTOM_LOGO_URL && CUSTOM_LOGO_URL.trim().length > 0;
+      const primarySrc = hasCustom ? CUSTOM_LOGO_URL.trim() : FALLBACK_LOGO_URI;
       document.querySelectorAll(".app-logo-img").forEach((img) => {
-        img.src = primarySrc;
         img.onerror = () => {
-          if (img.src !== FALLBACK_LOGO_URI) img.src = FALLBACK_LOGO_URI;
+          img.onerror = null;
+          img.src = FALLBACK_LOGO_URI;
         };
+        img.src = primarySrc;
       });
     }
 
     function setupDynamicPwa() {
-      const iconUrl = (CUSTOM_LOGO_URL && CUSTOM_LOGO_URL.trim())
-        ? new URL(CUSTOM_LOGO_URL.trim(), window.location.href).href
-        : FALLBACK_LOGO_URI;
       try {
         const manifest = {
           name: "SABBIR KOREAN LANGUAGE",
@@ -1193,45 +1172,28 @@
           background_color: "#0038A8",
           theme_color: "#0038A8",
           icons: [
-            { src: iconUrl, sizes: "192x192", type: "image/png", purpose: "any" },
-            { src: iconUrl, sizes: "512x512", type: "image/png", purpose: "any" }
+            { src: FALLBACK_LOGO_URI, sizes: "192x192", type: "image/svg+xml" },
+            { src: FALLBACK_LOGO_URI, sizes: "512x512", type: "image/svg+xml" }
           ]
         };
-        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const url = URL.createObjectURL(blob);
         let link = document.querySelector('link[rel="manifest"]');
         if (!link) {
           link = document.createElement("link");
           link.rel = "manifest";
           document.head.appendChild(link);
         }
-        link.href = manifestUrl;
+        link.href = url;
       } catch {}
-
-      if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
-        const swCode = `
-          self.addEventListener('install', () => self.skipWaiting());
-          self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
-          self.addEventListener('fetch', (event) => {
-            if (event.request.method !== 'GET') return;
-            event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
-          });
-        `;
-        const swBlob = new Blob([swCode], { type: "application/javascript" });
-        const swUrl = URL.createObjectURL(swBlob);
-        navigator.serviceWorker.register(swUrl).catch(() => {});
-      }
     }
 
     function getShareableWebsiteUrl() {
       if (CUSTOM_WEBSITE_URL && CUSTOM_WEBSITE_URL.trim()) return CUSTOM_WEBSITE_URL.trim();
       if (window.location.href && window.location.href.startsWith("http")) return window.location.href;
-      return "https://sabbir-korean-language.github.io";
+      return "https://sabi1213.github.io/KOREAN-LANGUAGE-/";
     }
 
-    /* =========================================================================
-       2. WATER DROPLET SOUND (WEB AUDIO API)
-       ========================================================================= */
     function playWaterSound() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1268,9 +1230,6 @@
       } catch {}
     }
 
-    /* =========================================================================
-       3. STORAGE & SEED DATA
-       ========================================================================= */
     const STORE_KEYS = {
       vocab: "skl_ai_vocab_v2",
       history: "skl_ai_history_v2",
@@ -1302,9 +1261,11 @@
     function saveJson(key, val) {
       try {
         localStorage.setItem(key, JSON.stringify(val));
-      } catch {
-        showToast("স্টোরেজে সংরক্ষণ করতে সমস্যা হয়েছে।");
-      }
+      } catch {}
+    }
+
+    if (!localStorage.getItem(STORE_KEYS.openaiKey) && DEFAULT_OPENAI_KEY) {
+      localStorage.setItem(STORE_KEYS.openaiKey, DEFAULT_OPENAI_KEY);
     }
 
     let vocabList = loadJson(STORE_KEYS.vocab, null);
@@ -1313,7 +1274,7 @@
       saveJson(STORE_KEYS.vocab, vocabList);
     }
 
-    let searchHistory = loadJson(STORE_KEYS.history, ["존중", "공부하다", "내가 너무 미안해", "사랑"]);
+    let searchHistory = loadJson(STORE_KEYS.history, ["존중", "준법 투쟁", "공부하다", "사랑"]);
     let appSettings = { ...DEFAULT_SETTINGS, ...loadJson(STORE_KEYS.settings, {}) };
     let authState = { ...DEFAULT_AUTH, ...loadJson(STORE_KEYS.auth, {}) };
 
@@ -1332,9 +1293,6 @@
       showToast._timer = setTimeout(() => el.classList.add("hidden"), 2600);
     }
 
-    /* =========================================================================
-       4. LOCK SCREEN (ALWAYS LOCKS ON START/REFRESH UNTIL UNLOCKED)
-       ========================================================================= */
     function ensureSalt() {
       if (!authState.salt) {
         if (window.crypto && window.crypto.getRandomValues) {
@@ -1604,9 +1562,6 @@
       }
     }
 
-    /* =========================================================================
-       5. AI WORD LOOKUP (OPENAI KEY -> WORKER_URL -> FREE LIVE API)
-       ========================================================================= */
     function recordSearchHistory(term) {
       const clean = term.trim();
       if (!clean) return;
@@ -1749,7 +1704,6 @@
         if (localMatch && localMatch.note) {
           lines.push(`📝 ব্যবহার / উদাহরণ: ${localMatch.note}`);
         }
-        lines.push(`\n💡 টিপস: সেটিংস-এ OpenAI API Key দিলে বা WORKER_URL বসালে আরও বিস্তারিত AI ব্যাখ্যা পাবেন।`);
         resultBox.textContent = lines.join("\n");
       } catch (err) {
         resultBox.textContent = `সমস্যা হয়েছে: ${err.message || "ইন্টারনেট সংযোগ পরীক্ষা করুন।"}`;
@@ -1774,9 +1728,6 @@
       }
     }
 
-    /* =========================================================================
-       6. SHARE, COPY, QR CODE & APP INSTALL
-       ========================================================================= */
     async function copyTextToClipboard(text, msg = "কপি করা হয়েছে।") {
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1891,9 +1842,6 @@
       openInstallGuideModal();
     }
 
-    /* =========================================================================
-       7. TRANSLATION, COLLECTION, STUDY, DASHBOARD & NAVIGATION
-       ========================================================================= */
     async function runTranslation() {
       const src = document.getElementById("transSourceLang").value;
       const tgt = document.getElementById("transTargetLang").value;
@@ -2344,40 +2292,45 @@
       document.getElementById("settingsOpenAiKey").value = localStorage.getItem(STORE_KEYS.openaiKey) || "";
     }
 
-    /* =========================================================================
-       8. INITIALIZATION & EVENT LISTENERS
-       ========================================================================= */
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
     });
 
-    document.addEventListener("DOMContentLoaded", () => {
-      applyBrandLogos();
-      setupDynamicPwa();
-      applyTheme(appSettings.theme);
-      initPatternGrid();
-
-      const sampleWrap = document.getElementById("quickSampleWords");
-      vocabList.slice(0, 5).forEach((v) => {
-        const ch = document.createElement("button");
-        ch.type = "button";
-        ch.className = "chip kr bn";
-        ch.textContent = `${v.kr} • ${v.bnMain}`;
-        ch.addEventListener("click", () => searchAIWord(v.kr, "ko", true));
-        sampleWrap.appendChild(ch);
-      });
-
+    function dismissSplashSafely() {
+      const splash = document.getElementById("splashScreen");
+      if (!splash || splash.dataset.done === "1") return;
+      splash.dataset.done = "1";
+      splash.classList.add("fade-out");
       setTimeout(() => {
-        const splash = document.getElementById("splashScreen");
-        splash.classList.add("fade-out");
-        setTimeout(() => {
-          splash.classList.add("hidden");
-          showAuthScreen();
-        }, 420);
-      }, 850);
+        splash.classList.add("hidden");
+        showAuthScreen();
+      }, 350);
+    }
 
-      // Auth listeners
+    document.addEventListener("DOMContentLoaded", () => {
+      try {
+        applyBrandLogos();
+        setupDynamicPwa();
+        applyTheme(appSettings.theme);
+        initPatternGrid();
+
+        const sampleWrap = document.getElementById("quickSampleWords");
+        vocabList.slice(0, 5).forEach((v) => {
+          const ch = document.createElement("button");
+          ch.type = "button";
+          ch.className = "chip kr bn";
+          ch.textContent = `${v.kr} • ${v.bnMain}`;
+          ch.addEventListener("click", () => searchAIWord(v.kr, "ko", true));
+          sampleWrap.appendChild(ch);
+        });
+      } catch (err) {
+        console.error(err);
+      }
+
+      setTimeout(dismissSplashSafely, 750);
+      setTimeout(dismissSplashSafely, 2200);
+
       document.getElementById("hidePatternsCheckbox").addEventListener("change", drawPatternCanvas);
       document.getElementById("clearPatternDraftBtn").addEventListener("click", () => {
         draftPattern = []; currentPattern = []; clearActiveDots(); drawPatternCanvas();
@@ -2440,14 +2393,12 @@
         unlockApplication(true);
       });
 
-      // Top & Nav
       document.getElementById("themeToggleBtn").addEventListener("click", () => applyTheme(appSettings.theme === "dark" ? "light" : "dark"));
       document.getElementById("lockAppBtn").addEventListener("click", () => showAuthScreen("অ্যাপ লক করা হয়েছে।"));
       document.getElementById("logoutAppBtn").addEventListener("click", () => showAuthScreen("লগআউট সম্পন্ন।"));
       document.querySelectorAll("[data-view]").forEach((btn) => btn.addEventListener("click", () => switchView(btn.dataset.view)));
       document.querySelectorAll("[data-goto]").forEach((btn) => btn.addEventListener("click", () => switchView(btn.dataset.goto)));
 
-      // Share, Copy, QR, Install
       document.getElementById("shareWebsiteBtn").addEventListener("click", async () => {
         const url = getShareableWebsiteUrl();
         const text = "বন্ধুদের সাথে শেয়ার করুন, কপি করুন বা QR কোড স্ক্যান করুন। অ্যাপ ইনস্টল করুন।";
@@ -2461,7 +2412,6 @@
       document.getElementById("openQrModalBtn").addEventListener("click", openQrModal);
       document.getElementById("installAppBtn").addEventListener("click", triggerAppInstall);
 
-      // Search controls
       document.getElementById("searchBtn").addEventListener("click", () => searchAIWord());
       document.getElementById("wordInput").addEventListener("keydown", (event) => {
         if (event.key === "Enter") searchAIWord();
@@ -2488,7 +2438,6 @@
       document.getElementById("openAddWordModalBtn").addEventListener("click", () => openWordFormModal(null));
       document.getElementById("favAddNewBtn").addEventListener("click", () => openWordFormModal(null));
 
-      // Translation
       document.getElementById("runTranslateBtn").addEventListener("click", runTranslation);
       document.getElementById("swapTransLangsBtn").addEventListener("click", () => {
         const s = document.getElementById("transSourceLang");
@@ -2497,7 +2446,6 @@
       });
       document.getElementById("speakTransBtn").addEventListener("click", () => speakKoreanText(document.getElementById("transInputText").value));
 
-      // Collection
       ["collectionSearchInput", "collectionFilterSelect", "collectionCategorySelect", "collectionSortSelect"].forEach((id) => {
         document.getElementById(id).addEventListener("input", renderCollectionView);
         document.getElementById(id).addEventListener("change", renderCollectionView);
@@ -2509,7 +2457,6 @@
         if (e.target.files && e.target.files[0]) { handleImportVocabularyFile(e.target.files[0]); e.target.value = ""; }
       });
 
-      // Study & History & Settings
       document.querySelectorAll("#studyModeTabs .chip").forEach((ch) => ch.addEventListener("click", () => {
         currentStudyTab = ch.dataset.study; flashcardFlipped = false; renderStudyTool();
       }));
@@ -2523,21 +2470,7 @@
       document.getElementById("homeClearHistoryBtn").addEventListener("click", clearHistHandler);
       document.getElementById("clearHistoryPageBtn").addEventListener("click", clearHistHandler);
 
-      document.getElementById("const NEW_OPENAI_KEY = "Sk-proj-Zykxvzls7AGkWOoAcISo_uBrfricioxzOTyp_NlWYkQT5xO7xxl7r_Ou0s-XOR2bRjrjGFBUUHT3BlbkFJeQ3eJ0mqRu6aQdmPuAx2Ss-OaTnLshCt2bcU2zKyN4Q9c_hlyjhg8yUgA6pQz3NOpBGv2mUKwA";
-
-document.getElementById("saveOpenAiKeyBtn").addEventListener("click", () => {
-  const inputEl = document.getElementById("settingsOpenAiKey");
-  const val = (inputEl.value || NEW_OPENAI_KEY).trim();
-  if (val) {
-    localStorage.setItem(STORE_KEYS.openaiKey, val);
-    inputEl.value = val;
-    showToast("নতুন OpenAI API Key সংরক্ষিত হয়েছে।");
-  } else {
-    localStorage.removeItem(STORE_KEYS.openaiKey);
-    showToast("API Key মুছে ফেলা হয়েছে।");
-  }
-});
-").addEventListener("click", () => {
+      document.getElementById("saveOpenAiKeyBtn").addEventListener("click", () => {
         const val = document.getElementById("settingsOpenAiKey").value.trim();
         if (val) {
           localStorage.setItem(STORE_KEYS.openaiKey, val);

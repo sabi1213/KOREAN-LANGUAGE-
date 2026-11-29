@@ -948,7 +948,7 @@
 
         <div class="card">
           <div class="section-title bn">📘 অর্থ ও বিস্তারিত বিশ্লেষণ</div>
-          <div id="aiResult" class="ai-result-box bn">যেকোনো কোরিয়ান শব্দ লিখে Search চাপুন। (OpenAI API Key দিলে পূর্ণাঙ্গ AI ব্যাখ্যা আসবে, আর Key না থাকলেও লাইভ অনুবাদ/ডিকশনারি থেকে অর্থ দেখাবে।)</div>
+          <div id="aiResult" class="ai-result-box bn">যেকোনো কোরিয়ান শব্দ লিখে Search চাপুন। Worker URL সেট করা থাকলে তা থেকে, আর OpenAI API Key দিলে সরাসরি তা থেকে বিস্তারিত উত্তর আসবে।</div>
         </div>
       </section>
 
@@ -1059,9 +1059,9 @@
       <!-- ==================== VIEW 7: SETTINGS ==================== -->
       <section id="view-settings" class="app-view hidden">
         <div class="card">
-          <div class="section-title bn">🤖 OpenAI API Key (ঐচ্ছিক—পূর্ণাঙ্গ AI ব্যাখ্যার জন্য)</div>
+          <div class="section-title bn">🤖 OpenAI API Key (ঐচ্ছিক বিকল্প)</div>
           <p class="muted bn" style="margin-bottom:8px;">
-            GitHub-এ সরাসরি পূর্ণাঙ্গ AI ব্যাখ্যা পেতে চাইলে নিচে নিজের OpenAI API Key (<code>sk-...</code>) সংরক্ষণ করতে পারেন; না দিলেও বিকল্প ফ্রি অনুবাদ/ডিকশনারি থেকে অর্থ দেখাবে।
+            কোডের ভেতরে <code>WORKER_URL</code> বসানো থাকলে আলাদা API Key না দিলেও কাজ করবে; অথবা চাইলে এখানে নিজের OpenAI API Key (<code>sk-...</code>) সংরক্ষণ করতে পারেন।
           </p>
           <div class="search-row">
             <input type="password" id="settingsOpenAiKey" placeholder="sk-proj-... (ঐচ্ছিক)" />
@@ -1151,11 +1151,15 @@
 
   <script>
     /* =========================================================================
-       1. BRAND LOGO (SM / SABBIR KOREAN LANGUAGE), PWA & WEBSITE LINK
+       1. WORKER URL, BRAND LOGO & PWA CONFIG
        ========================================================================= */
-    // আপনার ৪ নম্বর ছবির লোগোটি GitHub রেপোতে (যেমন logo.png) রেখে "./logo.png" দিন;
-    // খালি রাখলে নিচের fallback লোগো দেখাবে।
+    // আপনার Cloudflare Worker-এর আসল URL এখানে বসান:
+    const WORKER_URL = "https://sabbir-korean-api.YOUR-SUBDOMAIN.workers.dev";
+
+    // আপনার লোগো ফাইল (যেমন ./logo.png) GitHub রেপোতে রাখলে তা দেখাবে:
     const CUSTOM_LOGO_URL = "./logo.png";
+
+    const CUSTOM_WEBSITE_URL = "";
 
     const FALLBACK_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
       <rect width="256" height="256" rx="48" fill="#0038A8"/>
@@ -1218,8 +1222,6 @@
         navigator.serviceWorker.register(swUrl).catch(() => {});
       }
     }
-
-    const CUSTOM_WEBSITE_URL = "";
 
     function getShareableWebsiteUrl() {
       if (CUSTOM_WEBSITE_URL && CUSTOM_WEBSITE_URL.trim()) return CUSTOM_WEBSITE_URL.trim();
@@ -1603,7 +1605,7 @@
     }
 
     /* =========================================================================
-       5. GITHUB-FRIENDLY KOREAN WORD LOOKUP (OPENAI API OR FREE LIVE API)
+       5. AI WORD LOOKUP (OPENAI KEY -> WORKER_URL -> FREE LIVE API)
        ========================================================================= */
     function recordSearchHistory(term) {
       const clean = term.trim();
@@ -1659,6 +1661,7 @@
       resultBox.textContent = `"${word}"-এর অর্থ ও বিস্তারিত তথ্য খোঁজা হচ্ছে...`;
 
       const apiKey = (localStorage.getItem(STORE_KEYS.openaiKey) || "").trim();
+      const hasValidWorker = WORKER_URL && WORKER_URL.trim() && !WORKER_URL.includes("YOUR-SUBDOMAIN");
 
       try {
         if (apiKey) {
@@ -1687,12 +1690,25 @@
           if (!res.ok) {
             throw new Error(data?.error?.message || "OpenAI API error");
           }
-          const explanation = data?.choices?.[0]?.message?.content?.trim() || "কোনো উত্তর পাওয়া যায়নি।";
-          resultBox.textContent = explanation;
+          resultBox.textContent = data?.choices?.[0]?.message?.content?.trim() || "কোনো উত্তর পাওয়া যায়নি।";
           return;
         }
 
-        // Fallback when running on static GitHub Pages without OpenAI key:
+        if (hasValidWorker) {
+          const wRes = await fetch(WORKER_URL.trim(), {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ word, mode: languageMode.value })
+          });
+          const wData = await wRes.json();
+          if (!wRes.ok) {
+            throw new Error(wData?.error || "Worker request failed");
+          }
+          resultBox.textContent = wData.result || "কোনো উত্তর পাওয়া যায়নি।";
+          return;
+        }
+
+        // Fallback when neither OpenAI key nor Worker URL is configured yet:
         const localMatch = vocabList.find((v) => v.kr === word || v.bnMain.includes(word) || v.enMain.toLowerCase() === word.toLowerCase());
         const hasHangul = /[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(word);
         const srcLang = languageMode.value === "auto" ? (hasHangul ? "ko" : "en") : languageMode.value;
@@ -1734,7 +1750,7 @@
         if (localMatch && localMatch.note) {
           lines.push(`📝 ব্যবহার / উদাহরণ: ${localMatch.note}`);
         }
-        lines.push(`\n💡 টিপস: সেটিংস থেকে OpenAI API Key দিলে প্রতিটি শব্দের আরও বিস্তারিত AI ব্যাখ্যা ও উদাহরণ বাক্য পাবেন।`);
+        lines.push(`\n💡 টিপস: WORKER_URL বসালে পূর্ণাঙ্গ AI উত্তর পাবেন।`);
         resultBox.textContent = lines.join("\n");
       } catch (err) {
         resultBox.textContent = `সমস্যা হয়েছে: ${err.message || "ইন্টারনেট সংযোগ পরীক্ষা করুন।"}`;
@@ -2515,7 +2531,7 @@
           showToast("OpenAI API Key সংরক্ষিত হয়েছে।");
         } else {
           localStorage.removeItem(STORE_KEYS.openaiKey);
-          showToast("API Key মুছে ফেলা হয়েছে (ফ্রি অনুবাদ মোড সক্রিয়)।");
+          showToast("API Key মুছে ফেলা হয়েছে।");
         }
       });
 

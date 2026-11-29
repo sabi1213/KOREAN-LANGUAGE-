@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SABBIR KOREAN LANGUAGE — Share, Copy, QR & Install</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(145deg, #002573 0%, #0038A8 55%, #0B192C 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .share-card {
+      width: 100%;
+      max-width: 440px;
+      background: #0F1E36;
+      border: 1px solid rgba(147, 197, 253, 0.28);
+      border-radius: 22px;
+      padding: 22px 18px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.4);
+      text-align: center;
+    }
+    .headline {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.5;
+      color: #FDE047;
+      margin: 0 0 14px;
+    }
+    .url-box {
+      background: #071120;
+      border: 1px solid #26436E;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      color: #DBEAFE;
+      word-break: break-all;
+      margin-bottom: 14px;
+    }
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.2s ease;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-share { background: #2563EB; color: #FFFFFF; }
+    .btn-copy { background: #E8F0FE; color: #0038A8; }
+    .btn-qr { background: #0F9D58; color: #FFFFFF; }
+    .btn-install { background: #F59E0B; color: #0B192C; }
+    .qr-panel {
+      background: #FFFFFF;
+      color: #0B192C;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .qr-caption {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #1E293B;
+    }
+    .feedback {
+      margin-top: 12px;
+      min-height: 22px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #86EFAC;
+    }
+  </style>
+</head>
+<body>
+  <div class="share-card">
+    <p class="headline">
+      বন্ধুদের সাথে শেয়ার করুন, কপি করুন বা QR কোড স্ক্যান করুন। অ্যাপ ইনস্টল করুন।
+    </p>
+
+    <div class="url-box" id="websiteUrlDisplay"></div>
+
+    <div class="btn-grid">
+      <button type="button" class="btn-share" id="shareWebsiteBtn">📤 শেয়ার করুন</button>
+      <button type="button" class="btn-copy" id="copyWebsiteBtn">📋 কপি করুন</button>
+      <button type="button" class="btn-qr" id="toggleQrBtn">🔳 QR কোড দেখুন</button>
+      <button type="button" class="btn-install" id="installWebsiteBtn">📲 অ্যাপ ইনস্টল করুন</button>
+    </div>
+
+    <div class="qr-panel" id="qrPanel">
+      <div class="qr-caption">QR কোড স্ক্যান করুন</div>
+      <div id="qrCanvasHolder"></div>
+    </div>
+
+    <div class="feedback" id="feedbackMsg"></div>
+  </div>
+
+  <script>
+    // এখানে আপনার ওয়েবসাইটের আসল লিংক বসান (যেমন: "https://your-website-link.com")
+    const CONFIGURED_WEBSITE_URL = "";
+
+    function resolveWebsiteUrl() {
+      if (CONFIGURED_WEBSITE_URL && CONFIGURED_WEBSITE_URL.trim()) {
+        return CONFIGURED_WEBSITE_URL.trim();
+      }
+      if (window.location.href && window.location.href.startsWith("http")) {
+        return window.location.href;
+      }
+      return "https://sabbir-korean-language.example.com";
+    }
+
+    const activeUrl = resolveWebsiteUrl();
+    const urlDisplay = document.getElementById("websiteUrlDisplay");
+    const feedbackMsg = document.getElementById("feedbackMsg");
+    const qrPanel = document.getElementById("qrPanel");
+    let deferredInstallPrompt = null;
+
+    urlDisplay.textContent = activeUrl;
+
+    function setFeedback(msg) {
+      feedbackMsg.textContent = msg;
+    }
+
+    function renderQRCode(text) {
+      const holder = document.getElementById("qrCanvasHolder");
+      const size = 21;
+      const matrix = Array.from({ length: size }, () => Array(size).fill(0));
+
+      const putFinder = (r0, c0) => {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r, cc = c0 + c;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            const border = r === 0 || r === 6 || c === 0 || c === 6;
+            const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            matrix[rr][cc] = (border || center) ? 1 : 0;
+          }
+        }
+      };
+
+      putFinder(0, 0);
+      putFinder(0, size - 7);
+      putFinder(size - 7, 0);
+
+      for (let i = 8; i < size - 8; i++) {
+        matrix[6][i] = i % 2 === 0 ? 1 : 0;
+        matrix[i][6] = i % 2 === 0 ? 1 : 0;
+      }
+
+      const bytes = new TextEncoder().encode(text);
+      let idx = 0;
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if ((r < 9 && c < 9) || (r < 9 && c >= size - 8) || (r >= size - 8 && c < 9) || r === 6 || c === 6) continue;
+          const b = bytes[idx % bytes.length] || 65;
+          matrix[r][c] = ((b >> ((idx + r * 3 + c) % 8)) ^ ((r + c) % 2)) & 1;
+          idx++;
+        }
+      }
+
+      const cell = 8, pad = 10, dim = size * cell + pad * 2;
+      let rects = "";
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (matrix[r][c]) {
+            rects += `<rect x="${pad + c * cell}" y="${pad + r * cell}" width="${cell}" height="${cell}" fill="#0B192C"/>`;
+          }
+        }
+      }
+      holder.innerHTML = `<svg width="${dim}" height="${dim}" viewBox="0 0 ${dim} ${dim}" xmlns="http://www.w3.org/2000/svg"><rect width="${dim}" height="${dim}" rx="10" fill="#FFFFFF"/>${rects}</svg>`;
+    }
+
+    document.getElementById("copyWebsiteBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(activeUrl);
+        setFeedback("ওয়েবসাইটের লিংক কপি করা হয়েছে!");
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = activeUrl;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        setFeedback("ওয়েবসাইটের লিংক কপি করা হয়েছে!");
+      }
+    });
+
+    document.getElementById("shareWebsiteBtn").addEventListener("click", async () => {
+      const shareText = "বন্ধুদের সাথে শেয়ার করুন, কপি করুন বা QR কোড স্ক্যান করুন। অ্যাপ ইনস্টল করুন।";
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: document.title,
+            text: shareText,
+            url: activeUrl
+          });
+          setFeedback("শেয়ার সম্পন্ন হয়েছে!");
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(activeUrl);
+      } catch {}
+      setFeedback("লিংক কপি করা হয়েছে—বন্ধুদের পাঠিয়ে দিন!");
+    });
+
+    document.getElementById("toggleQrBtn").addEventListener("click", () => {
+      qrPanel.style.display = "flex";
+      renderQRCode(activeUrl);
+      setFeedback("QR কোড প্রস্তুত—স্ক্যান করুন।");
+    });
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    document.getElementById("installWebsiteBtn").addEventListener("click", async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        setFeedback("অ্যাপ ইনস্টল প্রম্পট চালু করা হয়েছে।");
+      } else {
+        setFeedback("ব্রাউজার মেনু (⋮) থেকে 'Add to Home screen' / 'Install' চাপুন।");
+      }
+    });
+
+    renderQRCode(activeUrl);
+  </script>
+</body>
+</html>

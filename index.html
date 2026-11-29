@@ -1,0 +1,2710 @@
+```html
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0046FF" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="KOREAN LANGUAGE" />
+  <link id="dynamicSvgIconLink" rel="icon" type="image/svg+xml" href="" />
+  <link id="dynamicAppleTouchIcon" rel="apple-touch-icon" href="" />
+  <link id="dynamicManifestLink" rel="manifest" href="" />
+  <title>SABBIR | KOREAN LANGUAGE — v22</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Aref+Ruqaa:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ==================== DESIGN TOKENS & GLOBAL STYLES ==================== */
+    :root {
+      --brand-green: #03C75A;
+      --brand-green-dark: #029E47;
+      --brand-navy: #0F172A;
+      --surface-bg: #F1F5F9;
+      --royal-lock: #0046FF;
+      --gold-accent: #F59E0B;
+      --app-version: "v22";
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: var(--surface-bg);
+      color: var(--brand-navy);
+      font-family: 'Inter', 'Hind Siliguri', 'Noto Sans KR', sans-serif;
+    }
+
+    .kr-font {
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+    }
+
+    .display-font {
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+    }
+
+    /* Ornate slanted/calligraphic Arabic-inspired display treatment for বিসমিল্লাহ */
+    .bismillah-slanted-calligraphy {
+      font-family: 'Aref Ruqaa', 'Amiri', 'Hind Siliguri', serif;
+      font-style: italic;
+      font-weight: 700;
+      transform: skewX(-16deg) rotate(-2.5deg);
+      display: inline-block;
+      letter-spacing: 0.04em;
+      text-shadow:
+        0 2px 12px rgba(245, 158, 11, 0.35),
+        0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .bismillah-banner-bg {
+      background: linear-gradient(125deg, #061538 0%, #0B2563 52%, #133A8E 100%);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.28);
+    }
+
+    /* Hide scrollbar cleanly for horizontal quick-filter strips */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* ==================== ROYAL BLUE LOCK SCREEN (#0046FF) ==================== */
+    #lockScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 20% 10%, #1C5BFF 0%, #0046FF 52%, #0032C4 100%);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 22px 26px;
+      user-select: none;
+      touch-action: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    #lockScreen.unlocking {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .lock-quote-mark {
+      color: #FACC15;
+      font-size: 30px;
+      line-height: 1;
+      font-weight: 900;
+      display: inline-block;
+      transform: translateY(-10px);
+      margin-right: 4px;
+    }
+
+    .pattern-dot-hit {
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      position: relative;
+    }
+
+    .pattern-dot-core {
+      width: 15px;
+      height: 15px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.14);
+      transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .pattern-dot-hit.active .pattern-dot-core {
+      transform: scale(1.28);
+      background: #FACC15;
+      box-shadow: 0 0 0 11px rgba(250, 204, 21, 0.25);
+    }
+
+    .lockScreen.hide-patterns .pattern-dot-hit.active .pattern-dot-core {
+      transform: scale(1);
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.14);
+    }
+
+    /* Toggle switch for Hide Patterns */
+    .ios-switch {
+      width: 48px;
+      height: 27px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.28);
+      position: relative;
+      transition: background-color 0.2s ease;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .ios-switch.on {
+      background: #38BDF8;
+    }
+
+    .ios-switch-thumb {
+      width: 21px;
+      height: 21px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.2s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .ios-switch.on .ios-switch-thumb {
+      transform: translateX(21px);
+    }
+
+    /* ==================== WONGOJI 10-COLUMN MANUSCRIPT GRID ==================== */
+    .wongoji-grid {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      border-top: 2px solid #0F172A;
+      border-left: 2px solid #0F172A;
+      background-color: #FFFDF7;
+    }
+
+    .wongoji-cell {
+      aspect-ratio: 1 / 1;
+      border-right: 1.5px solid #94A3B8;
+      border-bottom: 1.5px solid #94A3B8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 700;
+      font-size: clamp(0.9rem, 3.6vw, 1.35rem);
+      color: #0F172A;
+      position: relative;
+    }
+
+    .wongoji-cell::after {
+      content: "";
+      position: absolute;
+      inset: 50% 20%;
+      border-top: 1px dashed rgba(148, 163, 184, 0.22);
+      pointer-events: none;
+    }
+
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .shake-x {
+      animation: shakeAnim 0.36s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F1F5F9] text-slate-900">
+
+  <!-- ==================== TOP BISMILLAH CALLOUT (SLANTED CALLIGRAPHIC ARABIC STYLE) ==================== -->
+  <div class="bismillah-banner-bg w-full px-4 py-2.5 text-white flex items-center justify-between gap-2">
+    <div class="flex items-center gap-3 min-w-0">
+      <span class="bismillah-slanted-calligraphy text-xl sm:text-2xl text-amber-300 select-none">
+        বিসমিল্লাহ
+      </span>
+      <span class="hidden sm:inline-block h-4 w-px bg-amber-300/35"></span>
+      <span class="text-[11px] sm:text-xs text-blue-100/90 font-medium truncate">
+        রহমান ও রহিম আল্লাহর নামে শুরু • KIIP &amp; Korean Learning Suite
+      </span>
+    </div>
+    <span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-amber-300/35 text-amber-200 text-[10px] font-bold tracking-wide shrink-0">
+      v22
+    </span>
+  </div>
+
+  <!-- ==================== ROYAL BLUE LOCK SCREEN (#0046FF) ==================== -->
+  <section id="lockScreen" aria-label="App Lock Screen">
+    <!-- Top Header: Quote + Hello + Easy login -->
+    <div class="pt-2">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center">
+            <span class="lock-quote-mark">“</span>
+            <h1 id="lockHeroTitle" class="display-font text-4xl sm:text-5xl font-black tracking-tight text-white">
+              Hello
+            </h1>
+          </div>
+          <p id="lockHeroSubtitle" class="text-sm sm:text-base text-blue-100 font-medium mt-1 pl-5">
+            Easy login
+          </p>
+        </div>
+
+        <!-- Compact SM Icon Badge -->
+        <div id="lockSmBadge" class="w-14 h-14 rounded-2xl bg-white/95 p-1 shadow-lg shrink-0 flex items-center justify-center"></div>
+      </div>
+
+      <!-- Status / Lockout / Setup Banner -->
+      <div id="lockStatusBox" class="mt-4 rounded-2xl bg-white/12 border border-white/25 px-3.5 py-2.5 text-xs sm:text-sm text-blue-50 backdrop-blur-xs">
+        <span id="lockStatusText">আপনার গোপন প্যাটার্ন এঁকে আনলক করুন।</span>
+      </div>
+    </div>
+
+    <!-- Middle Interactive Lock Area -->
+    <div class="my-auto py-3 flex flex-col items-center justify-center w-full max-w-md mx-auto">
+      <!-- Mode A: 3x3 Pattern Lock -->
+      <div id="patternLockContainer" class="w-full flex flex-col items-center">
+        <div class="w-full flex items-center justify-between px-3 mb-4">
+          <span class="text-sm font-semibold text-blue-50">Hide Patterns</span>
+          <button
+            id="hidePatternsToggleBtn"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            class="ios-switch"
+            title="Hide Patterns"
+          >
+            <span class="ios-switch-thumb"></span>
+          </button>
+        </div>
+
+        <!-- 3x3 Pattern Grid with SVG Line Overlay -->
+        <div id="patternBoard" class="relative w-64 h-64 sm:w-72 sm:h-72 grid grid-cols-3 grid-rows-3 place-items-center">
+          <svg id="patternSvg" class="absolute inset-0 w-full h-full pointer-events-none z-10" viewBox="0 0 300 300">
+            <polyline id="patternPolyline" fill="none" stroke="#FACC15" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" points=""></polyline>
+          </svg>
+          <!-- 9 pattern dots rendered via JS -->
+        </div>
+
+        <p id="patternHintText" class="text-xs text-blue-100/90 mt-3 text-center">
+          কমপক্ষে ৪টি ডট যুক্ত করে প্যাটার্ন আঁকুন
+        </p>
+      </div>
+
+      <!-- Mode B: Shuffled 0-9 PIN Keypad -->
+      <div id="pinLockContainer" class="hidden w-full flex-col items-center">
+        <p class="text-sm font-semibold text-blue-50 mb-3">৪-সংখ্যার গোপন PIN দিন</p>
+        <div id="pinDotsRow" class="flex items-center justify-center gap-4 mb-5">
+          <span class="w-3.5 h-3.5 rounded-full border-2 border-white bg-transparent transition-all"></span>
+          <span class="w-3.5 h-3.5 rounded-full border-2 border-white bg-transparent transition-all"></span>
+          <span class="w-3.5 h-3.5 rounded-full border-2 border-white bg-transparent transition-all"></span>
+          <span class="w-3.5 h-3.5 rounded-full border-2 border-white bg-transparent transition-all"></span>
+        </div>
+        <div id="shuffledPinKeypad" class="grid grid-cols-3 gap-3 w-64">
+          <!-- Shuffled 0-9 buttons rendered via JS -->
+        </div>
+        <div class="flex items-center gap-3 mt-4">
+          <button type="button" id="pinClearBtn" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold text-white border border-white/25">
+            মুছুন (Clear)
+          </button>
+          <button type="button" id="pinVerifyBtn" class="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-md">
+            যাচাই করুন
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode C: Real Device Fingerprint / Face Login (WebAuthn) -->
+      <div id="bioLockContainer" class="hidden w-full flex-col items-center text-center space-y-4 px-2">
+        <div class="w-20 h-20 rounded-3xl bg-white/15 border border-white/30 flex items-center justify-center text-4xl shadow-lg">
+          <span id="bioModeIcon">👆</span>
+        </div>
+        <div>
+          <h2 id="bioModeTitle" class="text-xl font-extrabold text-white">Fingerprint Login</h2>
+          <p id="bioModeDesc" class="text-xs sm:text-sm text-blue-100 mt-1 max-w-xs mx-auto">
+            আপনার ফোনের আসল বায়োমেট্রিক সেন্সর দিয়ে মালিকানা যাচাই করা হবে।
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5 w-full max-w-xs justify-center">
+          <button type="button" id="bioAuthBtn" class="px-5 py-3 rounded-2xl bg-white text-[#0046FF] font-extrabold text-sm shadow-lg hover:bg-blue-50 active:scale-98 transition">
+            এখনই যাচাই করুন
+          </button>
+          <button type="button" id="bioEnrollBtn" class="px-4 py-3 rounded-2xl bg-white/15 text-white border border-white/30 font-bold text-xs hover:bg-white/25 transition">
+            নতুন বায়োমেট্রিক সেট করুন
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Action Row: Change pattern > & Select a login method > -->
+    <div class="pt-2 flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-white border-t border-white/20">
+      <button type="button" id="changePatternBtn" class="py-2 pr-2 flex items-center gap-1 hover:text-amber-300 transition text-left">
+        <span>Change pattern</span>
+        <span>&gt;</span>
+      </button>
+      <button type="button" id="selectLoginMethodBtn" class="py-2 pl-2 flex items-center gap-1 hover:text-amber-300 transition text-right">
+        <span>Select a login method</span>
+        <span>&gt;</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== LOCK SECURITY MODAL (SETUP / CHANGE / LOGIN METHOD) ==================== -->
+  <div id="securityModal" class="hidden fixed inset-0 z-[10000] bg-slate-950/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-3 sm:p-5">
+    <div class="bg-white text-slate-900 rounded-3xl w-full max-w-md p-5 shadow-2xl border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="securityModalTitle" class="text-lg font-extrabold text-slate-900">নিরাপত্তা সেটিংস</h3>
+        <button type="button" id="closeSecurityModalBtn" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-700">
+          ✕
+        </button>
+      </div>
+      <div id="securityModalBody" class="space-y-3 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APPLICATION SHELL ==================== -->
+  <div id="appShell" class="flex-1 flex flex-col pb-24">
+    <!-- Top Brand Header (No "Digital Best" or "Sabbir S 사전") -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+      <div class="max-w-5xl mx-auto px-3.5 sm:px-6 py-3 flex items-center justify-between gap-2.5">
+        <!-- SM Icon + SABBIR / KOREAN LANGUAGE -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="headerSmIconBox" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl overflow-hidden shadow-md border border-blue-200 shrink-0 bg-[#0046FF]"></div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="display-font font-black text-base sm:text-lg tracking-tight text-slate-950 truncate">
+                SABBIR
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-blue-50 text-[#0046FF] border border-blue-200 text-[10px] font-extrabold shrink-0">
+                v22
+              </span>
+            </div>
+            <p class="text-[11px] sm:text-xs font-bold tracking-wider text-[#0046FF] uppercase truncate">
+              KOREAN LANGUAGE
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick Header Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button type="button" id="openAiKeyBtn" class="px-2.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-extrabold transition">
+            ✨ AI Key
+          </button>
+          <button type="button" id="openIconExporterBtn" class="px-2.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#0046FF] border border-blue-200 text-xs font-extrabold transition">
+            🎨 PNG/SVG
+          </button>
+          <button type="button" id="lockNowBtn" class="px-2.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">
+            🔒 লক
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl w-full mx-auto px-3.5 sm:px-6 pt-4 space-y-4 flex-1">
+
+      <!-- Welcome & Cache/Version Strip -->
+      <section class="rounded-3xl bg-gradient-to-r from-[#0046FF] via-[#0B39C8] to-[#08227A] text-white p-4 sm:p-5 shadow-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h2 class="display-font text-2xl sm:text-3xl font-black tracking-tight text-white">
+              Welcome
+            </h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-xs font-bold text-amber-200">
+              KOREAN LANGUAGE · v22
+            </span>
+          </div>
+          <p id="welcomeSubStatus" class="text-xs sm:text-sm text-blue-100 mt-1">
+            বই পাঠক, ৬-ধাপ AI অনুবাদক/বিশ্লেষক, ক্যামেরা স্ক্যানার, ১৬টি KIIP অধ্যায় ও ফর্ম গাইড প্রস্তুত।
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" id="cacheCheckBtn" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold text-white transition">
+            🔄 ক্যাশ ও ভার্সন চেক
+          </button>
+          <button type="button" id="securityCenterBtn" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
+            🛡️ লক সেটিংস
+          </button>
+        </div>
+      </section>
+
+      <!-- Horizontal Quick Navigation Pills -->
+      <nav aria-label="Primary Modules" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button type="button" data-tab="reader" class="nav-pill px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition bg-[#0046FF] text-white shadow-xs">
+          📘 বই ও ১৬ অধ্যায়
+        </button>
+        <button type="button" data-tab="translator" class="nav-pill px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">
+          🌐 ৬-ধাপ AI অনুবাদ ও বিশ্লেষণ
+        </button>
+        <button type="button" data-tab="scanner" class="nav-pill px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">
+          📷 ক্যামেরা ও ছবি স্ক্যান
+        </button>
+        <button type="button" data-tab="practice" class="nav-pill px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">
+          ✍️ কুইজ ও 원고지
+        </button>
+        <button type="button" data-tab="forms" class="nav-pill px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">
+          📄 নমুনা ভিসা/ইমিগ্রেশন ফর্ম
+        </button>
+      </nav>
+
+      <!-- ==================== TAB 1: BOOK READER, PART STUDY & ALL 16 KIIP CHAPTERS ==================== -->
+      <section id="tab-reader" class="tab-panel space-y-4">
+        <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h3 class="text-base sm:text-lg font-black text-slate-900">
+                📘 KIIP Level 4 বই পাঠক, Part স্টাডি ও ১৬টি অধ্যায়
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600">
+                যেকোনো অধ্যায় বা Part বেছে নিন এবং কোরিয়ান অডিও (TTS) শুনে অনুশীলন করুন।
+              </p>
+            </div>
+            <button type="button" id="stopAudioBtnTop" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold self-start sm:self-auto">
+              ⏹️ অডিও বন্ধ করুন
+            </button>
+          </div>
+
+          <!-- Study Mode Selector: 16 KIIP Chapters vs Part Study -->
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" id="modeChaptersBtn" class="px-3.5 py-2 rounded-xl bg-[#0046FF] text-white text-xs font-extrabold">
+              ১৬টি KIIP অধ্যায় (1–16)
+            </button>
+            <button type="button" id="modePartsBtn" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold hover:bg-slate-200">
+              Part ভিত্তিক স্টাডি (Part 1–4)
+            </button>
+          </div>
+
+          <!-- 16 KIIP Chapters Selector Grid -->
+          <div id="kiipChaptersGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Part Study Selector (Hidden until clicked) -->
+          <div id="partStudySelector" class="hidden grid-cols-2 sm:grid-cols-4 gap-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Active Chapter / Part Reader Card -->
+        <div id="chapterReaderCard" class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-xs space-y-4">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: UNIVERSAL 6-STEP AI TRANSLATOR & ANALYZER ==================== -->
+      <section id="tab-translator" class="tab-panel hidden space-y-4">
+        <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h3 class="text-base sm:text-lg font-black text-slate-900">
+              🌐 ৬-ধাপ AI শব্দ ও বাক্য অনুবাদক এবং বিশ্লেষক
+            </h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
+              ৬-ধাপ বিশ্লেষণ + অডিও
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            যেকোনো কোরিয়ান শব্দ, বাক্য বা বাংলা/ইংরেজি শব্দ লিখুন—১) সরাসরি অর্থ ও উচ্চারণ, ২) অক্ষর/হানজা/জামো ভাঙা, ৩) কেন এই অর্থ/গঠন হলো, ৪) ব্যবহারের প্রেক্ষাপট ও স্থান, ৫) কাছাকাছি শব্দ ও সূক্ষ্ম তফাৎ, এবং ৬) উদাহরণ বাক্য + বাংলা অনুবাদ + গঠন/ব্যাকরণ ব্যাখ্যা পাবেন।
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              id="universalQueryInput"
+              type="text"
+              placeholder="যেমন: 출입국관리소, 체류기간, 연장 신청, 오늘 날씨가 좋아요..."
+              class="flex-1 px-4 py-3 rounded-2xl border border-slate-300 focus:border-[#0046FF] focus:outline-none text-sm sm:text-base kr-font font-medium"
+            />
+            <div class="flex gap-2">
+              <button type="button" id="runSixStepBtn" class="flex-1 sm:flex-none px-5 py-3 rounded-2xl bg-[#0046FF] hover:bg-blue-700 text-white text-sm font-extrabold shadow-xs transition">
+                🔍 বিশ্লেষণ করুন
+              </button>
+              <button type="button" id="speakQueryBtn" class="px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold border border-slate-200 transition" title="কোরিয়ান উচ্চারণ শুনুন">
+                🔊
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Sample Chips -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1">
+            <span class="text-[11px] font-bold text-slate-500 shrink-0">নমুনা:</span>
+            <button type="button" class="sample-word-chip px-3 py-1.5 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-[#0046FF] text-xs font-bold kr-font shrink-0">출입국관리소</button>
+            <button type="button" class="sample-word-chip px-3 py-1.5 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-[#0046FF] text-xs font-bold kr-font shrink-0">체류기간 연장</button>
+            <button type="button" class="sample-word-chip px-3 py-1.5 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-[#0046FF] text-xs font-bold kr-font shrink-0">근로계약서</button>
+            <button type="button" class="sample-word-chip px-3 py-1.5 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-[#0046FF] text-xs font-bold kr-font shrink-0">추천서</button>
+            <button type="button" class="sample-word-chip px-3 py-1.5 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-[#0046FF] text-xs font-bold kr-font shrink-0">한국 문화에 대해 발표를 해요.</button>
+          </div>
+        </div>
+
+        <!-- 6-Step Analysis Output Container -->
+        <div id="sixStepResultCard" class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-xs space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: CAMERA & PHOTO PAGE SCANNER ==================== -->
+      <section id="tab-scanner" class="tab-panel hidden space-y-4">
+        <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <h3 class="text-base sm:text-lg font-black text-slate-900">
+                📷 ক্যামেরা ও ছবি স্ক্যানার (পাতার সব শব্দ ও বাক্য + অডিও)
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600">
+                ক্যামেরা দিয়ে পাতার ছবি তুলুন বা গ্যালারি থেকে ছবি দিন—পুরো পাতা, প্রতিটি বাক্য এবং প্রতিটি শব্দের ব্যাখ্যা ও কোরিয়ান অডিও পাবেন।
+              </p>
+            </div>
+          </div>
+
+          <!-- Camera & Gallery Inputs -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="flex items-center justify-center gap-2.5 p-3.5 rounded-2xl bg-[#0046FF] hover:bg-blue-700 text-white font-extrabold text-sm cursor-pointer shadow-xs transition">
+              <span>📸 ক্যামেরা দিয়ে ছবি তুলুন</span>
+              <input id="cameraCaptureInput" type="file" accept="image/*" capture="environment" class="hidden" />
+            </label>
+            <label class="flex items-center justify-center gap-2.5 p-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-300 font-extrabold text-sm cursor-pointer transition">
+              <span>🖼️ গ্যালারি থেকে ছবি নির্বাচন</span>
+              <input id="galleryUploadInput" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+
+          <!-- Preview Box -->
+          <div id="scannedImagePreviewWrap" class="hidden rounded-2xl border border-slate-200 bg-slate-50 p-3 space-y-2">
+            <div class="flex items-center justify-between text-xs text-slate-600 font-bold">
+              <span id="scannedFileName">ছবির প্রিভিউ</span>
+              <button type="button" id="clearScannedImageBtn" class="text-rose-600 hover:underline">ছবি সরান</button>
+            </div>
+            <img id="scannedImagePreview" alt="Scanned page preview" class="max-h-64 w-auto mx-auto rounded-xl object-contain border border-slate-200 bg-white" />
+          </div>
+
+          <!-- Editable OCR / Page Korean Text Box -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <label for="scannedPageText" class="text-xs sm:text-sm font-extrabold text-slate-800">
+                📝 পাতার কোরিয়ান টেক্সট (এডিটযোগ্য):
+              </label>
+              <div class="flex items-center gap-2">
+                <button type="button" id="loadSamplePageBtn" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold">
+                  নমুনা পাতা দিন
+                </button>
+                <button type="button" id="analyzePageBtn" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">
+                  ✨ পুরো পাতা বিশ্লেষণ করুন
+                </button>
+              </div>
+            </div>
+            <textarea
+              id="scannedPageText"
+              rows="5"
+              class="w-full p-3.5 rounded-2xl border border-slate-300 focus:border-[#0046FF] focus:outline-none text-sm kr-font leading-relaxed"
+              placeholder="ছবি তুললে বা গ্যালারি থেকে দিলে কোরিয়ান লেখা এখানে আসবে (AI Key থাকলে সরাসরি ছবি থেকেও পড়বে)..."
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Scanned Page Full Translation, Sentences & Words Output -->
+        <div id="scannedAnalysisOutput" class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-xs space-y-5">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: INTERACTIVE QUIZ & 10-COLUMN 원고지 ==================== -->
+      <section id="tab-practice" class="tab-panel hidden space-y-4">
+        <!-- Interactive KIIP Quiz -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h3 class="text-base sm:text-lg font-black text-slate-900">
+              🧠 ইন্টারঅ্যাক্টিভ কোরিয়ান কুইজ
+            </h3>
+            <span id="quizScoreBadge" class="px-3 py-1 rounded-full bg-blue-50 text-[#0046FF] border border-blue-200 text-xs font-extrabold">
+              স্কোর: ০ / ০
+            </span>
+          </div>
+          <div id="quizContainer" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- 10-Column 원고지 (Manuscript Grid) Writing Practice -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <h3 class="text-base sm:text-lg font-black text-slate-900">
+                ✍️ ১০-ঘরের 원고지 (원고지) লেখা অনুশীলন
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600">
+                কোরিয়ান বাক্য লিখলে স্বয়ংক্রিয়ভাবে ১০-ঘরের 원고지 ছকে সাজিয়ে দেখাবে।
+              </p>
+            </div>
+            <button type="button" id="speakWongojiBtn" class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#0046FF] border border-blue-200 text-xs font-extrabold">
+              🔊 বাক্য শুনুন
+            </button>
+          </div>
+
+          <textarea
+            id="wongojiInput"
+            rows="2"
+            class="w-full p-3 rounded-2xl border border-slate-300 focus:border-[#0046FF] focus:outline-none text-sm kr-font"
+            placeholder="এখানে কোরিয়ান বাক্য লিখুন..."
+          >한국어 공부는 매일 조금씩 하는 것이 중요합니다.</textarea>
+
+          <div id="wongojiGridRender" class="wongoji-grid rounded-lg overflow-hidden"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: BLANK SAMPLE VISA & IMMIGRATION FORM GUIDES ==================== -->
+      <section id="tab-forms" class="tab-panel hidden space-y-4">
+        <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3">
+          <h3 class="text-base sm:text-lg font-black text-slate-900">
+            📄 খালি নমুনা ভিসা ও ইমিগ্রেশন ফর্ম গাইড (বাংলা নির্দেশনা)
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600">
+            এখানে কোনো ব্যক্তিগত তথ্য সংরক্ষিত বা প্রদর্শিত হয় না—শুধুমাত্র ফর্মের খালি নমুনা কাঠামো ও প্রতিটি ঘর পূরণের বাংলা নির্দেশনা দেওয়া হয়েছে।
+          </p>
+
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1">
+            <button type="button" data-form="e74" class="form-selector-btn px-3.5 py-2 rounded-xl bg-[#0046FF] text-white text-xs font-extrabold whitespace-nowrap">
+              E-7-4 দক্ষ কর্মী আবেদন নমুনা
+            </button>
+            <button type="button" data-form="rec" class="form-selector-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold whitespace-nowrap hover:bg-slate-200">
+              추천서 (সুপারিশপত্র) খালি নমুনা
+            </button>
+            <button type="button" data-form="ext" class="form-selector-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold whitespace-nowrap hover:bg-slate-200">
+              체류기간 연장 (মেয়াদ বৃদ্ধি) নমুনা
+            </button>
+          </div>
+        </div>
+
+        <div id="formGuideCard" class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-xs space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Sticky Mobile Tab Bar -->
+    <footer class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-xs border-t border-slate-200">
+      <div class="max-w-5xl mx-auto grid grid-cols-5 gap-1 px-1.5 py-1.5 text-center">
+        <button type="button" data-tab="reader" class="bottom-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center text-[10px] sm:text-xs font-extrabold text-[#0046FF] bg-blue-50">
+          <span>📘</span>
+          <span>অধ্যায়</span>
+        </button>
+        <button type="button" data-tab="translator" class="bottom-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center text-[10px] sm:text-xs font-bold text-slate-600 hover:bg-slate-100">
+          <span>🌐</span>
+          <span>অনুবাদ/AI</span>
+        </button>
+        <button type="button" data-tab="scanner" class="bottom-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center text-[10px] sm:text-xs font-bold text-slate-600 hover:bg-slate-100">
+          <span>📷</span>
+          <span>স্ক্যান</span>
+        </button>
+        <button type="button" data-tab="practice" class="bottom-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center text-[10px] sm:text-xs font-bold text-slate-600 hover:bg-slate-100">
+          <span>✍️</span>
+          <span>원고지</span>
+        </button>
+        <button type="button" data-tab="forms" class="bottom-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center text-[10px] sm:text-xs font-bold text-slate-600 hover:bg-slate-100">
+          <span>📄</span>
+          <span>ফর্ম</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== INLINE MESSAGE TOAST ==================== -->
+  <div id="toastBanner" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[10001] px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-xl border border-slate-700 max-w-sm w-[92%] text-center"></div>
+
+  <script>
+    // ==================== VERSION, BRAND ICON & PWA MANIFEST ====================
+    const APP_VERSION = 'v22';
+    const STORAGE_PREFIX = 'ks_v22_';
+
+    /**
+     * Builds the royal-blue rounded white card icon featuring the 3D metallic SM monogram,
+     * vertical center divider, bold dark navy SABBIR text, and KOREAN LANGUAGE subtitle.
+     */
+    function buildSmBrandSvg(size = 512) {
+      return `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="${size}" height="${size}">
+  <defs>
+    <linearGradient id="smBgGrad" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#1A5BFF"/>
+      <stop offset="55%" stop-color="#0046FF"/>
+      <stop offset="100%" stop-color="#002CA8"/>
+    </linearGradient>
+    <linearGradient id="smCardGrad" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EFF4FB"/>
+    </linearGradient>
+    <filter id="smCardShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#001659" flood-opacity="0.28"/>
+    </filter>
+    <linearGradient id="smMetalLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#87CEFF"/>
+      <stop offset="48%" stop-color="#2779D0"/>
+      <stop offset="100%" stop-color="#0B356B"/>
+    </linearGradient>
+    <linearGradient id="smMetalDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1A5BB0"/>
+      <stop offset="55%" stop-color="#0B2954"/>
+      <stop offset="100%" stop-color="#041229"/>
+    </linearGradient>
+    <linearGradient id="smMetalHi" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C2E7FF"/>
+      <stop offset="50%" stop-color="#489EEF"/>
+      <stop offset="100%" stop-color="#11427D"/>
+    </linearGradient>
+    <linearGradient id="smDividerGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#94A3B8" stop-opacity="0.1"/>
+      <stop offset="30%" stop-color="#64748B" stop-opacity="0.72"/>
+      <stop offset="70%" stop-color="#64748B" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#smBgGrad)"/>
+  <rect x="64" y="132" width="384" height="248" rx="46" fill="url(#smCardGrad)" filter="url(#smCardShadow)"/>
+  <rect x="255" y="152" width="2" height="150" fill="url(#smDividerGrad)"/>
+
+  <g transform="translate(0, 6)">
+    <path d="M214 184 C208 166, 184 158, 160 162 C134 166, 122 184, 126 202 C130 219, 149 227, 174 233 C196 238, 206 245, 206 256 C206 268, 192 276, 170 276 C148 276, 134 266, 128 252 L114 265 C123 284, 146 294, 173 294 C205 294, 226 277, 226 254 C226 232, 207 222, 180 216 C158 211, 146 205, 146 195 C146 185, 156 179, 171 179 C186 179, 196 185, 201 195 Z" fill="url(#smMetalDark)"/>
+    <path d="M216 179 C209 162, 185 154, 161 158 C135 162, 124 180, 128 197 C132 214, 151 222, 176 228 C198 233, 208 240, 208 251 C208 263, 194 271, 172 271 C150 271, 136 261, 130 247 L117 259 C126 278, 148 288, 175 288 C207 288, 227 272, 227 249 C227 227, 208 217, 181 211 C159 206, 148 200, 148 190 C148 181, 158 175, 173 175 C188 175, 198 180, 203 190 Z" fill="url(#smMetalHi)"/>
+    <path d="M210 286 L232 162 L256 162 L286 226 L316 162 L340 162 L362 286 L341 286 L325 198 L292 264 L280 264 L247 198 L231 286 Z" fill="url(#smMetalDark)"/>
+    <path d="M213 282 L234 159 L255 159 L286 221 L317 159 L338 159 L359 282 L343 282 L327 192 L292 258 L280 258 L245 192 L229 282 Z" fill="url(#smMetalLight)"/>
+    <polygon points="280,220 286,232 292,220 286,282" fill="#E6F4FF" opacity="0.72"/>
+  </g>
+
+  <text x="256" y="332" text-anchor="middle" font-family="'Segoe UI', 'Arial Black', sans-serif" font-size="45" font-weight="900" letter-spacing="2.5" fill="#0B1F3A">SABBIR</text>
+  <text x="256" y="358" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="16.5" font-weight="700" letter-spacing="2.1" fill="#16325B">KOREAN LANGUAGE</text>
+</svg>`.trim();
+    }
+
+    function applyBrandIcons() {
+      try {
+        const svgStr = buildSmBrandSvg(512);
+        const svgUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+        document.getElementById('dynamicSvgIconLink').href = svgUri;
+        document.getElementById('dynamicAppleTouchIcon').href = svgUri;
+
+        const manifestObj = {
+          name: 'KOREAN LANGUAGE',
+          short_name: 'KOREAN LANGUAGE',
+          start_url: './',
+          display: 'standalone',
+          background_color: '#0046FF',
+          theme_color: '#0046FF',
+          icons: [
+            {
+              src: svgUri,
+              sizes: '512x512',
+              type: 'image/svg+xml',
+              purpose: 'any maskable'
+            }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
+        document.getElementById('dynamicManifestLink').href = URL.createObjectURL(manifestBlob);
+
+        document.getElementById('headerSmIconBox').innerHTML = svgStr;
+        document.getElementById('lockSmBadge').innerHTML = svgStr;
+      } catch (err) {
+        console.error('Icon setup error:', err);
+      }
+    }
+
+    function showToast(msg, duration = 2600) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, duration);
+    }
+
+    // ==================== KOREAN TTS AUDIO ENGINE ====================
+    function speakKorean(text, rate = 0.94) {
+      try {
+        if (!text || !text.trim()) {
+          showToast('শোনার জন্য কোরিয়ান লেখা পাওয়া যায়নি।');
+          return;
+        }
+        if (!('speechSynthesis' in window)) {
+          showToast('এই ব্রাউজারে অডিও সিন্থেসিস সাপোর্ট নেই।');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text.trim());
+        utter.lang = 'ko-KR';
+        utter.rate = rate;
+        const voices = window.speechSynthesis.getVoices();
+        const koVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('ko'));
+        if (koVoice) utter.voice = koVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        showToast('অডিও চালাতে সমস্যা হয়েছে।');
+      }
+    }
+
+    function stopKoreanSpeech() {
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {}
+    }
+
+    // ==================== SYNTHESIZED WATER DROP / SPLASH UNLOCK SOUND ====================
+    function playWaterSplashSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        // Droplet pitch sweep (water drop into water)
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(340, now);
+        osc.frequency.exponentialRampToValueAtTime(920, now + 0.09);
+        osc.frequency.exponentialRampToValueAtTime(520, now + 0.24);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.22, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.3);
+
+        // Soft filtered splash noise burst
+        const bufferSize = Math.floor(ctx.sampleRate * 0.22);
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.45));
+        }
+
+        const noise = ctx.createBufferSource();
+        noise.buffer = noiseBuffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1400, now + 0.05);
+        filter.Q.setValueAtTime(2.2, now + 0.05);
+
+        const nGain = ctx.createGain();
+        nGain.gain.setValueAtTime(0.001, now + 0.05);
+        nGain.gain.linearRampToValueAtTime(0.14, now + 0.08);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
+
+        noise.connect(filter);
+        filter.connect(nGain);
+        nGain.connect(ctx.destination);
+        noise.start(now + 0.05);
+
+        setTimeout(() => {
+          ctx.close().catch(() => {});
+        }, 450);
+      } catch (err) {
+        // Ignore audio autoplay blocks if any
+      }
+    }
+
+    // ==================== OWNER-ONLY ROYAL BLUE LOCK SYSTEM ====================
+    const KEYS = {
+      patternHash: STORAGE_PREFIX + 'owner_pattern_hash',
+      pinHash: STORAGE_PREFIX + 'owner_pin_hash',
+      bioCred: STORAGE_PREFIX + 'owner_bio_cred',
+      hidePattern: STORAGE_PREFIX + 'hide_pattern',
+      lockout: STORAGE_PREFIX + 'lockout_state',
+      geminiKey: STORAGE_PREFIX + 'gemini_key'
+    };
+
+    let currentLockMode = 'pattern'; // 'pattern' | 'pin' | 'fingerprint' | 'face'
+    let activePatternSeq = [];
+    let isDrawingPattern = false;
+    let enteredPinDigits = [];
+    let shuffledPinOrder = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+    let lockoutInterval = null;
+
+    async function hashCredential(plainStr) {
+      const salt = 'SABBIR_KOREAN_OWNER_LOCK_V22::';
+      const bytes = new TextEncoder().encode(salt + plainStr);
+      const digest = await crypto.subtle.digest('SHA-256', bytes);
+      return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function getLockoutState() {
+      try {
+        return JSON.parse(localStorage.getItem(KEYS.lockout) || '{"fails":0,"until":0}');
+      } catch (e) {
+        return { fails: 0, until: 0 };
+      }
+    }
+
+    function setLockoutState(st) {
+      localStorage.setItem(KEYS.lockout, JSON.stringify(st));
+    }
+
+    function isLockedOutNow() {
+      const st = getLockoutState();
+      return st.until && Date.now() < st.until;
+    }
+
+    function recordFailedAttempt() {
+      const st = getLockoutState();
+      st.fails = (st.fails || 0) + 1;
+      if (st.fails >= 3) {
+        st.until = Date.now() + 30000; // 30s lockout after 3 wrong tries
+        st.fails = 0;
+      }
+      setLockoutState(st);
+      updateLockStatusBanner();
+    }
+
+    function clearFailedAttempts() {
+      setLockoutState({ fails: 0, until: 0 });
+    }
+
+    function updateLockStatusBanner() {
+      const box = document.getElementById('lockStatusBox');
+      const txt = document.getElementById('lockStatusText');
+      const hasPattern = !!localStorage.getItem(KEYS.patternHash);
+      const hasPin = !!localStorage.getItem(KEYS.pinHash);
+
+      if (isLockedOutNow()) {
+        const remSec = Math.ceil((getLockoutState().until - Date.now()) / 1000);
+        box.className = 'mt-4 rounded-2xl bg-rose-500/30 border border-rose-200 px-3.5 py-2.5 text-xs sm:text-sm text-white font-bold';
+        txt.textContent = `পরপর ৩ বার ভুল চেষ্টা করা হয়েছে। ${remSec} সেকেন্ড পর আবার চেষ্টা করুন।`;
+        return;
+      }
+
+      if (!hasPattern || !hasPin) {
+        box.className = 'mt-4 rounded-2xl bg-amber-400/20 border border-amber-300 px-3.5 py-2.5 text-xs sm:text-sm text-amber-100 font-semibold';
+        txt.textContent = 'প্রথমবার ব্যবহারের আগে নিজের গোপন Pattern (৪+ ডট) ও ৪-সংখ্যার PIN সেট করুন।';
+        return;
+      }
+
+      box.className = 'mt-4 rounded-2xl bg-white/12 border border-white/25 px-3.5 py-2.5 text-xs sm:text-sm text-blue-50';
+      const methodLabel =
+        currentLockMode === 'pattern'
+          ? '৩×৩ প্যাটার্ন এঁকে আনলক করুন'
+          : currentLockMode === 'pin'
+          ? 'শাফলড ০–৯ কিপ্যাড থেকে গোপন PIN দিন'
+          : currentLockMode === 'fingerprint'
+          ? 'ফোনের আসল Fingerprint দিয়ে যাচাই করুন'
+          : 'ফোনের আসল Face Login দিয়ে যাচাই করুন';
+      txt.textContent = `নিরাপদ লক সক্রিয় • ${methodLabel}`;
+    }
+
+    function triggerUnlockSuccess() {
+      clearFailedAttempts();
+      playWaterSplashSound();
+      const lockEl = document.getElementById('lockScreen');
+      lockEl.classList.add('unlocking');
+      setTimeout(() => {
+        lockEl.style.display = 'none';
+        showToast('Welcome • SABBIR | KOREAN LANGUAGE');
+      }, 340);
+    }
+
+    function openLockScreen() {
+      const lockEl = document.getElementById('lockScreen');
+      lockEl.style.display = 'flex';
+      lockEl.classList.remove('unlocking');
+      activePatternSeq = [];
+      enteredPinDigits = [];
+      shufflePinKeypad();
+      renderPatternVisuals();
+      renderPinDots();
+      switchLockModeUI(currentLockMode);
+      updateLockStatusBanner();
+    }
+
+    function shufflePinKeypad() {
+      const nums = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+      for (let i = nums.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [nums[i], nums[j]] = [nums[j], nums[i]];
+      }
+      shuffledPinOrder = nums;
+      const grid = document.getElementById('shuffledPinKeypad');
+      grid.innerHTML = '';
+
+      nums.forEach((digit) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'h-12 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 border border-white/30 text-white font-black text-lg transition';
+        btn.textContent = String(digit);
+        btn.addEventListener('click', () => {
+          if (isLockedOutNow()) {
+            updateLockStatusBanner();
+            return;
+          }
+          if (!localStorage.getItem(KEYS.pinHash)) {
+            openOwnerSetupModal();
+            return;
+          }
+          if (enteredPinDigits.length < 4) {
+            enteredPinDigits.push(String(digit));
+            renderPinDots();
+            if (enteredPinDigits.length === 4) {
+              verifyEnteredPin();
+            }
+          }
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderPinDots() {
+      const dots = document.querySelectorAll('#pinDotsRow span');
+      dots.forEach((dot, idx) => {
+        if (idx < enteredPinDigits.length) {
+          dot.classList.remove('bg-transparent');
+          dot.classList.add('bg-amber-300', 'border-amber-300', 'scale-110');
+        } else {
+          dot.classList.add('bg-transparent');
+          dot.classList.remove('bg-amber-300', 'border-amber-300', 'scale-110');
+        }
+      });
+    }
+
+    async function verifyEnteredPin() {
+      const savedPinHash = localStorage.getItem(KEYS.pinHash);
+      if (!savedPinHash) {
+        openOwnerSetupModal();
+        return;
+      }
+      const attemptHash = await hashCredential(enteredPinDigits.join(''));
+      if (attemptHash === savedPinHash) {
+        enteredPinDigits = [];
+        renderPinDots();
+        triggerUnlockSuccess();
+      } else {
+        enteredPinDigits = [];
+        renderPinDots();
+        recordFailedAttempt();
+        const pad = document.getElementById('shuffledPinKeypad');
+        pad.classList.add('shake-x');
+        setTimeout(() => pad.classList.remove('shake-x'), 380);
+        showToast('ভুল PIN! আবার চেষ্টা করুন।');
+      }
+    }
+
+    function buildPatternGrid() {
+      const board = document.getElementById('patternBoard');
+      const existingDots = board.querySelectorAll('.pattern-dot-hit');
+      existingDots.forEach((d) => d.remove());
+
+      for (let idx = 0; idx < 9; idx++) {
+        const hit = document.createElement('div');
+        hit.className = 'pattern-dot-hit';
+        hit.dataset.dot = String(idx);
+        const core = document.createElement('span');
+        core.className = 'pattern-dot-core';
+        hit.appendChild(core);
+        board.appendChild(hit);
+      }
+
+      const getDotFromPoint = (clientX, clientY) => {
+        const dots = board.querySelectorAll('.pattern-dot-hit');
+        for (const d of dots) {
+          const rect = d.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const dist = Math.hypot(clientX - cx, clientY - cy);
+          if (dist <= rect.width * 0.56) {
+            return Number(d.dataset.dot);
+          }
+        }
+        return null;
+      };
+
+      const startDrag = (clientX, clientY) => {
+        if (isLockedOutNow()) {
+          updateLockStatusBanner();
+          return;
+        }
+        if (!localStorage.getItem(KEYS.patternHash)) {
+          openOwnerSetupModal();
+          return;
+        }
+        isDrawingPattern = true;
+        activePatternSeq = [];
+        const d = getDotFromPoint(clientX, clientY);
+        if (d !== null) activePatternSeq.push(d);
+        renderPatternVisuals();
+      };
+
+      const moveDrag = (clientX, clientY) => {
+        if (!isDrawingPattern) return;
+        const d = getDotFromPoint(clientX, clientY);
+        if (d !== null && !activePatternSeq.includes(d)) {
+          activePatternSeq.push(d);
+          renderPatternVisuals();
+        }
+      };
+
+      const endDrag = async () => {
+        if (!isDrawingPattern) return;
+        isDrawingPattern = false;
+        const seq = [...activePatternSeq];
+        activePatternSeq = [];
+        renderPatternVisuals();
+
+        if (seq.length < 4) {
+          showToast('কমপক্ষে ৪টি ডট যুক্ত করে প্যাটার্ন আঁকুন।');
+          return;
+        }
+
+        const savedHash = localStorage.getItem(KEYS.patternHash);
+        const attemptHash = await hashCredential(seq.join('-'));
+        if (attemptHash === savedHash) {
+          triggerUnlockSuccess();
+        } else {
+          recordFailedAttempt();
+          board.classList.add('shake-x');
+          setTimeout(() => board.classList.remove('shake-x'), 380);
+          showToast('ভুল প্যাটার্ন! শুধুমাত্র মালিকের প্যাটার্নেই আনলক হবে।');
+        }
+      };
+
+      board.addEventListener('mousedown', (e) => startDrag(e.clientX, e.clientY));
+      window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+      window.addEventListener('mouseup', endDrag);
+
+      board.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 0) {
+          startDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+      board.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+          moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+      board.addEventListener('touchend', endDrag);
+    }
+
+    function renderPatternVisuals() {
+      const hidePat = localStorage.getItem(KEYS.hidePattern) === '1';
+      const lockEl = document.getElementById('lockScreen');
+      const toggleBtn = document.getElementById('hidePatternsToggleBtn');
+      if (hidePat) {
+        lockEl.classList.add('hide-patterns');
+        toggleBtn.classList.add('on');
+        toggleBtn.setAttribute('aria-checked', 'true');
+      } else {
+        lockEl.classList.remove('hide-patterns');
+        toggleBtn.classList.remove('on');
+        toggleBtn.setAttribute('aria-checked', 'false');
+      }
+
+      const dots = document.querySelectorAll('#patternBoard .pattern-dot-hit');
+      dots.forEach((d) => {
+        const idx = Number(d.dataset.dot);
+        if (!hidePat && activePatternSeq.includes(idx)) {
+          d.classList.add('active');
+        } else {
+          d.classList.remove('active');
+        }
+      });
+
+      const poly = document.getElementById('patternPolyline');
+      if (hidePat || activePatternSeq.length < 2) {
+        poly.setAttribute('points', '');
+        return;
+      }
+
+      // Map 0..8 to 300x300 svg coordinates (cols 50,150,250; rows 50,150,250)
+      const coords = activePatternSeq.map((dotIdx) => {
+        const col = dotIdx % 3;
+        const row = Math.floor(dotIdx / 3);
+        const x = 50 + col * 100;
+        const y = 50 + row * 100;
+        return `${x},${y}`;
+      });
+      poly.setAttribute('points', coords.join(' '));
+    }
+
+    function switchLockModeUI(mode) {
+      currentLockMode = mode;
+      const patBox = document.getElementById('patternLockContainer');
+      const pinBox = document.getElementById('pinLockContainer');
+      const bioBox = document.getElementById('bioLockContainer');
+
+      patBox.classList.add('hidden');
+      patBox.classList.remove('flex');
+      pinBox.classList.add('hidden');
+      pinBox.classList.remove('flex');
+      bioBox.classList.add('hidden');
+      bioBox.classList.remove('flex');
+
+      if (mode === 'pattern') {
+        patBox.classList.remove('hidden');
+        patBox.classList.add('flex');
+      } else if (mode === 'pin') {
+        pinBox.classList.remove('hidden');
+        pinBox.classList.add('flex');
+        shufflePinKeypad();
+      } else if (mode === 'fingerprint' || mode === 'face') {
+        bioBox.classList.remove('hidden');
+        bioBox.classList.add('flex');
+        document.getElementById('bioModeIcon').textContent = mode === 'fingerprint' ? '👆' : '🙂';
+        document.getElementById('bioModeTitle').textContent = mode === 'fingerprint' ? 'Fingerprint Login' : 'Face Login';
+        document.getElementById('bioModeDesc').textContent =
+          mode === 'fingerprint'
+            ? 'আপনার ফোনের আসল ফিঙ্গারপ্রিন্ট (WebAuthn) দিয়ে আনলক হবে।'
+            : 'আপনার ফোনের আসল ফেস অথেনটিকেশন (WebAuthn) দিয়ে আনলক হবে।';
+      }
+      updateLockStatusBanner();
+    }
+
+    // Real WebAuthn Biometric Enrollment & Verification (no bypass)
+    async function enrollRealBiometric() {
+      try {
+        if (!window.PublicKeyCredential || !navigator.credentials) {
+          showToast('এই ব্রাউজার বা ডিভাইসে WebAuthn বায়োমেট্রিক সাপোর্ট নেই।');
+          return;
+        }
+        const challenge = crypto.getRandomValues(new Uint8Array(32));
+        const userId = crypto.getRandomValues(new Uint8Array(16));
+        const cred = await navigator.credentials.create({
+          publicKey: {
+            challenge,
+            rp: { name: 'KOREAN LANGUAGE' },
+            user: {
+              id: userId,
+              name: 'owner@korean-language.local',
+              displayName: 'App Owner'
+            },
+            pubKeyCredParams: [{ alg: -7, type: 'public-key' }, { alg: -257, type: 'public-key' }],
+            authenticatorSelection: {
+              authenticatorAttachment: 'platform',
+              userVerification: 'required'
+            },
+            timeout: 60000
+          }
+        });
+        if (!cred || !cred.rawId) {
+          showToast('বায়োমেট্রিক রেজিস্ট্রেশন সম্পন্ন হয়নি।');
+          return;
+        }
+        const rawBytes = new Uint8Array(cred.rawId);
+        const b64 = btoa(String.fromCharCode(...rawBytes));
+        localStorage.setItem(KEYS.bioCred, b64);
+        showToast('আসল ডিভাইস বায়োমেট্রিক সফলভাবে সেট হয়েছে!');
+      } catch (err) {
+        showToast('বায়োমেট্রিক সেট করা যায়নি বা বাতিল করা হয়েছে।');
+      }
+    }
+
+    async function verifyRealBiometric() {
+      if (isLockedOutNow()) {
+        updateLockStatusBanner();
+        return;
+      }
+      try {
+        const storedB64 = localStorage.getItem(KEYS.bioCred);
+        if (!storedB64) {
+          showToast('আগে "নতুন বায়োমেট্রিক সেট করুন" চাপুন।');
+          return;
+        }
+        if (!window.PublicKeyCredential || !navigator.credentials) {
+          showToast('WebAuthn বায়োমেট্রিক সাপোর্ট পাওয়া যায়নি।');
+          return;
+        }
+        const binStr = atob(storedB64);
+        const credId = new Uint8Array(binStr.length);
+        for (let i = 0; i < binStr.length; i++) credId[i] = binStr.charCodeAt(i);
+
+        const challenge = crypto.getRandomValues(new Uint8Array(32));
+        const assertion = await navigator.credentials.get({
+          publicKey: {
+            challenge,
+            allowCredentials: [{ id: credId, type: 'public-key' }],
+            userVerification: 'required',
+            timeout: 60000
+          }
+        });
+
+        if (assertion && assertion.id) {
+          triggerUnlockSuccess();
+        } else {
+          recordFailedAttempt();
+          showToast('বায়োমেট্রিক যাচাই সফল হয়নি।');
+        }
+      } catch (err) {
+        recordFailedAttempt();
+        showToast('বায়োমেট্রিক যাচাই বাতিল বা ব্যর্থ হয়েছে।');
+      }
+    }
+
+    // Security Modal for First-Time Owner Setup, Change Pattern/PIN, and Login Method Picker
+    function openSecurityModal(title, htmlContent) {
+      document.getElementById('securityModalTitle').textContent = title;
+      document.getElementById('securityModalBody').innerHTML = htmlContent;
+      document.getElementById('securityModal').classList.remove('hidden');
+    }
+
+    function closeSecurityModal() {
+      document.getElementById('securityModal').classList.add('hidden');
+    }
+
+    function openOwnerSetupModal() {
+      const hasExisting = !!localStorage.getItem(KEYS.patternHash) && !!localStorage.getItem(KEYS.pinHash);
+      openSecurityModal(
+        hasExisting ? 'প্যাটার্ন ও PIN পরিবর্তন' : 'মালিকের গোপন Pattern ও PIN সেট করুন',
+        `
+        <p class="text-xs text-slate-600">
+          আপনি ছাড়া অন্য কেউ যাতে খুলতে না পারে, সেজন্য নিজের গোপন Pattern (যেমন: 0-1-4-7-8) এবং ৪-সংখ্যার PIN দিন। কোনো নমুনা বা শর্টকাট পাসওয়ার্ড নেই।
+        </p>
+        ${hasExisting ? `
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">বর্তমান PIN (যাচাইয়ের জন্য)</label>
+          <input id="verifyCurrentPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="বর্তমান ৪-সংখ্যার PIN" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+        </div>` : ''}
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">নতুন গোপন Pattern (ডট নম্বর '-' দিয়ে, অন্তত ৪টি ডট, 0–8)</label>
+          <input id="newPatternSeqInput" type="text" placeholder="যেমন: 0-4-8-7-6" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">নতুন ৪-সংখ্যার PIN</label>
+          <input id="newPinCodeInput" type="password" inputmode="numeric" maxlength="4" placeholder="৪ ডিজিটের সংখ্যা" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <button type="button" id="saveOwnerCredsBtn" class="w-full py-3 rounded-2xl bg-[#0046FF] hover:bg-blue-700 text-white font-extrabold text-sm">
+          সংরক্ষণ করুন
+        </button>
+        `
+      );
+
+      document.getElementById('saveOwnerCredsBtn').addEventListener('click', async () => {
+        try {
+          if (hasExisting) {
+            const curPin = (document.getElementById('verifyCurrentPinInput').value || '').trim();
+            const curHash = await hashCredential(curPin);
+            if (curHash !== localStorage.getItem(KEYS.pinHash)) {
+              showToast('বর্তমান PIN সঠিক নয়! পরিবর্তন করা যাবে না।');
+              return;
+            }
+          }
+
+          const patRaw = (document.getElementById('newPatternSeqInput').value || '').trim();
+          const pinRaw = (document.getElementById('newPinCodeInput').value || '').trim();
+
+          const parts = patRaw.split(/[-,\s]+/).map((x) => x.trim()).filter(Boolean);
+          const validNums = parts.map((n) => Number(n)).filter((n) => Number.isInteger(n) && n >= 0 && n <= 8);
+          const uniqueNums = [...new Set(validNums)];
+
+          if (uniqueNums.length < 4 || uniqueNums.length !== validNums.length) {
+            showToast('0 থেকে 8-এর মধ্যে আলাদা অন্তত ৪টি ডট দিন (যেমন: 0-1-4-7-8)।');
+            return;
+          }
+          if (!/^\d{4}$/.test(pinRaw)) {
+            showToast('PIN অবশ্যই ঠিক ৪ সংখ্যার হতে হবে।');
+            return;
+          }
+
+          localStorage.setItem(KEYS.patternHash, await hashCredential(uniqueNums.join('-')));
+          localStorage.setItem(KEYS.pinHash, await hashCredential(pinRaw));
+          clearFailedAttempts();
+          closeSecurityModal();
+          updateLockStatusBanner();
+          showToast('আপনার গোপন Pattern ও PIN সংরক্ষিত হয়েছে!');
+        } catch (err) {
+          showToast('সংরক্ষণ করতে সমস্যা হয়েছে।');
+        }
+      });
+    }
+
+    function openLoginMethodPickerModal() {
+      openSecurityModal(
+        'লগইন মেথড নির্বাচন করুন',
+        `
+        <div class="space-y-2.5">
+          <button type="button" data-pick-method="pattern" class="w-full p-3.5 rounded-2xl border border-slate-200 hover:border-[#0046FF] hover:bg-blue-50 text-left flex items-center justify-between font-bold">
+            <span>🧩 ৩×৩ Pattern Lock</span>
+            <span class="text-xs text-[#0046FF]">প্যাটার্ন</span>
+          </button>
+          <button type="button" data-pick-method="pin" class="w-full p-3.5 rounded-2xl border border-slate-200 hover:border-[#0046FF] hover:bg-blue-50 text-left flex items-center justify-between font-bold">
+            <span>🔢 শাফলড ০–৯ PIN</span>
+            <span class="text-xs text-[#0046FF]">৪-ডিজিট PIN</span>
+          </button>
+          <button type="button" data-pick-method="fingerprint" class="w-full p-3.5 rounded-2xl border border-slate-200 hover:border-[#0046FF] hover:bg-blue-50 text-left flex items-center justify-between font-bold">
+            <span>👆 আসল Fingerprint (WebAuthn)</span>
+            <span class="text-xs text-[#0046FF]">বায়োমেট্রিক</span>
+          </button>
+          <button type="button" data-pick-method="face" class="w-full p-3.5 rounded-2xl border border-slate-200 hover:border-[#0046FF] hover:bg-blue-50 text-left flex items-center justify-between font-bold">
+            <span>🙂 আসল Face Login (WebAuthn)</span>
+            <span class="text-xs text-[#0046FF]">বায়োমেট্রিক</span>
+          </button>
+        </div>
+        `
+      );
+
+      document.querySelectorAll('[data-pick-method]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const picked = btn.dataset.pickMethod;
+          closeSecurityModal();
+          switchLockModeUI(picked);
+        });
+      });
+    }
+
+    // ==================== 16 KIIP LEVEL 4 CHAPTERS & PART STUDY DATA ====================
+    const KIIP_CHAPTERS = [
+      {
+        num: 1,
+        part: 'Part 1: দৈনন্দিন জীবন ও পরিচয়',
+        krTitle: '자기소개와 한국 생활',
+        bnTitle: 'আত্মপরিচয় ও কোরিয়ান জীবনযাত্রা',
+        summary: 'নিজের পরিচয় দেওয়া, সম্মানসূচক ভাষা (존댓말) ব্যবহার এবং কোরিয়ার প্রাত্যহিক অভ্যাস সম্পর্কে জানা।',
+        vocabulary: [
+          { kr: '자기소개', bn: 'আত্মপরিচয়', pron: 'জাগি-সোগে' },
+          { kr: '생활 습관', bn: 'জীবনযাত্রার অভ্যাস', pron: 'সেংহ্বাল সুপগ্বান' },
+          { kr: '예의', bn: 'শিষ্টাচার / ভদ্রতা', pron: 'ইয়ে-উই' }
+        ],
+        sentences: [
+          { kr: '저는 한국에 온 지 2년 된 사비르라고 합니다.', bn: 'আমি কোরিয়ায় আসা ২ বছর পূর্ণ হওয়া সাব্বির বলছি।' },
+          { kr: '한국에서는 어른께 두 손으로 물건을 건네는 것이 예의입니다.', bn: 'কোরিয়ায় বয়োজ্যেষ্ঠদের দুই হাত দিয়ে জিনিস দেওয়া শিষ্টাচার।' }
+        ]
+      },
+      {
+        num: 2,
+        part: 'Part 1: দৈনন্দিন জীবন ও পরিচয়',
+        krTitle: '주거와 이사',
+        bnTitle: 'বাসস্থান ও বাসা পরিবর্তন',
+        summary: '월세, 전세, 보증금, 관리비 এবং 이사 후 전입신고(주소 변경) সংক্রান্ত শব্দ ও বাক্য।',
+        vocabulary: [
+          { kr: '보증금', bn: 'জামানত / সিকিউরিটি ডিপোজিট', pron: 'বোজুংগুম' },
+          { kr: '관리비', bn: 'রক্ষণাবেক্ষণ খরচ', pron: 'গ্বাললিবি' },
+          { kr: '전입신고', bn: 'নতুন ঠিকানা নিবন্ধন', pron: 'জনিপ-শিনগো' }
+        ],
+        sentences: [
+          { kr: '이사한 날로부터 14일 이내에 전입신고를 해야 합니다.', bn: 'বাসা বদলানোর দিন থেকে ১৪ দিনের মধ্যে ঠিকানা নিবন্ধন করতে হবে।' },
+          { kr: '매달 월세와 관리비를 제때 내는 것이 좋습니다.', bn: 'প্রতি মাসে ঘরভাড়া ও ব্যবস্থাপনা ফি সময়মতো দেওয়া ভালো।' }
+        ]
+      },
+      {
+        num: 3,
+        part: 'Part 1: দৈনন্দিন জীবন ও পরিচয়',
+        krTitle: '대중교통 이용',
+        bnTitle: 'গণপরিবহন ব্যবহার',
+        summary: '지하철, 버스 환승 제도, 교통카드 충전 및 탑승 예절।',
+        vocabulary: [
+          { kr: '환승', bn: 'ট্রান্সফার / যানবাহন বদল', pron: 'হ্বানসুং' },
+          { kr: '정류장', bn: 'বাস স্টপ', pron: 'জংনিয়ুজং' },
+          { kr: '교통카드', bn: 'যাতায়াত কার্ড', pron: 'গ্যোথং-খাদু' }
+        ],
+        sentences: [
+          { kr: '하차할 때 교통카드를 태그해야 환승 할인을 받습니다.', bn: 'নামার সময় কার্ড ট্যাগ করলে ট্রান্সফার ছাড় পাওয়া যায়।' },
+          { kr: '지하철 안에서는 큰 소리로 통화하지 않습니다.', bn: 'মেট্রোর ভেতরে উচ্চস্বরে ফোনে কথা বলা হয় না।' }
+        ]
+      },
+      {
+        num: 4,
+        part: 'Part 1: দৈনন্দিন জীবন ও পরিচয়',
+        krTitle: '음식 문화와 식사 예절',
+        bnTitle: 'খাবার সংস্কৃতি ও খাওয়ার নিয়ম',
+        summary: '한식의 특징, 반찬 문화, 식사 전후 인사 및 식당 이용 표현।',
+        vocabulary: [
+          { kr: '반찬', bn: 'সাইড ডিশ / তরকারি', pron: 'বানচান' },
+          { kr: '식사 예절', bn: 'খাওয়ার শিষ্টাচার', pron: 'শিকসা ইয়েজল' },
+          { kr: '잘 먹겠습니다', bn: 'আমি তৃপ্তি করে খাব', pron: 'জাল মকগেসসুমনিদা' }
+        ],
+        sentences: [
+          { kr: '한국 식당에서는 물과 기본 반찬이 셀프인 곳도 많습니다.', bn: 'কোরিয়ান রেস্তোরাঁয় পানি ও সাধারণ 반찬 সেলফ-সার্ভিসও অনেক জায়গায় থাকে।' },
+          { kr: '식사를 마친 후에는 잘 먹었습니다라고 인사합니다.', bn: 'খাওয়া শেষে ধন্যবাদ জানিয়ে বিদায়ী সম্ভাষণ করা হয়।' }
+        ]
+      },
+      {
+        num: 5,
+        part: 'Part 2: সমাজ ও প্রতিষ্ঠান',
+        krTitle: '은행과 금융 생활',
+        bnTitle: 'ব্যাংক ও আর্থিক লেনদেন',
+        summary: '계좌 개설, 송금, 환전, 체크카드 및 금융 사기 예방।',
+        vocabulary: [
+          { kr: '계좌 개설', bn: 'ব্যাংক অ্যাকাউন্ট খোলা', pron: 'গেজ্বা গেসল' },
+          { kr: '송금', bn: 'টাকা পাঠানো / ট্রান্সফার', pron: 'সংগুম' },
+          { kr: '금융 사기', bn: 'আর্থিক প্রতারণা', pron: 'গুমনিয়ুং সাগি' }
+        ],
+        sentences: [
+          { kr: '신분증을 지참하면 은행에서 계좌를 만들 수 있습니다.', bn: 'পরিচয়পত্র সাথে থাকলে ব্যাংকে অ্যাকাউন্ট খোলা যায়।' },
+          { kr: '모르는 사람의 송금 요청은 반드시 확인해야 합니다.', bn: 'অপরিচিত কারও টাকা পাঠানোর অনুরোধ অবশ্যই যাচাই করতে হবে।' }
+        ]
+      },
+      {
+        num: 6,
+        part: 'Part 2: সমাজ ও প্রতিষ্ঠান',
+        krTitle: '병원과 건강 관리',
+        bnTitle: 'হাসপাতাল ও স্বাস্থ্য সচেতনতা',
+        summary: '진료 예약, 증상 설명, 건강보험 및 약국 이용।',
+        vocabulary: [
+          { kr: '진료', bn: 'চিকিৎসা / ডাক্তার দেখানো', pron: 'জিননিয়ো' },
+          { kr: '건강보험', bn: 'স্বাস্থ্য বীমা', pron: 'গনগং-বোহম' },
+          { kr: '처방전', bn: 'প্রেসক্রিপশন', pron: 'চবংজন' }
+        ],
+        sentences: [
+          { kr: '목이 아프고 열이 나서 병원에 갔습니다.', bn: 'গলা ব্যথা ও জ্বর থাকায় হাসপাতালে গিয়েছিলাম।' },
+          { kr: '약국에서 처방전을 내고 약을 받았습니다.', bn: 'ফার্মেসিতে প্রেসক্রিপশন জমা দিয়ে ওষুধ নিয়েছি।' }
+        ]
+      },
+      {
+        num: 7,
+        part: 'Part 2: সমাজ ও প্রতিষ্ঠান',
+        krTitle: '공공기관과 민원 서비스',
+        bnTitle: 'সরকারি দপ্তর ও নাগরিক সেবা',
+        summary: '주민센터, 출입국·외국인청, 민원 발급 및 예약 시스템।',
+        vocabulary: [
+          { kr: '민원', bn: 'নাগরিক আবেদন / সেবা অনুরোধ', pron: 'মিনওন' },
+          { kr: '증명서', bn: 'সনদপত্র / সার্টিফিকেট', pron: 'জুংমিয়ংসো' },
+          { kr: '방문 예약', bn: 'সাক্ষাতের অগ্রিম বুকিং', pron: 'বাংমুন ইয়েইয়াক' }
+        ],
+        sentences: [
+          { kr: '출입국관리소 방문 전에 온라인으로 예약하는 것이 편합니다.', bn: 'ইমিগ্রেশন অফিসে যাওয়ার আগে অনলাইনে বুকিং করা সুবিধাজনক।' },
+          { kr: '필요한 서류를 미리 확인하고 준비하세요.', bn: 'প্রয়োজনীয় কাগজপত্র আগে থেকেই দেখে প্রস্তুত রাখুন।' }
+        ]
+      },
+      {
+        num: 8,
+        part: 'Part 2: সমাজ ও প্রতিষ্ঠান',
+        krTitle: '쇼핑과 소비자 권리',
+        bnTitle: 'কেনাকাটা ও ভোক্তা অধিকার',
+        summary: '교환, 환불, 영수증, 소비자 보호 및 온라인 쇼핑 주의사항।',
+        vocabulary: [
+          { kr: '교환 및 환불', bn: 'বদলানো ও টাকা ফেরত', pron: 'গ্যোহ্বান মিচ হ্বানবুল' },
+          { kr: '영수증', bn: 'রসিদ / ক্যাশ মেমো', pron: 'ইয়ংসুজুং' },
+          { kr: '소비자 보호', bn: 'ভোক্তা সুরক্ষা', pron: 'সবিজা বহো' }
+        ],
+        sentences: [
+          { kr: '제품에 하자가 있으면 영수증을 가지고 교환할 수 있습니다.', bn: 'পণ্যে ত্রুটি থাকলে রসিদসহ নিয়ে বদলানো যায়।' },
+          { kr: '구매 전에 환불 규정을 꼼꼼히 읽어 보세요.', bn: 'কেনার আগে রিফান্ড নীতি ভালোভাবে পড়ে নিন।' }
+        ]
+      },
+      {
+        num: 9,
+        part: 'Part 3: 직장 생활과 근로',
+        krTitle: '직장 문화와 호칭',
+        bnTitle: 'কর্মক্ষেত্রের সংস্কৃতি ও সম্বোধন',
+        summary: '직급 호칭, 보고와 소통, 근무 태도 및 동료 관계।',
+        vocabulary: [
+          { kr: '근로계약서', bn: 'কর্মচুক্তিপত্র', pron: 'গুননো-গেইয়াকসো' },
+          { kr: '보고', bn: 'রিপোর্ট / অবহিত করা', pron: 'বোগো' },
+          { kr: '협동심', bn: 'সহযোগিতার মানসিকতা', pron: 'হ্যোপদংশিম' }
+        ],
+        sentences: [
+          { kr: '입사 시 근로계약서의 근로조건을 정확히 확인해야 합니다.', bn: 'চাকরিতে যোগ দেওয়ার সময় চুক্তিপত্রের শর্তগুলো ঠিকমতো দেখতে হবে।' },
+          { kr: '업무 중 문제가 생기면 즉시 상사에게 보고합니다.', bn: 'কাজের মাঝে সমস্যা হলে সাথে সাথে ঊর্ধ্বতনকে জানানো হয়।' }
+        ]
+      },
+      {
+        num: 10,
+        part: 'Part 3: 직장 생활과 근로',
+        krTitle: '산업 안전과 사고 예방',
+        bnTitle: 'শিল্প নিরাপত্তা ও দুর্ঘটনা প্রতিরোধ',
+        summary: '안전 보호구 착용, 위험 표지판 이해, 비상 대처 및 산업재해 예방।',
+        vocabulary: [
+          { kr: '안전 보호구', bn: 'নিরাপত্তা সরঞ্জাম', pron: 'আনজন বহোগু' },
+          { kr: '비상구', bn: 'জরুরি নির্গমন পথ', pron: 'বিসংগু' },
+          { kr: '사고 예방', bn: 'দুর্ঘটনা প্রতিরোধ', pron: 'সাগো ইয়েবাং' }
+        ],
+        sentences: [
+          { kr: '작업장에서는 반드시 안전모와 안전화를 착용해야 합니다.', bn: 'কর্মক্ষেত্রে অবশ্যই সেফটি হেলমেট ও সেফটি জুতা পরতে হবে।' },
+          { kr: '기계를 점검할 때는 전원을 끄고 작업하세요.', bn: 'মেশিন পরীক্ষা করার সময় পাওয়ার বন্ধ করে কাজ করুন।' }
+        ]
+      },
+      {
+        num: 11,
+        part: 'Part 3: 직장 생활과 근로',
+        krTitle: '근로 시간과 휴가 제도',
+        bnTitle: 'কর্মঘণ্টা ও ছুটির নিয়মাবলি',
+        summary: '법정 근로시간, 연장·야간 근로, 연차 유급휴가 및 임금 명세서।',
+        vocabulary: [
+          { kr: '연장 근로', bn: 'অতিরিক্ত সময় কাজ (ওভারটাইম)', pron: 'ইয়নজং গুননো' },
+          { kr: '연차 휴가', bn: 'বার্ষিক ছুটি', pron: 'ইয়নচা হিউগা' },
+          { kr: '임금 명세서', bn: 'বেতন বিবরণী', pron: 'ইমগুম মিয়ংসেসো' }
+        ],
+        sentences: [
+          { kr: '휴가를 쓸 때는 미리 계획서를 내고 승인을 받습니다.', bn: 'ছুটি নেওয়ার সময় আগে থেকে আবেদন দিয়ে অনুমোদন নেওয়া হয়।' },
+          { kr: '매월 급여와 공제 내역을 명세서로 확인합니다.', bn: 'প্রতি মাসের বেতন ও কর্তনের হিসাব বিবরণীতে দেখা হয়।' }
+        ]
+      },
+      {
+        num: 12,
+        part: 'Part 3: 직장 생활과 근로',
+        krTitle: '경력 개발과 자기계발',
+        bnTitle: 'দক্ষতা উন্নয়ন ও আত্মোন্নয়ন',
+        summary: '자격증 취득, 교육 프로그램, 목표 설정 및 미래 준비।',
+        vocabulary: [
+          { kr: '자격증', bn: 'সার্টিফিকেট / যোগ্যতার সনদ', pron: 'জাগ্যকজুং' },
+          { kr: '역량 강화', bn: 'দক্ষতা বৃদ্ধি', pron: 'ইয়ননিয়ং গংহ্বা' },
+          { kr: '목표', bn: 'লক্ষ্য', pron: 'মোকপিয়ো' }
+        ],
+        sentences: [
+          { kr: '한국어 실력을 꾸준히 키워서 목표를 이루고 싶습니다.', bn: 'কোরিয়ান ভাষার দক্ষতা নিয়মিত বাড়িয়ে লক্ষ্য পূরণ করতে চাই।' },
+          { kr: '직무 관련 교육을 받으면 실무 능력이 높아집니다.', bn: 'কাজসংক্রান্ত প্রশিক্ষণ নিলে ব্যবহারিক দক্ষতা বাড়ে।' }
+        ]
+      },
+      {
+        num: 13,
+        part: 'Part 4: 한국 문화와 사회 이해',
+        krTitle: '한국의 명절과 세시풍속',
+        bnTitle: 'কোরিয়ান উৎসব ও ঋতুভিত্তিক ঐতিহ্য',
+        summary: '설날, 추석, 차례와 세배, 전통 음식 및 가족 문화।',
+        vocabulary: [
+          { kr: '명절', bn: 'উৎসবের দিন', pron: 'মিয়ংজল' },
+          { kr: '세배', bn: 'নববর্ষের সম্মানসূচক অভিবাদন', pron: 'সেবে' },
+          { kr: '전통 문화', bn: 'ঐতিহ্যবাহী সংস্কৃতি', pron: 'জনথং মুনহ্বা' }
+        ],
+        sentences: [
+          { kr: '설날과 추석에는 가족들이 모여 전통 음식을 나눕니다.', bn: 'সোললাল ও চুসুকে পরিবার একত্র হয়ে ঐতিহ্যবাহী খাবার ভাগ করে নেয়।' },
+          { kr: '고향에 가지 못할 때는 친구들과 명절 인사를 나눕니다.', bn: 'দেশে/বাড়িতে যেতে না পারলে বন্ধুদের সাথে উৎসবের শুভেচ্ছা বিনিময় করা হয়।' }
+        ]
+      },
+      {
+        num: 14,
+        part: 'Part 4: 한국 문화와 사회 이해',
+        krTitle: '환경 보호와 분리배출',
+        bnTitle: 'পরিবেশ সুরক্ষা ও বর্জ্য পৃথকীকরণ',
+        summary: '쓰레기 종량제 봉투, 재활용 분리배출, 음식물 쓰레기 및 에너지 절약।',
+        vocabulary: [
+          { kr: '분리배출', bn: 'বর্জ্য আলাদা করে ফেলা', pron: 'বুললি-বেচুল' },
+          { kr: '재활용', bn: 'রিসাইকেল / পুনর্ব্যবহার', pron: 'জেহ্বাললিয়ং' },
+          { kr: '종량제 봉투', bn: 'নির্ধারিত সরকারি ময়লার ব্যাগ', pron: 'জংনিয়ংজে বংথু' }
+        ],
+        sentences: [
+          { kr: '플라스틱과 캔은 깨끗이 씻어서 분리배출해야 합니다.', bn: 'প্লাস্টিক ও ক্যান ভালোভাবে ধুয়ে আলাদা করে ফেলতে হবে।' },
+          { kr: '환경을 지키기 위해 일상에서 작은 습관부터 실천합시다.', bn: 'পরিবেশ রক্ষায় দৈনন্দিন ছোট অভ্যাস থেকেই শুরু করা যাক।' }
+        ]
+      },
+      {
+        num: 15,
+        part: 'Part 4: 한국 문화와 사회 이해',
+        krTitle: '다문화 사회와 공동체',
+        bnTitle: 'বহুসংস্কৃতির সমাজ ও কমিউনিটি',
+        summary: '상호 존중, 다양성 이해, 지역사회 참여 및 소통।',
+        vocabulary: [
+          { kr: '다문화', bn: 'বহুসংস্কৃতি', pron: 'দামুনহ্বা' },
+          { kr: '상호 존중', bn: 'পারস্পরিক শ্রদ্ধা', pron: 'সংহো জনজুং' },
+          { kr: '공동체', bn: 'সম্প্রদায় / কমিউনিটি', pron: 'গংদংশে' }
+        ],
+        sentences: [
+          { kr: '서로의 다른 문화를 존중할 때 건강한 사회가 됩니다.', bn: 'একে অপরের ভিন্ন সংস্কৃতিকে সম্মান করলে সমাজ সুন্দর হয়।' },
+          { kr: '지역 행사에 참여하면서 이웃과 친해질 수 있습니다.', bn: 'এলাকার আয়োজনে অংশ নিয়ে প্রতিবেশীদের সাথে পরিচিত হওয়া যায়।' }
+        ]
+      },
+      {
+        num: 16,
+        part: 'Part 4: 한국 문화와 사회 이해',
+        krTitle: '한국 사회의 발전과 미래',
+        bnTitle: 'কোরিয়ান সমাজের অগ্রগতি ও ভবিষ্যৎ',
+        summary: '디지털 생활, 평생 학습, 체류 관리 및 미래 계획।',
+        vocabulary: [
+          { kr: '체류 기간', bn: 'অবস্থানের মেয়াদ', pron: 'চেরিউ গিগান' },
+          { kr: '연장 신청', bn: 'মেয়াদ বৃদ্ধির আবেদন', pron: 'ইয়নজং শিনচং' },
+          { kr: '미래 계획', bn: 'ভবিষ্যৎ পরিকল্পনা', pron: 'মিরে গেহ্ব্যেক' }
+        ],
+        sentences: [
+          { kr: '체류기간 만료 전에 출입국관리소에서 연장 신청을 해야 해요.', bn: 'অবস্থানের মেয়াদ শেষ হওয়ার আগেই ইমিগ্রেশন অফিসে মেয়াদ বাড়ানোর আবেদন করতে হয়।' },
+          { kr: '지금까지의 배움을 바탕으로 앞으로도 꾸준히 성장하길 바랍니다.', bn: 'এতদিনের শিক্ষার ওপর ভিত্তি করে সামনেও নিয়মিত এগিয়ে চলুন।' }
+        ]
+      }
+    ];
+
+    let selectedChapterNum = 1;
+    let readerViewMode = 'chapters'; // 'chapters' | 'parts'
+    let selectedPartIndex = 0;
+
+    function renderChapterSelectorGrid() {
+      const grid = document.getElementById('kiipChaptersGrid');
+      const partBox = document.getElementById('partStudySelector');
+
+      if (readerViewMode === 'chapters') {
+        grid.classList.remove('hidden');
+        partBox.classList.add('hidden');
+        partBox.classList.remove('grid');
+
+        grid.innerHTML = KIIP_CHAPTERS.map((ch) => {
+          const active = ch.num === selectedChapterNum;
+          return `
+            <button type="button" data-ch-num="${ch.num}" class="ch-btn py-2.5 px-2 rounded-2xl text-xs font-extrabold border transition ${
+              active
+                ? 'bg-[#0046FF] text-white border-[#0046FF] shadow-xs'
+                : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-blue-50'
+            }">
+              ${ch.num}과
+            </button>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.ch-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedChapterNum = Number(btn.dataset.chNum);
+            renderChapterSelectorGrid();
+            renderActiveChapterReader();
+          });
+        });
+      } else {
+        grid.classList.add('hidden');
+        partBox.classList.remove('hidden');
+        partBox.classList.add('grid');
+
+        const parts = [
+          'Part 1: দৈনন্দিন জীবন ও পরিচয় (১–৪)',
+          'Part 2: সমাজ ও প্রতিষ্ঠান (৫–৮)',
+          'Part 3: 직장 생활과 근로 (৯–১২)',
+          'Part 4: 한국 문화와 사회 이해 (১৩–১৬)'
+        ];
+
+        partBox.innerHTML = parts.map((label, idx) => {
+          const active = idx === selectedPartIndex;
+          return `
+            <button type="button" data-part-idx="${idx}" class="part-btn p-3 rounded-2xl text-xs font-extrabold border text-left transition ${
+              active
+                ? 'bg-[#0046FF] text-white border-[#0046FF]'
+                : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-blue-50'
+            }">
+              ${label}
+            </button>
+          `;
+        }).join('');
+
+        partBox.querySelectorAll('.part-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedPartIndex = Number(btn.dataset.partIdx);
+            selectedChapterNum = selectedPartIndex * 4 + 1;
+            renderChapterSelectorGrid();
+            renderActiveChapterReader();
+          });
+        });
+      }
+    }
+
+    function renderActiveChapterReader() {
+      const ch = KIIP_CHAPTERS.find((item) => item.num === selectedChapterNum) || KIIP_CHAPTERS[0];
+      const card = document.getElementById('chapterReaderCard');
+
+      const vocabHtml = ch.vocabulary.map((v) => `
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-base font-black kr-font text-slate-900">${v.kr}</div>
+            <div class="text-xs text-[#0046FF] font-semibold">[${v.pron}] • ${v.bn}</div>
+          </div>
+          <button type="button" data-speak-kr="${v.kr}" class="speak-dynamic-btn px-3 py-2 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 text-xs font-extrabold">
+            🔊 শুনুন
+          </button>
+        </div>
+      `).join('');
+
+      const sentHtml = ch.sentences.map((s, idx) => `
+        <div class="p-4 rounded-2xl bg-blue-50/60 border border-blue-100 space-y-1.5">
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-sm sm:text-base font-extrabold kr-font text-slate-900">${idx + 1}. ${s.kr}</p>
+            <button type="button" data-speak-kr="${s.kr}" class="speak-dynamic-btn px-3 py-1.5 rounded-xl bg-white hover:bg-blue-100 border border-blue-200 text-xs font-extrabold shrink-0">
+              🔊 শুনুন
+            </button>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 font-medium">${s.bn}</p>
+        </div>
+      `).join('');
+
+      const fullAudioScript = `${ch.krTitle}. ${ch.sentences.map((x) => x.kr).join(' ')}`;
+
+      card.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span class="px-2.5 py-1 rounded-full bg-blue-50 text-[#0046FF] text-xs font-extrabold">${ch.part}</span>
+            <h4 class="text-xl font-black kr-font text-slate-950 mt-2">
+              ${ch.num}과: ${ch.krTitle}
+            </h4>
+            <p class="text-sm font-bold text-slate-700">${ch.bnTitle}</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" id="readWholeChapterBtn" class="px-4 py-2.5 rounded-2xl bg-[#0046FF] hover:bg-blue-700 text-white text-xs font-extrabold shadow-xs">
+              🔊 পুরো অধ্যায় শুনুন
+            </button>
+            <button type="button" id="analyzeChapterTopWordBtn" class="px-3.5 py-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-extrabold">
+              🔍 মূল শব্দ ৬-ধাপে দেখুন
+            </button>
+          </div>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed bg-slate-50 p-3.5 rounded-2xl">
+          ${ch.summary}
+        </p>
+
+        <div class="space-y-2.5">
+          <h5 class="text-xs sm:text-sm font-black text-slate-800">📌 মূল শব্দভান্ডার (어휘)</h5>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">${vocabHtml}</div>
+        </div>
+
+        <div class="space-y-2.5">
+          <h5 class="text-xs sm:text-sm font-black text-slate-800">💬 মূল বাক্য ও অনুবাদ (예문)</h5>
+          <div class="space-y-2.5">${sentHtml}</div>
+        </div>
+      `;
+
+      document.getElementById('readWholeChapterBtn').addEventListener('click', () => {
+        speakKorean(fullAudioScript, 0.92);
+      });
+
+      document.getElementById('analyzeChapterTopWordBtn').addEventListener('click', () => {
+        const firstWord = ch.vocabulary[0]?.kr || ch.krTitle;
+        switchMainTab('translator');
+        document.getElementById('universalQueryInput').value = firstWord;
+        runSixStepAnalysis(firstWord);
+      });
+
+      card.querySelectorAll('.speak-dynamic-btn').forEach((b) => {
+        b.addEventListener('click', () => speakKorean(b.dataset.speakKr, 0.94));
+      });
+    }
+
+    // ==================== UNIVERSAL 6-STEP AI TRANSLATOR & ANALYZER ====================
+    const LOCAL_LEXICON = {
+      '출입국관리소': {
+        kr: '출입국관리소',
+        pron: '출입꿍괄리소 (Chul-ip-guk-gwal-li-so)',
+        bnMeaning: 'ইমিগ্রেশন অফিস / প্রবেশ ও প্রস্থান নিয়ন্ত্রণ কার্যালয়',
+        syllables: ['출 (Chul)', '입 (Ip)', '국 (Guk)', '관 (Gwan)', '리 (Ri)', '소 (So)'],
+        hanja: '出入國管理所 (출: 나갈 출, 입: 들 입, 국: 나라 국, 관: 주관할 관, 리: 다스릴 리, 소: 곳 소)',
+        reason: 'বিদেশিদের দেশে প্রবেশ, অবস্থান ও প্রস্থান নিয়ন্ত্রণ ও ব্যবস্থাপনার দপ্তর বোঝাতে প্রতিটি হানজা অক্ষরের অর্থ যুক্ত হয়ে এই যৌগিক শব্দটি গঠিত হয়েছে।',
+        usage: 'ভিসা নবায়ন, ঠিকানা পরিবর্তন, এলিয়েন রেজিস্ট্রেশন কার্ড (ARC) বা ইমিগ্রেশন সংক্রান্ত সরকারি কাজে ব্যবহৃত হয়।',
+        similar: '외국인청 (বিদেশি নাগরিক কার্যালয়—সেবা ও প্রশাসনিক কার্যক্রমের পরিপ্রেক্ষিতে ব্যবহৃত হয়)।',
+        exKr: '체류기간 만료 전에 출입국관리소에서 연장 신청을 해야 해요.',
+        exBn: 'অবস্থানের মেয়াদ শেষ হওয়ার আগে ইমিগ্রেশন অফিসে মেয়াদ বৃদ্ধির আবেদন করতে হবে।',
+        grammarNote: '“출입국관리소에서” শব্দে “-에서” স্থানবাচক কণা যুক্ত হয়ে বোঝাচ্ছে আবেদন করার কাজটি কোথায় সম্পন্ন হবে।'
+      },
+      '체류기간': {
+        kr: '체류기간',
+        pron: '체류기간 (Che-ryu-gi-gan)',
+        bnMeaning: 'অবস্থানের মেয়াদ / থাকার সময়সীমা',
+        syllables: ['체 (Che)', '류 (Ryu)', '기 (Gi)', '간 (Gan)'],
+        hanja: '滯留期間 (체: 머무를 체, 류: 머무를 류, 기: 기약할 기, 간: 사이 간)',
+        reason: 'কোনো দেশে বৈধভাবে অবস্থান করার সময়কাল বোঝাতে “체류(অবস্থান)” ও “기간(মেয়াদ)” একসাথে যুক্ত হয়েছে।',
+        usage: 'ভিসা, ইমিগ্রেশন নোটিশ, রেসিডেন্স কার্ডের মেয়াদ ও অনুমোদিত থাকার সময় নিয়ে কথা বলার সময় ব্যবহৃত হয়।',
+        similar: '체류 자격 (অবস্থানের যোগ্যতা/ভিসা ধরন—সময় নয় বরং ভিসার ক্যাটাগরি বোঝায়)।',
+        exKr: '여권과 외국인등록증에서 체류기간을 꼭 확인하세요.',
+        exBn: 'পাসপোর্ট ও এলিয়েন রেজিস্ট্রেশন কার্ডে অবস্থানের মেয়াদ অবশ্যই যাচাই করুন।',
+        grammarNote: '“체류기간을 확인하세요” বাক্যে “-을” কর্মকারক এবং “-(으)세요” সম্মানসূচক অনুরোধ/নির্দেশ প্রকাশ করে।'
+      },
+      '근로계약서': {
+        kr: '근로계약서',
+        pron: '근로계악써 (Geun-ro-gye-yak-seo)',
+        bnMeaning: 'কর্মচুক্তিপত্র / চাকরির লিখিত চুক্তি',
+        syllables: ['근 (Geun)', '로 (Ro)', '계 (Gye)', '약 (Yak)', '서 (Seo)'],
+        hanja: '勤勞契約書 (근: 부지런할 근, 로: 일할 로, 계: 맺을 계, 약: 맺을 약, 서: 글 서)',
+        reason: 'কাজ (근로) সংক্রান্ত চুক্তি (계약) যে লিখিত দলিলে (서) লিপিবদ্ধ থাকে, তাকে “근로계약서” বলা হয়।',
+        usage: 'চাকরিতে যোগ দেওয়ার আগে বেতন, কর্মঘণ্টা, ছুটি ও কাজের শর্ত নির্ধারণের সময় ব্যবহৃত হয়।',
+        similar: '고용허가서 (কর্মসংস্থান অনুমোদনপত্র—নিয়োগের অনুমতি সংক্রান্ত নথি)।',
+        exKr: '일하기 전에 근로계약서의 내용을 꼼꼼히 읽어야 합니다.',
+        exBn: 'কাজ শুরু করার আগে কর্মচুক্তিপত্রের বিষয়বস্তু খুঁটিয়ে পড়া উচিত।',
+        grammarNote: '“-어야 합니다” ব্যবহৃত হয়ে বাধ্যবাধকতা বা করণীয় কর্তব্য বোঝাচ্ছে।'
+      }
+    };
+
+    function decomposeHangulSyllables(text) {
+      const choList = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+      const jungList = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
+      const jongList = ['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+
+      const items = [];
+      for (const ch of text) {
+        const code = ch.charCodeAt(0);
+        if (code >= 0xAC00 && code <= 0xD7A3) {
+          const offset = code - 0xAC00;
+          const cho = Math.floor(offset / (21 * 28));
+          const jung = Math.floor((offset % (21 * 28)) / 28);
+          const jong = offset % 28;
+          const jamo = jong ? `${choList[cho]} + ${jungList[jung]} + ${jongList[jong]}` : `${choList[cho]} + ${jungList[jung]}`;
+          items.push(`${ch} [${jamo}]`);
+        } else if (ch.trim()) {
+          items.push(ch);
+        }
+      }
+      return items.slice(0, 12);
+    }
+
+    async function fetchGeminiJson(promptText, base64Image = null, mimeType = 'image/jpeg') {
+      const apiKey = (localStorage.getItem(KEYS.geminiKey) || '').trim();
+      if (!apiKey) return null;
+
+      const parts = [];
+      if (base64Image) {
+        parts.push({
+          inlineData: {
+            mimeType,
+            data: base64Image
+          }
+        });
+      }
+      parts.push({ text: promptText });
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const resp = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts }],
+          generationConfig: {
+            responseMimeType: 'application/json'
+          }
+        })
+      });
+
+      if (!resp.ok) {
+        throw new Error('Gemini API request failed');
+      }
+      const data = await resp.json();
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      return JSON.parse(rawText);
+    }
+
+    function buildLocalSixStep(query) {
+      const clean = query.trim();
+      if (LOCAL_LEXICON[clean]) {
+        return LOCAL_LEXICON[clean];
+      }
+      const matchedKey = Object.keys(LOCAL_LEXICON).find((k) => clean.includes(k));
+      if (matchedKey) {
+        const base = LOCAL_LEXICON[matchedKey];
+        return {
+          ...base,
+          kr: clean,
+          exKr: clean.endsWith('요') || clean.endsWith('다') ? clean : `${clean}에 대해 함께 이야기해 봅시다.`,
+          exBn: `"${clean}" সম্পর্কিত ব্যবহারিক বাক্য ও অর্থের বিশ্লেষণ নিচে দেওয়া হলো।`
+        };
+      }
+
+      const syllables = decomposeHangulSyllables(clean);
+      return {
+        kr: clean,
+        pron: `${clean} (কোরিয়ান উচ্চারণ — অডিও চাপুন)`,
+        bnMeaning: `"${clean}"-এর বাংলা অনুবাদ ও অর্থ বিশ্লেষণ (সঠিক AI Key দিলে আরও গভীর হানজা ও প্রসঙ্গভিত্তিক ব্যাখ্যা পাওয়া যাবে)`,
+        syllables: syllables.length ? syllables : [clean],
+        hanja: 'হানজা/মূল শব্দ যাচাইয়ের জন্য AI Key সংযুক্ত থাকলে স্বয়ংক্রিয় হানজা ও উৎস দেখানো হবে।',
+        reason: `"${clean}" শব্দ বা বাক্যটি কোরিয়ান ধ্বনি ও ব্যাকরণগত কাঠামো অনুযায়ী গঠিত হয়েছে; শব্দমূল ও বিভক্তি/কণা মিলিয়ে এর অর্থ নির্ধারিত হয়।`,
+        usage: 'দৈনন্দিন কথাবার্তা, পাঠ্যবই, কর্মক্ষেত্র বা আনুষ্ঠানিক যোগাযোগে প্রেক্ষাপট অনুযায়ী ব্যবহৃত হতে পারে।',
+        similar: 'প্রসঙ্গ অনুযায়ী কাছাকাছি অর্থবোধক শব্দ বা সমার্থক অভিব্যক্তির সূক্ষ্ম পার্থক্য বাক্যের ভদ্রতার স্তর (존댓말/반말) অনুযায়ী ভিন্ন হয়।',
+        exKr: clean.includes('.') || clean.includes('?') || clean.includes('!') ? clean : `오늘 ${clean}을(를) 공부했습니다.`,
+        exBn: `আজ "${clean}" বিষয়টি চর্চা করা হয়েছে।`,
+        grammarNote: 'বাক্যে কর্তা, কর্ম ও ক্রিয়ার বিন্যাস অনুযায়ী অর্থ স্পষ্ট হয়; শ্রোতা ও পরিস্থিতির ওপর ভিত্তি করে ক্রিয়ার সমাপ্তি বদলায়।'
+      };
+    }
+
+    async function runSixStepAnalysis(rawQuery) {
+      const query = (rawQuery || '').trim();
+      const resultCard = document.getElementById('sixStepResultCard');
+      if (!query) {
+        resultCard.innerHTML = `<p class="text-sm text-slate-600">বিশ্লেষণ করতে একটি কোরিয়ান বা বাংলা শব্দ/বাক্য লিখুন।</p>`;
+        return;
+      }
+
+      resultCard.innerHTML = `
+        <div class="p-6 text-center space-y-2">
+          <div class="text-sm font-extrabold text-[#0046FF]">৬-ধাপে বিশ্লেষণ তৈরি হচ্ছে...</div>
+          <p class="text-xs text-slate-500">অর্থ, অক্ষর/হানজা, গঠন, ব্যবহার, কাছাকাছি শব্দ ও বাক্য প্রস্তুত করা হচ্ছে</p>
+        </div>
+      `;
+
+      let data = null;
+      try {
+        if ((localStorage.getItem(KEYS.geminiKey) || '').trim()) {
+          const prompt = `
+Analyze the Korean/Bengali word or sentence "${query}" for a Bengali speaker learning Korean.
+Return strictly valid JSON with keys:
+"kr", "pron", "bnMeaning", "syllables" (array of strings), "hanja", "reason", "usage", "similar", "exKr", "exBn", "grammarNote".
+All explanations must be clear, thorough, and written in natural Bengali (except Korean examples/pronunciation).
+`;
+          data = await fetchGeminiJson(prompt);
+        }
+      } catch (e) {
+        data = null;
+      }
+
+      if (!data) {
+        data = buildLocalSixStep(query);
+      }
+
+      const sylBadges = (data.syllables || []).map((s) =>
+        `<span class="px-2.5 py-1 rounded-xl bg-blue-50 text-[#0046FF] border border-blue-200 text-xs font-extrabold kr-font">${s}</span>`
+      ).join('');
+
+      resultCard.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-3.5">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0046FF]">৬-ধাপ সম্পূর্ণ বিশ্লেষণ</span>
+            <h4 class="text-2xl font-black kr-font text-slate-950 mt-0.5">${data.kr || query}</h4>
+          </div>
+          <button type="button" id="speakAnalyzedKrBtn" class="px-4 py-2.5 rounded-2xl bg-[#0046FF] hover:bg-blue-700 text-white text-xs font-extrabold self-start sm:self-auto">
+            🔊 কোরিয়ান উচ্চারণ শুনুন
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="text-xs font-black text-[#0046FF]">১. সরাসরি অর্থ ও উচ্চারণ</div>
+            <p class="text-sm font-extrabold text-slate-900">${data.bnMeaning}</p>
+            <p class="text-xs text-slate-600 font-semibold">উচ্চারণ: ${data.pron}</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="text-xs font-black text-[#0046FF]">২. অক্ষর / জামো ও হানজা ভাঙা</div>
+            <div class="flex flex-wrap gap-1.5">${sylBadges}</div>
+            <p class="text-xs text-slate-700 pt-1">${data.hanja}</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="text-xs font-black text-[#0046FF]">৩. কেন এই অর্থ / গঠন হলো</div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${data.reason}</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="text-xs font-black text-[#0046FF]">৪. কখন ও কোন জায়গায় ব্যবহার হয়</div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${data.usage}</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1 md:col-span-2">
+            <div class="text-xs font-black text-[#0046FF]">৫. কাছাকাছি শব্দ ও সূক্ষ্ম তফাৎ</div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${data.similar}</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-2 md:col-span-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-black text-[#0046FF]">৬. উদাহরণ বাক্য, বাংলা অনুবাদ ও গঠন ব্যাখ্যা</span>
+              <button type="button" id="speakExampleSentBtn" class="px-3 py-1 rounded-xl bg-white border border-blue-200 text-xs font-extrabold text-[#0046FF]">
+                🔊 উদাহরণ শুনুন
+              </button>
+            </div>
+            <p class="text-base font-extrabold kr-font text-slate-950">${data.exKr}</p>
+            <p class="text-sm font-bold text-slate-800">${data.exBn}</p>
+            <p class="text-xs text-slate-700 leading-relaxed pt-1 border-t border-blue-200/60">
+              <strong>বাক্য/ব্যাকরণ ব্যাখ্যা:</strong> ${data.grammarNote}
+            </p>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('speakAnalyzedKrBtn').addEventListener('click', () => speakKorean(data.kr || query, 0.94));
+      document.getElementById('speakExampleSentBtn').addEventListener('click', () => speakKorean(data.exKr || query, 0.92));
+    }
+
+    // ==================== CAMERA & PHOTO PAGE SCANNER ====================
+    const SAMPLE_SCAN_TEXT =
+`오늘 수업 시간에 한국 문화에 대해 발표를 해요.
+편의점에서 시원한 생수를 한 병 샀어요.
+체류기간 만료 전에 출입국관리소에서 연장 신청을 해야 해요.`;
+
+    let latestScannedBase64 = null;
+    let latestScannedMime = 'image/jpeg';
+
+    function handleImageFileSelection(file) {
+      if (!file) return;
+      latestScannedMime = file.type || 'image/jpeg';
+      document.getElementById('scannedFileName').textContent = `ফাইল: ${file.name} (${Math.round(file.size / 1024)} KB)`;
+      document.getElementById('scannedImagePreviewWrap').classList.remove('hidden');
+
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        const dataUrl = ev.target.result;
+        document.getElementById('scannedImagePreview').src = dataUrl;
+        const commaIdx = String(dataUrl).indexOf(',');
+        latestScannedBase64 = commaIdx > -1 ? String(dataUrl).slice(commaIdx + 1) : null;
+
+        if ((localStorage.getItem(KEYS.geminiKey) || '').trim() && latestScannedBase64) {
+          showToast('ছবি থেকে কোরিয়ান লেখা পড়া হচ্ছে...');
+          try {
+            const ocrData = await fetchGeminiJson(
+              'Extract all Korean text from this image accurately. Return strictly JSON: {"extractedKorean": "..."}',
+              latestScannedBase64,
+              latestScannedMime
+            );
+            if (ocrData && ocrData.extractedKorean) {
+              document.getElementById('scannedPageText').value = ocrData.extractedKorean.trim();
+              await analyzeScannedPageText();
+              return;
+            }
+          } catch (err) {
+            showToast('সরাসরি ছবি পড়তে সমস্যা হলে নিচের বক্সে টেক্সট দিয়ে বিশ্লেষণ করুন।');
+          }
+        } else {
+          if (!document.getElementById('scannedPageText').value.trim()) {
+            document.getElementById('scannedPageText').value = SAMPLE_SCAN_TEXT;
+          }
+          showToast('ছবি লোড হয়েছে! AI Key থাকলে সরাসরি ছবি পড়বে, নতুবা টেক্সট বিশ্লেষণ করুন।');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function translateSentenceFallback(sent) {
+      const map = [
+        ['출입국관리소', 'ইমিগ্রেশন অফিস'],
+        ['체류기간', 'অবস্থানের মেয়াদ'],
+        ['연장 신청', 'মেয়াদ বৃদ্ধির আবেদন'],
+        ['한국 문화', 'কোরিয়ান সংস্কৃতি'],
+        ['발표', 'উপস্থাপনা / প্রেজেন্টেশন'],
+        ['편의점', 'সুবিধা দোকান / কনভিনিয়েন্স স্টোর'],
+        ['생수', 'মিনারেল ওয়াটার / খাবার পানি'],
+        ['사다', 'কেনা']
+      ];
+      const found = map.filter(([k]) => sent.includes(k)).map(([, v]) => v);
+      return found.length
+        ? `মূল বিষয়: ${found.join(', ')} — "${sent}" বাক্যটির কোরিয়ান কাঠামো ও অর্থ।`
+        : `"${sent}" বাক্যটির বাংলা অর্থ ও গঠন নিচে শব্দভিত্তিক বিশ্লেষণে দেখানো হলো।`;
+    }
+
+    async function analyzeScannedPageText() {
+      const pageText = (document.getElementById('scannedPageText').value || '').trim();
+      const outEl = document.getElementById('scannedAnalysisOutput');
+      if (!pageText) {
+        outEl.innerHTML = `<p class="text-sm text-slate-600">বিশ্লেষণ করতে পাতার কোরিয়ান টেক্সট লিখুন বা ছবি দিন।</p>`;
+        return;
+      }
+
+      outEl.innerHTML = `
+        <div class="p-5 text-center text-sm font-extrabold text-[#0046FF]">
+          পাতার বাক্য ও শব্দগুলো বিশ্লেষণ করা হচ্ছে...
+        </div>
+      `;
+
+      const rawSentences = pageText
+        .split(/(?<=[.!?।])\s+|\n+/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      const wordTokens = [...new Set(
+        pageText
+          .replace(/[^가-힣\s]/g, ' ')
+          .split(/\s+/)
+          .map((w) => w.trim())
+          .filter((w) => w.length >= 2)
+      )].slice(0, 24);
+
+      let aiPageData = null;
+      try {
+        if ((localStorage.getItem(KEYS.geminiKey) || '').trim()) {
+          aiPageData = await fetchGeminiJson(`
+Analyze this Korean page text for a Bengali learner:
+"""${pageText}"""
+Return strictly JSON:
+{
+  "fullBnTranslation": "Bengali translation of full text",
+  "sentences": [{"kr": "...", "bn": "...", "explanation": "..."}],
+  "words": [{"kr": "...", "bn": "...", "explanation": "..."}]
+}
+`);
+        }
+      } catch (e) {
+        aiPageData = null;
+      }
+
+      const fullBn = aiPageData?.fullBnTranslation || rawSentences.map(translateSentenceFallback).join(' ');
+      const sentencesList = Array.isArray(aiPageData?.sentences) && aiPageData.sentences.length
+        ? aiPageData.sentences
+        : rawSentences.map((s) => ({
+            kr: s,
+            bn: translateSentenceFallback(s),
+            explanation: 'বাক্যের শেষে ক্রিয়া/বিশেষণের সম্মানসূচক সমাপ্তি ব্যবহার করে বক্তব্য সম্পূর্ণ করা হয়েছে।'
+          }));
+
+      const wordsList = Array.isArray(aiPageData?.words) && aiPageData.words.length
+        ? aiPageData.words
+        : wordTokens.map((w) => {
+            const lex = LOCAL_LEXICON[w];
+            return {
+              kr: w,
+              bn: lex ? lex.bnMeaning : 'কোরিয়ান শব্দ (বিস্তারিত দেখতে ৬-ধাপে পাঠান)',
+              explanation: lex ? lex.reason : `${w} শব্দটি ${decomposeHangulSyllables(w).join(' + ')} অক্ষরে গঠিত।`
+            };
+          });
+
+      const sentCards = sentencesList.map((item, idx) => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-sm sm:text-base font-extrabold kr-font text-slate-950">${idx + 1}. ${item.kr}</p>
+            <button type="button" data-play-kr="${item.kr.replace(/"/g, '&quot;')}" class="scan-tts-btn px-3 py-1.5 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 text-xs font-extrabold shrink-0">
+              🔊 বাক্য শুনুন
+            </button>
+          </div>
+          <p class="text-sm font-bold text-[#0046FF]">${item.bn}</p>
+          <p class="text-xs text-slate-600 leading-relaxed">${item.explanation}</p>
+        </div>
+      `).join('');
+
+      const wordCards = wordsList.map((wItem) => `
+        <div class="p-3.5 rounded-2xl bg-white border border-slate-200 flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-base font-black kr-font text-slate-950">${wItem.kr}</span>
+              <button type="button" data-play-kr="${wItem.kr.replace(/"/g, '&quot;')}" class="scan-tts-btn px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#0046FF] text-xs font-extrabold">
+                🔊
+              </button>
+            </div>
+            <p class="text-xs font-extrabold text-emerald-700 mt-1">${wItem.bn}</p>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${wItem.explanation}</p>
+          </div>
+          <button type="button" data-deep-word="${wItem.kr.replace(/"/g, '&quot;')}" class="deep-six-btn text-left text-[11px] font-extrabold text-[#0046FF] hover:underline">
+            ৬-ধাপ বিস্তারিত বিশ্লেষণ →
+          </button>
+        </div>
+      `).join('');
+
+      outEl.innerHTML = `
+        <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200 space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-xs font-black text-[#0046FF]">📖 পুরো পাতার সারসংক্ষেপ ও বাংলা অনুবাদ</span>
+            <button type="button" id="playFullPageAudioBtn" class="px-4 py-2 rounded-xl bg-[#0046FF] hover:bg-blue-700 text-white text-xs font-extrabold">
+              🔊 পুরো পাতা শুনুন
+            </button>
+          </div>
+          <p class="text-sm font-bold text-slate-900 leading-relaxed">${fullBn}</p>
+        </div>
+
+        <div class="space-y-2.5">
+          <h4 class="text-sm font-black text-slate-900">💬 পাতার প্রতিটি বাক্যের ব্যাখ্যা (${sentencesList.length}টি)</h4>
+          <div class="space-y-2.5">${sentCards}</div>
+        </div>
+
+        <div class="space-y-2.5">
+          <h4 class="text-sm font-black text-slate-900">🔤 পাতার শব্দসমূহের অর্থ ও ব্যাখ্যা (${wordsList.length}টি)</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">${wordCards}</div>
+        </div>
+      `;
+
+      document.getElementById('playFullPageAudioBtn').addEventListener('click', () => {
+        speakKorean(pageText, 0.92);
+      });
+
+      outEl.querySelectorAll('.scan-tts-btn').forEach((btn) => {
+        btn.addEventListener('click', () => speakKorean(btn.dataset.playKr, 0.94));
+      });
+
+      outEl.querySelectorAll('.deep-six-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetWord = btn.dataset.deepWord;
+          switchMainTab('translator');
+          document.getElementById('universalQueryInput').value = targetWord;
+          runSixStepAnalysis(targetWord);
+        });
+      });
+    }
+
+    // ==================== QUIZ & 10-COLUMN 원고지 ====================
+    const QUIZ_BANK = [
+      {
+        q: '“체류기간” শব্দের সঠিক বাংলা অর্থ কী?',
+        opts: ['অবস্থানের মেয়াদ', 'ব্যাংক অ্যাকাউন্ট', 'ট্রান্সফার', 'নিরাপত্তা হেলমেট'],
+        ans: 0
+      },
+      {
+        q: '“근로계약서” বলতে কী বোঝায়?',
+        opts: ['প্রেসক্রিপশন', 'কর্মচুক্তিপত্র', 'রিসাইকেল ব্যাগ', 'বইয়ের সূচি'],
+        ans: 1
+      },
+      {
+        q: 'বাস বা মেট্রো থেকে নামার সময় কী করতে হয়?',
+        opts: ['টিকিট ছিঁড়ে ফেলতে হয়', '교통카드 ট্যাগ করতে হয়', 'হর্ন বাজাতে হয়', 'দরজা খুলে রাখতে হয়'],
+        ans: 1
+      }
+    ];
+
+    let quizCorrectCount = 0;
+    let quizAnsweredSet = new Set();
+
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      document.getElementById('quizScoreBadge').textContent = `স্কোর: ${quizCorrectCount} / ${QUIZ_BANK.length}`;
+
+      box.innerHTML = QUIZ_BANK.map((item, qIdx) => {
+        const optsHtml = item.opts.map((opt, oIdx) => `
+          <button
+            type="button"
+            data-q="${qIdx}"
+            data-o="${oIdx}"
+            class="quiz-opt-btn w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-[#0046FF] hover:bg-blue-50 text-xs sm:text-sm font-bold text-slate-800 transition"
+          >
+            ${opt}
+          </button>
+        `).join('');
+
+        return `
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <p class="text-sm font-black text-slate-900">${qIdx + 1}. ${item.q}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optsHtml}</div>
+            <p id="quizFeedback_${qIdx}" class="text-xs font-bold text-slate-600"></p>
+          </div>
+        `;
+      }).join('');
+
+      box.querySelectorAll('.quiz-opt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const qIdx = Number(btn.dataset.q);
+          const oIdx = Number(btn.dataset.o);
+          const fb = document.getElementById(`quizFeedback_${qIdx}`);
+          const correctIdx = QUIZ_BANK[qIdx].ans;
+
+          if (oIdx === correctIdx) {
+            btn.className = 'quiz-opt-btn w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-500 bg-emerald-50 text-emerald-900 text-xs sm:text-sm font-extrabold';
+            fb.className = 'text-xs font-extrabold text-emerald-700';
+            fb.textContent = 'সঠিক উত্তর!';
+            if (!quizAnsweredSet.has(qIdx)) {
+              quizAnsweredSet.add(qIdx);
+              quizCorrectCount += 1;
+              document.getElementById('quizScoreBadge').textContent = `স্কোর: ${quizCorrectCount} / ${QUIZ_BANK.length}`;
+            }
+          } else {
+            btn.className = 'quiz-opt-btn w-full text-left px-3.5 py-2.5 rounded-xl border border-rose-400 bg-rose-50 text-rose-800 text-xs sm:text-sm font-bold';
+            fb.className = 'text-xs font-bold text-rose-600';
+            fb.textContent = 'আবার চেষ্টা করুন।';
+          }
+        });
+      });
+    }
+
+    function renderWongojiGrid() {
+      const inputVal = document.getElementById('wongojiInput').value || '';
+      const chars = Array.from(inputVal.replace(/\n+/g, ' '));
+      const totalCells = Math.max(30, Math.ceil(chars.length / 10) * 10);
+      const grid = document.getElementById('wongojiGridRender');
+
+      let html = '';
+      for (let i = 0; i < totalCells; i++) {
+        const ch = chars[i] || '';
+        html += `<div class="wongoji-cell">${ch}</div>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    // ==================== BLANK SAMPLE VISA & IMMIGRATION FORM GUIDES ====================
+    const FORM_GUIDES = {
+      e74: {
+        title: 'E-7-4 (숙련기능인력) খালি নমুনা ফর্ম গাইড',
+        desc: 'দক্ষ কর্মী (E-7-4) ভিসা রূপান্তর বা আবেদনের খালি নমুনা কাঠামো ও বাংলা নির্দেশনা (কোনো ব্যক্তিগত তথ্য নেই)।',
+        fields: [
+          ['신청 구분 (আবেদনের ধরন)', '체류자격 변경허가 (ভিসা পরিবর্তন) — খালি নমুনা ঘর'],
+          ['성명 (নাম — পাসপোর্ট অনুযায়ী)', '[ খালি নমুনা ঘর — ইংরেজি বড় হাতের অক্ষরে লিখুন ]'],
+          ['외국인등록번호 (ARC নম্বর)', '[ খালি নমুনা ঘর — ১৩ সংখ্যার কার্ড নম্বর ]'],
+          ['희망 체류자격 (কাঙ্ক্ষিত ভিসা)', 'E-7-4 (숙련기능인력)']
+        ],
+        tips: 'পাসপোর্ট, এলিয়েন রেজিস্ট্রেশন কার্ড, কর্মসংস্থান সংক্রান্ত নথি এবং যোগ্যতার কাগজপত্রের মূল ও কপি যাচাই করে জমা দিতে হয়।'
+      },
+      rec: {
+        title: '추천서 (সুপারিশপত্র) খালি নমুনা গাইড',
+        desc: 'কর্মক্ষেত্র বা প্রতিষ্ঠানের সুপারিশপত্রের খালি নমুনা ফরম্যাট ও বাংলা ব্যাখ্যা।',
+        fields: [
+          ['추천 대상 (সুপারিশপ্রাপ্ত পদ/বিষয়)', '[ খালি নমুনা ঘর — কাজের ধরন বা পদবি ]'],
+          ['근무 기간 / 활동 기간 (সময়কাল)', '[ YYYY.MM.DD ~ YYYY.MM.DD — খালি নমুনা ঘর ]'],
+          ['추천 사유 (সুপারিশের কারণ)', '[ কর্মদক্ষতা, উপস্থিতি ও কাজের মান সম্পর্কিত খালি অনুচ্ছেদ ]'],
+          ['발급 기관 / 작성자 (প্রদানকারী)', '[ প্রতিষ্ঠান বা দপ্তরের নাম — খালি নমুনা ঘর ]']
+        ],
+        tips: 'সুপারিশপত্রে প্রদানের তারিখ, সিল/স্বাক্ষর এবং যোগাযোগের সঠিক তথ্য স্পষ্টভাবে উল্লেখ থাকতে হবে।'
+      },
+      ext: {
+        title: '체류기간 연장 허가 신청서 (মেয়াদ বৃদ্ধি) খালি নমুনা গাইড',
+        desc: 'অবস্থানের মেয়াদ বাড়ানোর আবেদনের খালি নমুনা কাঠামো ও বাংলা নির্দেশনা।',
+        fields: [
+          ['현재 체류기간 만료일 (বর্তমান মেয়াদ শেষের তারিখ)', '[ YYYY.MM.DD — খালি নমুনা ঘর ]'],
+          ['연장 희망 기간 (যে সময় পর্যন্ত বাড়াতে চান)', '[ YYYY.MM.DD — খালি নমুনা ঘর ]'],
+          ['체류지 (বর্তমান বসবাসের ঠিকানা)', '[ সড়ক ও ভবন নম্বরসহ পূর্ণ ঠিকানা — খালি নমুনা ঘর ]'],
+          ['연락처 (যোগাযোগের নম্বর)', '[ খালি নমুনা ঘর ]']
+        ],
+        tips: 'বর্তমান 체류기간 শেষ হওয়ার আগেই আবেদন প্রক্রিয়া শুরু করুন এবং ঠিকানা পরিবর্তিত হয়ে থাকলে তা আগে আপডেট রাখুন।'
+      }
+    };
+
+    function renderFormGuide(formKey) {
+      const data = FORM_GUIDES[formKey] || FORM_GUIDES.e74;
+      const card = document.getElementById('formGuideCard');
+      const rows = data.fields.map(([label, val]) => `
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+          <span class="text-xs sm:text-sm font-extrabold text-slate-800">${label}</span>
+          <span class="text-xs font-bold text-[#0046FF] bg-white px-3 py-1.5 rounded-xl border border-blue-100">${val}</span>
+        </div>
+      `).join('');
+
+      card.innerHTML = `
+        <div class="space-y-1 border-b border-slate-100 pb-3">
+          <h4 class="text-lg font-black text-slate-950">${data.title}</h4>
+          <p class="text-xs sm:text-sm text-slate-600">${data.desc}</p>
+        </div>
+        <div class="space-y-2.5">${rows}</div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 font-medium">
+          <strong>বাংলা নির্দেশনা:</strong> ${data.tips}
+        </div>
+      `;
+    }
+
+    // ==================== MAIN NAVIGATION & MODALS ====================
+    function switchMainTab(tabName) {
+      const panels = document.querySelectorAll('.tab-panel');
+      panels.forEach((p) => p.classList.add('hidden'));
+
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-pill').forEach((pill) => {
+        const active = pill.dataset.tab === tabName;
+        pill.className = `nav-pill px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition ${
+          active
+            ? 'bg-[#0046FF] text-white shadow-xs'
+            : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
+        }`;
+      });
+
+      document.querySelectorAll('.bottom-nav-btn').forEach((btn) => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = `bottom-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center text-[10px] sm:text-xs transition ${
+          active
+            ? 'font-extrabold text-[#0046FF] bg-blue-50'
+            : 'font-bold text-slate-600 hover:bg-slate-100'
+        }`;
+      });
+    }
+
+    function openGeminiKeyModal() {
+      const existing = localStorage.getItem(KEYS.geminiKey) || '';
+      openSecurityModal(
+        '✨ Gemini AI Key সেটিংস',
+        `
+        <p class="text-xs text-slate-600 leading-relaxed">
+          ছবি থেকে সরাসরি কোরিয়ান লেখা পড়া এবং ৬-ধাপে গভীর শব্দ/বাক্য বিশ্লেষণের জন্য আপনার Gemini API Key এখানে সংরক্ষণ করতে পারেন (শুধুমাত্র এই ব্রাউজারে লোকাল স্টোরেজে থাকে)।
+        </p>
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">Gemini API Key</label>
+          <input id="geminiApiKeyInput" type="password" value="${existing.replace(/"/g, '&quot;')}" placeholder="AIza..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div class="flex gap-2">
+          <button type="button" id="saveGeminiKeyBtn" class="flex-1 py-2.5 rounded-xl bg-[#0046FF] hover:bg-blue-700 text-white text-xs font-extrabold">
+            সংরক্ষণ করুন
+          </button>
+          <button type="button" id="clearGeminiKeyBtn" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold">
+            মুছুন
+          </button>
+        </div>
+        `
+      );
+
+      document.getElementById('saveGeminiKeyBtn').addEventListener('click', () => {
+        const val = (document.getElementById('geminiApiKeyInput').value || '').trim();
+        localStorage.setItem(KEYS.geminiKey, val);
+        closeSecurityModal();
+        showToast(val ? 'AI Key সংরক্ষিত হয়েছে!' : 'AI Key খালি রাখা হয়েছে।');
+      });
+
+      document.getElementById('clearGeminiKeyBtn').addEventListener('click', () => {
+        localStorage.removeItem(KEYS.geminiKey);
+        closeSecurityModal();
+        showToast('AI Key মুছে ফেলা হয়েছে।');
+      });
+    }
+
+    function openIconExporterModal() {
+      const svgCode = buildSmBrandSvg(512);
+      openSecurityModal(
+        '🎨 SM অ্যাপ আইকন (512×512 PNG & SVG)',
+        `
+        <div class="flex flex-col items-center gap-3">
+          <div class="w-36 h-36 rounded-3xl overflow-hidden shadow-lg border border-blue-200">${svgCode}</div>
+          <p class="text-xs text-slate-600 text-center">
+            রয়্যাল ব্লু ব্যাকগ্রাউন্ড, সাদা কার্ড, 3D মেটালিক SM মনোগ্রাম ও SABBIR / KOREAN LANGUAGE আইকন।
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" id="downloadSvgIconBtn" class="py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#0046FF] border border-blue-200 text-xs font-extrabold">
+            ⬇️ SVG ডাউনলোড
+          </button>
+          <button type="button" id="downloadPngIconBtn" class="py-2.5 rounded-xl bg-[#0046FF] hover:bg-blue-700 text-white text-xs font-extrabold">
+            ⬇️ 512×512 PNG ডাউনলোড
+          </button>
+        </div>
+        `
+      );
+
+      document.getElementById('downloadSvgIconBtn').addEventListener('click', () => {
+        const blob = new Blob([svgCode], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'sabbir-korean-language-icon.svg';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('SVG আইকন ডাউনলোড শুরু হয়েছে।');
+      });
+
+      document.getElementById('downloadPngIconBtn').addEventListener('click', () => {
+        const img = new Image();
+        const svgUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgCode);
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 512;
+          canvas.height = 512;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, 512, 512);
+          canvas.toBlob((pngBlob) => {
+            if (!pngBlob) return;
+            const pUrl = URL.createObjectURL(pngBlob);
+            const a = document.createElement('a');
+            a.href = pUrl;
+            a.download = 'sabbir-korean-language-icon-512.png';
+            a.click();
+            URL.revokeObjectURL(pUrl);
+            showToast('512×512 PNG আইকন ডাউনলোড হয়েছে!');
+          }, 'image/png');
+        };
+        img.src = svgUrl;
+      });
+    }
+
+    function runCacheAndVersionCheck() {
+      const storageCount = localStorage.length;
+      document.getElementById('welcomeSubStatus').textContent =
+        `ভার্সন ${APP_VERSION} সক্রিয় • লোকাল ডাটা আইটেম: ${storageCount}টি • সব মডিউল প্রস্তুত।`;
+      showToast(`ভার্সন ${APP_VERSION} যাচাই সম্পন্ন (লোকাল স্টোরেজ: ${storageCount} আইটেম)।`);
+    }
+
+    // ==================== INITIALIZATION ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      applyBrandIcons();
+      buildPatternGrid();
+      shufflePinKeypad();
+      renderPinDots();
+      updateLockStatusBanner();
+
+      // Lockout countdown interval
+      lockoutInterval = setInterval(() => {
+        if (isLockedOutNow()) {
+          updateLockStatusBanner();
+        }
+      }, 1000);
+
+      // Lock screen controls
+      document.getElementById('hidePatternsToggleBtn').addEventListener('click', () => {
+        const cur = localStorage.getItem(KEYS.hidePattern) === '1';
+        localStorage.setItem(KEYS.hidePattern, cur ? '0' : '1');
+        renderPatternVisuals();
+      });
+
+      document.getElementById('changePatternBtn').addEventListener('click', openOwnerSetupModal);
+      document.getElementById('selectLoginMethodBtn').addEventListener('click', openLoginMethodPickerModal);
+      document.getElementById('closeSecurityModalBtn').addEventListener('click', closeSecurityModal);
+
+      document.getElementById('pinClearBtn').addEventListener('click', () => {
+        enteredPinDigits = [];
+        renderPinDots();
+      });
+
+      document.getElementById('pinVerifyBtn').addEventListener('click', () => {
+        if (enteredPinDigits.length === 4) {
+          verifyEnteredPin();
+        } else {
+          showToast('৪ সংখ্যার PIN পূর্ণ করুন।');
+        }
+      });
+
+      document.getElementById('bioAuthBtn').addEventListener('click', verifyRealBiometric);
+      document.getElementById('bioEnrollBtn').addEventListener('click', enrollRealBiometric);
+
+      // Main shell header & banner buttons
+      document.getElementById('openAiKeyBtn').addEventListener('click', openGeminiKeyModal);
+      document.getElementById('openIconExporterBtn').addEventListener('click', openIconExporterModal);
+      document.getElementById('lockNowBtn').addEventListener('click', openLockScreen);
+      document.getElementById('cacheCheckBtn').addEventListener('click', runCacheAndVersionCheck);
+      document.getElementById('securityCenterBtn').addEventListener('click', openOwnerSetupModal);
+      document.getElementById('stopAudioBtnTop').addEventListener('click', stopKoreanSpeech);
+
+      // Navigation tabs
+      document.querySelectorAll('.nav-pill, .bottom-nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          switchMainTab(btn.dataset.tab);
+        });
+      });
+
+      // Reader controls
+      document.getElementById('modeChaptersBtn').addEventListener('click', () => {
+        readerViewMode = 'chapters';
+        document.getElementById('modeChaptersBtn').className = 'px-3.5 py-2 rounded-xl bg-[#0046FF] text-white text-xs font-extrabold';
+        document.getElementById('modePartsBtn').className = 'px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold hover:bg-slate-200';
+        renderChapterSelectorGrid();
+        renderActiveChapterReader();
+      });
+
+      document.getElementById('modePartsBtn').addEventListener('click', () => {
+        readerViewMode = 'parts';
+        document.getElementById('modePartsBtn').className = 'px-3.5 py-2 rounded-xl bg-[#0046FF] text-white text-xs font-extrabold';
+        document.getElementById('modeChaptersBtn').className = 'px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold hover:bg-slate-200';
+        renderChapterSelectorGrid();
+        renderActiveChapterReader();
+      });
+
+      renderChapterSelectorGrid();
+      renderActiveChapterReader();
+
+      // 6-Step Translator & Analyzer controls
+      document.getElementById('runSixStepBtn').addEventListener('click', () => {
+        runSixStepAnalysis(document.getElementById('universalQueryInput').value);
+      });
+      document.getElementById('universalQueryInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          runSixStepAnalysis(e.target.value);
+        }
+      });
+      document.getElementById('speakQueryBtn').addEventListener('click', () => {
+        speakKorean(document.getElementById('universalQueryInput').value, 0.94);
+      });
+      document.querySelectorAll('.sample-word-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const word = chip.textContent.trim();
+          document.getElementById('universalQueryInput').value = word;
+          runSixStepAnalysis(word);
+        });
+      });
+      runSixStepAnalysis('출입국관리소');
+
+      // Camera & Photo Scanner controls
+      document.getElementById('cameraCaptureInput').addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) handleImageFileSelection(e.target.files[0]);
+      });
+      document.getElementById('galleryUploadInput').addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) handleImageFileSelection(e.target.files[0]);
+      });
+      document.getElementById('clearScannedImageBtn').addEventListener('click', () => {
+        latestScannedBase64 = null;
+        document.getElementById('scannedImagePreviewWrap').classList.add('hidden');
+        document.getElementById('scannedImagePreview').src = '';
+      });
+      document.getElementById('loadSamplePageBtn').addEventListener('click', () => {
+        document.getElementById('scannedPageText').value = SAMPLE_SCAN_TEXT;
+        analyzeScannedPageText();
+      });
+      document.getElementById('analyzePageBtn').addEventListener('click', analyzeScannedPageText);
+      document.getElementById('scannedPageText').value = SAMPLE_SCAN_TEXT;
+      analyzeScannedPageText();
+
+      // Quiz & 10-column Wongoji controls
+      renderQuiz();
+      document.getElementById('wongojiInput').addEventListener('input', renderWongojiGrid);
+      document.getElementById('speakWongojiBtn').addEventListener('click', () => {
+        speakKorean(document.getElementById('wongojiInput').value, 0.92);
+      });
+      renderWongojiGrid();
+
+      // Blank Sample Form Guide controls
+      document.querySelectorAll('.form-selector-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.form-selector-btn').forEach((b) => {
+            b.className = 'form-selector-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold whitespace-nowrap hover:bg-slate-200';
+          });
+          btn.className = 'form-selector-btn px-3.5 py-2 rounded-xl bg-[#0046FF] text-white text-xs font-extrabold whitespace-nowrap';
+          renderFormGuide(btn.dataset.form);
+        });
+      });
+      renderFormGuide('e74');
+    });
+  </script>
+</body>
+</html>
+```

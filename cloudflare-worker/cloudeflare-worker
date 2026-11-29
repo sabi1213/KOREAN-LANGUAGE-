@@ -1,0 +1,78 @@
+export default {
+  async fetch(request, env) {
+    const corsHeaders = {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type"
+    };
+
+    if (request.method === "OPTIONS") {
+      return new Response(null, { headers: corsHeaders });
+    }
+
+    if (request.method !== "POST") {
+      return new Response("Method Not Allowed", { status: 405, headers: corsHeaders });
+    }
+
+    try {
+      const body = await request.json().catch(() => ({}));
+      const word = String(body.word || body.text || body.query || "").trim();
+      const mode = String(body.mode || "ko").trim();
+
+      if (!word) {
+        return Response.json(
+          { error: "শব্দ বা বাক্য লিখুন।" },
+          { status: 400, headers: corsHeaders }
+        );
+      }
+
+      if (!env.OPENAI_API_KEY) {
+        return Response.json(
+          { error: "Cloudflare Worker-এ OPENAI_API_KEY Secret সেট করা হয়নি।" },
+          { status: 500, headers: corsHeaders }
+        );
+      }
+
+      const apiRes = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${env.OPENAI_API_KEY}`
+        },
+        body: JSON.stringify({
+          model: "gpt-4o-mini",
+          temperature: 0.35,
+          messages: [
+            {
+              role: "system",
+              content:
+                "You are a helpful Korean-Bengali-English dictionary and language tutor. Given a Korean word, verb, slang, or phrase (or input in another mode), reply clearly in Bengali and English using this exact structure:\n1) বাংলা অর্থ:\n2) English Meaning:\n3) উচ্চারণ / Pronunciation:\n4) ব্যবহার ও ব্যাখ্যা (Usage & Note):\n5) উদাহরণ বাক্য (Example Sentence): Korean + বাংলা + English."
+            },
+            {
+              role: "user",
+              content: `Word/Phrase: ${word}\nMode: ${mode}`
+            }
+          ]
+        })
+      });
+
+      const data = await apiRes.json();
+      if (!apiRes.ok) {
+        return Response.json(
+          { error: data?.error?.message || "OpenAI API থেকে উত্তর আসেনি।" },
+          { status: 500, headers: corsHeaders }
+        );
+      }
+
+      const reply =
+        data?.choices?.[0]?.message?.content?.trim() || "কোনো উত্তর পাওয়া যায়নি।";
+
+      return Response.json({ result: reply, reply }, { headers: corsHeaders });
+    } catch (err) {
+      return Response.json(
+        { error: err?.message || "সার্ভার ত্রুটি হয়েছে।" },
+        { status: 500, headers: corsHeaders }
+      );
+    }
+  }
+};

@@ -607,7 +607,7 @@
       border-radius: var(--radius-md);
       padding: 15px;
       white-space: pre-wrap;
-      line-height: 1.8;
+      line-height: 1.85;
       font-size: 0.94rem;
     }
 
@@ -1053,13 +1053,24 @@
       <!-- VIEW 7: SETTINGS -->
       <section id="view-settings" class="app-view hidden">
         <div class="card">
+          <div class="section-title bn">✨ Google Gemini API Key (ফ্রি বিস্তারিত ব্যাখ্যার জন্য)</div>
+          <p class="muted bn" style="margin-bottom:8px;">
+            ক্রেডিট ছাড়া শব্দের ভাঙন, উচ্চারণ, হান্জা ও উদাহরণ বাক্যসহ বিস্তারিত ব্যাখ্যা পেতে <strong>aistudio.google.com</strong> থেকে আপনার Gemini API Key এখানে বসিয়ে সংরক্ষণ করুন।
+          </p>
+          <div class="search-row">
+            <input type="password" id="settingsGeminiKey" placeholder="AIzaSy..." />
+            <button type="button" class="btn btn-primary bn" id="saveGeminiKeyBtn">সংরক্ষণ</button>
+          </div>
+        </div>
+
+        <div class="card">
           <div class="section-title bn">🤖 OpenAI API Key</div>
           <p class="muted bn" style="margin-bottom:8px;">
-            আপনার OpenAI API Key এখানে সংরক্ষণ করুন।
+            আপনার OpenAI API Key এখানে সংরক্ষণ করুন (Billing ক্রেডিট থাকলে কাজ করবে)।
           </p>
           <div class="search-row">
             <input type="password" id="settingsOpenAiKey" placeholder="sk-proj-..." />
-            <button type="button" class="btn btn-primary bn" id="saveOpenAiKeyBtn">সংরক্ষণ</button>
+            <button type="button" class="btn btn-secondary bn" id="saveOpenAiKeyBtn">সংরক্ষণ</button>
           </div>
         </div>
 
@@ -1144,6 +1155,7 @@
   <script>
     const WORKER_URL = "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev";
     const DEFAULT_OPENAI_KEY = "Sk-proj-Zykxvzls7AGkWOoAcISo_uBrfricioxzOTyp_NlWYkQT5xO7xxl7r_Ou0s-XOR2bRjrjGFBUUHT3BlbkFJeQ3eJ0mqRu6aQdmPuAx2Ss-OaTnLshCt2bcU2zKyN4Q9c_hlyjhg8yUgA6pQz3NOpBGv2mUKwA";
+    const DEFAULT_GEMINI_KEY = "";
     const CUSTOM_LOGO_URL = "";
     const CUSTOM_WEBSITE_URL = "";
 
@@ -1235,7 +1247,8 @@
       history: "skl_ai_history_v2",
       settings: "skl_ai_settings_v2",
       auth: "skl_ai_auth_v2",
-      openaiKey: "skl_openai_api_key_v1"
+      openaiKey: "skl_openai_api_key_v1",
+      geminiKey: "skl_gemini_api_key_v1"
     };
 
     const SEED_VOCABULARY = [
@@ -1266,6 +1279,9 @@
 
     if (!localStorage.getItem(STORE_KEYS.openaiKey) && DEFAULT_OPENAI_KEY) {
       localStorage.setItem(STORE_KEYS.openaiKey, DEFAULT_OPENAI_KEY);
+    }
+    if (!localStorage.getItem(STORE_KEYS.geminiKey) && DEFAULT_GEMINI_KEY) {
+      localStorage.setItem(STORE_KEYS.geminiKey, DEFAULT_GEMINI_KEY);
     }
 
     let vocabList = loadJson(STORE_KEYS.vocab, null);
@@ -1589,6 +1605,53 @@
       return out.trim();
     }
 
+    function buildDetailedPrompt(word, mode) {
+      return `You are a comprehensive Korean-Bengali-English dictionary and language tutor.
+Analyze the word/phrase "${word}" (Mode: ${mode}).
+Respond in clean Bengali with Korean and English terms using this exact structured format:
+
+🇰🇷 শব্দ/বাক্য: ...
+🔊 উচ্চারণ ও Romanization: ...
+🧩 শব্দের গঠন / হান্জা (Hanja) বা মূল অর্থ: ...
+🇧🇩 বাংলা অর্থ: ...
+🇺🇸 English Meaning: ...
+📌 ব্যবহার, প্রেক্ষাপট ও ব্যাকরণ নোট: ...
+💬 উদাহরণ বাক্য:
+1) [Korean sentence]
+   - উচ্চারণ: [Romanization]
+   - বাংলা: [Bengali meaning]
+   - English: [English meaning]
+2) [Korean sentence]
+   - উচ্চারণ: [Romanization]
+   - বাংলা: [Bengali meaning]
+   - English: [English meaning]
+💡 মনে রাখার টিপস: ...`;
+    }
+
+    async function callGeminiDetailed(word, mode, geminiKey) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(geminiKey)}`;
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [
+            {
+              parts: [{ text: buildDetailedPrompt(word, mode) }]
+            }
+          ],
+          generationConfig: { temperature: 0.35 }
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data?.error?.message || "Gemini API error");
+      }
+      const parts = data?.candidates?.[0]?.content?.parts || [];
+      const text = parts.map((p) => p.text || "").join("\n").trim();
+      if (!text) throw new Error("Gemini থেকে কোনো উত্তর পাওয়া যায়নি।");
+      return text;
+    }
+
     async function searchAIWord(overrideWord = null, overrideLang = null, navigateToDict = false) {
       const wordInput = document.getElementById("wordInput");
       const languageMode = document.getElementById("languageMode");
@@ -1613,40 +1676,39 @@
 
       searchBtn.disabled = true;
       searchBtn.textContent = "খুঁজছে...";
-      resultBox.textContent = `"${word}"-এর অর্থ ও বিস্তারিত তথ্য খোঁজা হচ্ছে...`;
+      resultBox.textContent = `"${word}"-এর বিস্তারিত অর্থ, উচ্চারণ ও উদাহরণ তৈরি করা হচ্ছে...`;
 
-      const apiKey = (localStorage.getItem(STORE_KEYS.openaiKey) || "").trim();
+      const geminiKey = (localStorage.getItem(STORE_KEYS.geminiKey) || "").trim();
+      const openaiKey = (localStorage.getItem(STORE_KEYS.openaiKey) || "").trim();
       const hasValidWorker = WORKER_URL && WORKER_URL.trim() && !WORKER_URL.includes("YOUR-WORKER-NAME");
 
       try {
-        if (apiKey) {
+        if (geminiKey) {
+          resultBox.textContent = await callGeminiDetailed(word, languageMode.value, geminiKey);
+          return;
+        }
+
+        if (openaiKey) {
           const res = await fetch("https://api.openai.com/v1/chat/completions", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
-              "Authorization": `Bearer ${apiKey}`
+              "Authorization": `Bearer ${openaiKey}`
             },
             body: JSON.stringify({
               model: "gpt-4o-mini",
               messages: [
-                {
-                  role: "system",
-                  content: "You are an expert Korean-Bengali-English dictionary and language tutor. For any Korean word, phrase, verb, slang, or sentence, provide clear Bengali meaning, English meaning, pronunciation/romanization, Hanja/word origin if relevant, usage/grammar note, and 2 natural Korean example sentences with Bengali and English translations."
-                },
-                {
-                  role: "user",
-                  content: `Word/Phrase: ${word}\nMode: ${languageMode.value}`
-                }
+                { role: "system", content: "You are an expert Korean-Bengali-English dictionary and language tutor." },
+                { role: "user", content: buildDetailedPrompt(word, languageMode.value) }
               ],
-              temperature: 0.4
+              temperature: 0.35
             })
           });
           const data = await res.json();
-          if (!res.ok) {
-            throw new Error(data?.error?.message || "OpenAI API error");
+          if (res.ok && data?.choices?.[0]?.message?.content) {
+            resultBox.textContent = data.choices[0].message.content.trim();
+            return;
           }
-          resultBox.textContent = data?.choices?.[0]?.message?.content?.trim() || "কোনো উত্তর পাওয়া যায়নি।";
-          return;
         }
 
         if (hasValidWorker) {
@@ -1656,11 +1718,10 @@
             body: JSON.stringify({ word, mode: languageMode.value })
           });
           const wData = await wRes.json();
-          if (!wRes.ok) {
-            throw new Error(wData?.error || "Worker request failed");
+          if (wRes.ok && (wData.result || wData.reply)) {
+            resultBox.textContent = (wData.result || wData.reply).trim();
+            return;
           }
-          resultBox.textContent = wData.result || wData.reply || "কোনো উত্তর পাওয়া যায়নি।";
-          return;
         }
 
         const localMatch = vocabList.find((v) => v.kr === word || v.bnMain.includes(word) || v.enMain.toLowerCase() === word.toLowerCase());
@@ -1704,6 +1765,7 @@
         if (localMatch && localMatch.note) {
           lines.push(`📝 ব্যবহার / উদাহরণ: ${localMatch.note}`);
         }
+        lines.push(`\n💡 পূর্ণ বিস্তারিত ব্যাখ্যা (উচ্চারণ, হান্জা, গঠন ও উদাহরণ বাক্য) পেতে সেটিংস-এ ফ্রি Google Gemini API Key যুক্ত করুন।`);
         resultBox.textContent = lines.join("\n");
       } catch (err) {
         resultBox.textContent = `সমস্যা হয়েছে: ${err.message || "ইন্টারনেট সংযোগ পরীক্ষা করুন।"}`;
@@ -2290,6 +2352,7 @@
       document.getElementById("settingsThemeSelect").value = appSettings.theme;
       document.getElementById("settingsGuestSelect").value = appSettings.guestEnabled ? "enabled" : "disabled";
       document.getElementById("settingsOpenAiKey").value = localStorage.getItem(STORE_KEYS.openaiKey) || "";
+      document.getElementById("settingsGeminiKey").value = localStorage.getItem(STORE_KEYS.geminiKey) || "";
     }
 
     window.addEventListener("beforeinstallprompt", (e) => {
@@ -2469,6 +2532,17 @@
       };
       document.getElementById("homeClearHistoryBtn").addEventListener("click", clearHistHandler);
       document.getElementById("clearHistoryPageBtn").addEventListener("click", clearHistHandler);
+
+      document.getElementById("saveGeminiKeyBtn").addEventListener("click", () => {
+        const val = document.getElementById("settingsGeminiKey").value.trim();
+        if (val) {
+          localStorage.setItem(STORE_KEYS.geminiKey, val);
+          showToast("Google Gemini API Key সংরক্ষিত হয়েছে।");
+        } else {
+          localStorage.removeItem(STORE_KEYS.geminiKey);
+          showToast("Gemini API Key মুছে ফেলা হয়েছে।");
+        }
+      });
 
       document.getElementById("saveOpenAiKeyBtn").addEventListener("click", () => {
         const val = document.getElementById("settingsOpenAiKey").value.trim();

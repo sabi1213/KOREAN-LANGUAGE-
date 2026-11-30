@@ -31,7 +31,6 @@
       --radius-md: 14px;
       --radius-sm: 10px;
     }
-
     [data-theme="dark"] {
       --bg-app: #071120;
       --bg-card: #0F1E36;
@@ -43,14 +42,7 @@
       --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35);
       --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: 'Plus Jakarta Sans', 'Hind Siliguri', 'Noto Sans KR', sans-serif;
       background-color: var(--bg-app);
@@ -59,7 +51,6 @@
       line-height: 1.55;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
-
     .kr { font-family: 'Noto Sans KR', 'Plus Jakarta Sans', sans-serif; }
     .bn { font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif; }
     .hidden { display: none !important; }
@@ -79,47 +70,23 @@
       text-align: center;
       transition: opacity 0.4s ease, transform 0.4s ease;
     }
-
-    #splashScreen.fade-out {
-      opacity: 0;
-      transform: scale(1.04);
-      pointer-events: none;
-    }
-
+    #splashScreen.fade-out { opacity: 0; transform: scale(1.04); pointer-events: none; }
     .brand-logo-frame {
-      width: 112px;
-      height: 112px;
-      border-radius: 28px;
+      width: 104px;
+      height: 104px;
+      border-radius: 26px;
       background: var(--white);
-      padding: 8px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--royal-blue);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
       border: 3px solid rgba(255, 255, 255, 0.88);
     }
-
-    .brand-logo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 18px;
-    }
-
-    .splash-title {
-      margin-top: 18px;
-      font-size: 1.4rem;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-    }
-
-    .splash-sub {
-      margin-top: 6px;
-      font-size: 0.9rem;
-      color: #DBEAFE;
-    }
-
+    .splash-title { margin-top: 18px; font-size: 1.45rem; font-weight: 800; letter-spacing: 0.4px; }
+    .splash-sub { margin-top: 6px; font-size: 0.92rem; color: #DBEAFE; }
     .splash-loader {
       margin-top: 22px;
       width: 160px;
@@ -128,7 +95,6 @@
       background: rgba(255, 255, 255, 0.22);
       overflow: hidden;
     }
-
     .splash-loader-bar {
       width: 65%;
       height: 100%;
@@ -136,326 +102,167 @@
       border-radius: 999px;
       animation: pulseBar 1.1s infinite ease-in-out;
     }
+    @keyframes pulseBar { 0%, 100% { transform: translateX(-35%); } 50% { transform: translateX(95%); } }
 
-    @keyframes pulseBar {
-      0%, 100% { transform: translateX(-35%); }
-      50% { transform: translateX(95%); }
-    }
-
-    /* ==================== ROYAL BLUE LOCK SCREEN ==================== */
-    #authScreen {
-      position: fixed;
-      inset: 0;
-      z-index: 9000;
-      background: radial-gradient(circle at top right, #1D4ED8 0%, var(--royal-blue) 45%, var(--navy) 100%);
+    /* ==================== LOCK SCREEN ==================== */
+    #lockScreen {
+      min-height: 100vh;
+      background: linear-gradient(155deg, var(--royal-blue-dark) 0%, var(--royal-blue) 52%, var(--navy) 100%);
       color: var(--white);
-      overflow-y: auto;
-      padding: 20px 18px 36px;
       display: flex;
-      flex-direction: column;
       align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
     }
-
-    .auth-shell {
+    .lock-card {
       width: 100%;
-      max-width: 440px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      max-width: 430px;
+      background: rgba(11, 25, 44, 0.68);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 26px;
+      padding: 24px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+      text-align: center;
     }
-
-    .auth-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: rgba(11, 25, 44, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: var(--radius-lg);
-      padding: 14px;
-    }
-
-    .auth-fixed-brand {
-      font-size: 1.1rem;
-      font-weight: 900;
-      color: #FFFFFF;
-    }
-
-    .auth-fixed-sub {
-      font-size: 0.82rem;
-      color: #FDE047;
-      margin-top: 3px;
+    .lock-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(96, 165, 250, 0.2);
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      color: #DBEAFE;
+      font-size: 0.78rem;
       font-weight: 700;
+      margin-bottom: 10px;
     }
+    .lock-card h1 { font-size: 1.32rem; font-weight: 800; }
+    .lock-subtitle { font-size: 0.86rem; color: #CBD5E1; margin-top: 4px; margin-bottom: 16px; }
 
-    .auth-banner {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: var(--radius-md);
-      padding: 11px 13px;
-      font-size: 0.82rem;
-      color: #EFF6FF;
+    .method-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 14px;
     }
-
-    .auth-card {
-      background: rgba(11, 25, 44, 0.58);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-    }
-
-    .pattern-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      font-size: 0.88rem;
-      gap: 8px;
-    }
-
-    .switch-label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .method-tab {
+      border: none;
+      background: transparent;
+      color: #CBD5E1;
+      padding: 8px 4px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
       cursor: pointer;
-      user-select: none;
-      white-space: nowrap;
     }
+    .method-tab.active { background: var(--white); color: var(--royal-blue); }
 
-    .pattern-board-wrap {
+    .pattern-wrap {
       position: relative;
-      width: 276px;
-      height: 276px;
-      margin: 6px auto;
+      width: 246px;
+      height: 246px;
+      margin: 10px auto;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
       touch-action: none;
       user-select: none;
     }
-
-    #patternCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 2;
-    }
-
+    #patternSvg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     .pattern-grid {
       position: relative;
-      z-index: 3;
-      width: 100%;
-      height: 100%;
+      z-index: 2;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
+      width: 100%;
+      height: 100%;
+      place-items: center;
     }
-
-    .pattern-cell {
+    .pattern-dot {
+      width: 58px;
+      height: 58px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
     }
-
-    .pattern-dot {
+    .pattern-dot-inner {
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.92);
-      box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.14);
-      transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      background: rgba(255, 255, 255, 0.32);
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .pattern-dot.selected .pattern-dot-inner {
+      background: #93C5FD;
+      border-color: #FFFFFF;
+      transform: scale(1.35);
+      box-shadow: 0 0 14px rgba(147, 197, 253, 0.9);
     }
 
-    .pattern-cell.active .pattern-dot {
-      transform: scale(1.25);
-      background: #FDE047;
-      box-shadow: 0 0 0 12px rgba(253, 224, 71, 0.25);
+    .lock-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      font-size: 1rem;
+      margin-bottom: 10px;
+      outline: none;
     }
+    .lock-input::placeholder { color: #CBD5E1; }
 
-    .auth-footer-links {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 6px;
-      flex-wrap: wrap;
-    }
+    .lock-status { min-height: 22px; font-size: 0.84rem; font-weight: 600; margin-top: 8px; }
+    .lock-status.err { color: #FCA5A5; }
+    .lock-status.ok { color: #86EFAC; }
+    .lock-actions { display: flex; justify-content: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
 
-    .link-btn {
-      background: none;
-      border: none;
-      color: #DBEAFE;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 5px 2px;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .link-btn:hover { color: var(--white); }
-
-    .auth-status-msg {
-      min-height: 22px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      text-align: center;
-      color: #FDE047;
-    }
-
-    .auth-status-msg.error { color: #FCA5A5; }
-    .auth-status-msg.success { color: #86EFAC; }
-
-    /* ==================== MAIN APP SHELL ==================== */
-    #mainApp {
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-      padding-bottom: 84px;
-    }
-
-    .top-bar {
+    /* ==================== APP SHELL ==================== */
+    header.app-header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: linear-gradient(90deg, var(--royal-blue-dark) 0%, var(--royal-blue) 60%, var(--navy) 100%);
+      z-index: 50;
+      background: linear-gradient(135deg, var(--royal-blue-dark), var(--royal-blue));
       color: var(--white);
       padding: 12px 16px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-md);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-
-    .top-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .top-brand-logo {
+    .header-brand { display: flex; align-items: center; gap: 10px; }
+    .header-icon {
       width: 40px;
       height: 40px;
-      border-radius: 11px;
+      border-radius: 12px;
       background: var(--white);
-      padding: 3px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-
-    .top-brand-name {
-      font-size: 0.96rem;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .top-brand-tag {
-      font-size: 0.72rem;
-      color: #BFDBFE;
-      display: block;
-    }
-
-    .top-actions {
+      color: var(--royal-blue);
       display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .icon-btn {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: var(--white);
-      border-radius: var(--radius-sm);
-      padding: 7px 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 16px 14px;
-    }
-
-    .desktop-nav {
-      display: none;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    @media (min-width: 768px) {
-      .desktop-nav { display: flex; }
-      .bottom-nav { display: none !important; }
-      #mainApp { padding-bottom: 32px; }
-    }
-
-    .nav-pill {
-      border: 1px solid var(--border-color);
-      background: var(--bg-card);
-      color: var(--text-main);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .nav-pill.active,
-    .nav-pill:hover {
-      background: var(--royal-blue);
-      color: var(--white);
-      border-color: var(--royal-blue);
-    }
-
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 45;
-      background: var(--bg-card);
-      border-top: 1px solid var(--border-color);
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      padding: 6px 4px env(safe-area-inset-bottom, 6px);
-      box-shadow: 0 -4px 18px rgba(11, 25, 44, 0.08);
-    }
-
-    .bottom-nav-btn {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
-      padding: 4px 2px;
-      border-radius: 10px;
-      font-size: 0.65rem;
-      font-weight: 700;
-      cursor: pointer;
+      font-weight: 900;
+      font-size: 1.1rem;
     }
+    .header-title { font-size: 1.02rem; font-weight: 800; line-height: 1.2; }
+    .header-sub { font-size: 0.74rem; color: #DBEAFE; }
+    .header-btns { display: flex; align-items: center; gap: 6px; }
 
-    .bottom-nav-btn span.emoji {
-      font-size: 1.05rem;
-      line-height: 1.1;
+    main.app-main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 14px 92px;
     }
-
-    .bottom-nav-btn.active {
-      color: var(--royal-blue);
-      background: var(--light-blue);
-    }
-
-    /* ==================== CARDS & CONTROLS ==================== */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -464,1240 +271,1004 @@
       box-shadow: var(--shadow-sm);
       margin-bottom: 14px;
     }
-
-    .hero-card {
-      background: linear-gradient(135deg, var(--royal-blue) 0%, var(--navy) 100%);
-      color: var(--white);
-      border: none;
-      box-shadow: var(--shadow-md);
-    }
-
-    .section-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--royal-blue);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    [data-theme="dark"] .section-title { color: var(--sky-accent); }
-    .hero-card .section-title,
-    .hero-card h2,
-    .hero-card p { color: var(--white); }
-
-    .muted {
-      color: var(--text-muted);
-      font-size: 0.88rem;
-    }
-
-    .search-box {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .search-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    input[type="text"],
-    input[type="password"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: var(--radius-md);
-      border: 1.5px solid var(--border-color);
-      background: var(--bg-app);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.95rem;
-      outline: none;
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      border-color: var(--accent-blue);
-    }
+    .card-title { font-size: 1.04rem; font-weight: 800; color: var(--royal-blue); margin-bottom: 10px; }
+    [data-theme="dark"] .card-title { color: #93C5FD; }
 
     .btn {
       border: none;
-      border-radius: var(--radius-md);
-      padding: 10px 15px;
-      font-family: inherit;
-      font-size: 0.9rem;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
       font-weight: 700;
+      font-size: 0.88rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      text-decoration: none;
+      font-family: inherit;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
-
+    .btn:active { transform: scale(0.97); }
     .btn-primary { background: var(--royal-blue); color: var(--white); }
-    .btn-secondary { background: var(--light-blue); color: var(--royal-blue); }
-    [data-theme="dark"] .btn-secondary { color: #DBEAFE; }
-    .btn-outline { background: transparent; border: 1.5px solid var(--border-color); color: var(--text-main); }
+    .btn-subtle { background: var(--bg-subtle); color: var(--text-main); border: 1px solid var(--border-color); }
     .btn-danger { background: #FEE2E2; color: var(--danger); }
-    .btn-success { background: #DCFCE7; color: #166534; }
-    .btn-sm { padding: 7px 11px; font-size: 0.8rem; border-radius: var(--radius-sm); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.16); color: var(--white); padding: 8px 10px; font-size: 0.82rem; }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
 
-    .chips-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 8px;
-    }
-
-    .chip {
+    .input-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .field, select.field, textarea.field {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
       background: var(--bg-subtle);
       color: var(--text-main);
-      border: 1px solid var(--border-color);
-      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+    }
+    .field:focus { border-color: var(--accent-blue); }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .chip {
+      padding: 6px 11px;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
+      background: var(--light-blue);
+      color: var(--royal-blue);
+      border: 1px solid var(--border-color);
+      font-size: 0.78rem;
+      font-weight: 700;
       cursor: pointer;
     }
+    [data-theme="dark"] .chip { color: #BFDBFE; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
+    /* ==================== ANALYSIS DETAIL ==================== */
+    .analysis-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
     }
-
-    @media (min-width: 640px) {
-      .grid-2 { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+    .analysis-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
       gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 12px;
     }
-
-    @media (min-width: 640px) {
-      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .word-title-kr { font-size: 1.48rem; font-weight: 900; color: var(--royal-blue); }
+    [data-theme="dark"] .word-title-kr { color: #93C5FD; }
+    .word-type-badge {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--light-blue);
+      color: var(--royal-blue);
+      font-size: 0.78rem;
+      font-weight: 800;
+      border: 1px solid var(--border-color);
     }
+    [data-theme="dark"] .word-type-badge { color: #DBEAFE; }
 
-    .stat-box {
+    .analysis-block { margin-bottom: 12px; }
+    .analysis-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--royal-blue);
+      margin-bottom: 3px;
+    }
+    [data-theme="dark"] .analysis-label { color: #93C5FD; }
+    .analysis-highlight { font-size: 1.02rem; font-weight: 700; }
+    .analysis-body { font-size: 0.91rem; white-space: pre-line; }
+
+    .sub-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .sub-card.clickable { cursor: pointer; }
+    .sub-card.clickable:hover { border-color: var(--accent-blue); }
+
+    /* ==================== STATS & GRID ==================== */
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 640px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+    .stat-tile {
       background: var(--bg-subtle);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
       padding: 12px;
+      text-align: center;
     }
-
-    .stat-num {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--royal-blue);
-    }
-
-    [data-theme="dark"] .stat-num { color: var(--sky-accent); }
-
-    .ai-result-box {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 15px;
-      white-space: pre-wrap;
-      line-height: 1.85;
-      font-size: 0.94rem;
-    }
+    .stat-val { font-size: 1.4rem; font-weight: 900; color: var(--royal-blue); }
+    [data-theme="dark"] .stat-val { color: #93C5FD; }
+    .stat-lbl { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
 
     .vocab-item {
-      border: 1px solid var(--border-color);
       background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
       padding: 12px;
       margin-bottom: 10px;
     }
+    .vocab-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 
-    .flashcard-box {
-      min-height: 210px;
-      border-radius: var(--radius-lg);
-      background: linear-gradient(145deg, var(--royal-blue) 0%, var(--navy) 100%);
+    /* ==================== FLASHCARD ==================== */
+    .flashcard {
+      background: linear-gradient(135deg, var(--royal-blue), var(--navy));
       color: var(--white);
-      padding: 22px;
+      border-radius: 20px;
+      padding: 36px 20px;
+      text-align: center;
+      cursor: pointer;
+      min-height: 190px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: var(--shadow-md);
-      user-select: none;
+      margin-bottom: 12px;
     }
+
+    /* ==================== BOTTOM NAV ==================== */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 4px;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.08);
+    }
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 4px 6px;
+      cursor: pointer;
+      border-radius: 10px;
+      font-family: inherit;
+    }
+    .nav-item.active { color: var(--royal-blue); background: var(--light-blue); }
+    [data-theme="dark"] .nav-item.active { color: #93C5FD; }
 
     .toast {
       position: fixed;
-      top: 66px;
+      bottom: 76px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 9998;
       background: var(--navy);
       color: var(--white);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 9px 16px;
+      padding: 10px 18px;
       border-radius: 999px;
       font-size: 0.84rem;
-      font-weight: 600;
-      box-shadow: var(--shadow-md);
-      max-width: 92vw;
-      text-align: center;
+      font-weight: 700;
+      z-index: 999;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 9500;
-      background: rgba(7, 17, 32, 0.72);
+      background: rgba(7, 17, 32, 0.68);
+      z-index: 900;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
-
-    .modal-card {
+    .modal-box {
       width: 100%;
-      max-width: 470px;
-      max-height: 88vh;
-      overflow-y: auto;
+      max-width: 440px;
       background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
+      border-radius: 22px;
       padding: 18px;
-      box-shadow: var(--shadow-md);
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      background: var(--light-blue);
-      color: var(--royal-blue);
-    }
-
-    .qr-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      background: #FFFFFF;
-      border-radius: var(--radius-md);
       border: 1px solid var(--border-color);
-      margin: 10px 0;
+      max-height: 90vh;
+      overflow-y: auto;
     }
   </style>
 </head>
 <body>
 
   <!-- ==================== SPLASH SCREEN ==================== -->
-  <div id="splashScreen" role="dialog" aria-label="Splash Screen">
-    <div class="brand-logo-frame">
-      <img class="app-logo-img" alt="SABBIR KOREAN LANGUAGE Logo" />
-    </div>
+  <div id="splashScreen">
+    <div class="brand-logo-frame kr">한</div>
     <div class="splash-title">SABBIR KOREAN LANGUAGE</div>
-    <div class="splash-sub bn">কোরিয়ান, বাংলা ও ইংরেজি শব্দকোষ ও ভাষাশিক্ষা</div>
+    <div class="splash-sub">কোরিয়ান • বাংলা • English অভিধান ও অনুশীলন</div>
     <div class="splash-loader"><div class="splash-loader-bar"></div></div>
   </div>
 
-  <!-- ==================== ROYAL BLUE LOCK SCREEN ==================== -->
-  <div id="authScreen" class="hidden" role="dialog" aria-label="App Lock Screen">
-    <div class="auth-shell">
-      <div class="auth-top">
-        <div>
-          <div class="auth-fixed-brand">SABBIR KOREAN LANGUAGE</div>
-          <div class="auth-fixed-sub bn">🔒 ব্যক্তিগত অ্যাপ লক • প্রবেশ করলে পানির সাউন্ড বাজবে</div>
-        </div>
-        <div class="brand-logo-frame" style="width:64px;height:64px;border-radius:16px;padding:3px;">
-          <img class="app-logo-img" alt="Logo" />
-        </div>
+  <!-- ==================== LOCK SCREEN ==================== -->
+  <section id="lockScreen" class="hidden">
+    <div class="lock-card">
+      <div class="lock-badge">🔒 SABBIR PRIVATE KOREAN VAULT</div>
+      <h1>SABBIR KOREAN LANGUAGE</h1>
+      <p class="lock-subtitle">আপনার ব্যক্তিগত কোরিয়ান ডিকশনারি ও নোটবুক</p>
+
+      <div class="method-tabs">
+        <button class="method-tab active" data-method="pattern" onclick="selectAuthMethod('pattern')">Pattern</button>
+        <button class="method-tab" data-method="pin" onclick="selectAuthMethod('pin')">PIN</button>
+        <button class="method-tab" data-method="password" onclick="selectAuthMethod('password')">Password</button>
+        <button class="method-tab" data-method="guest" onclick="selectAuthMethod('guest')">Guest</button>
       </div>
 
-      <div class="auth-banner bn">
-        <strong>অ্যাপ লক:</strong> প্রথমে প্যাটার্ন / PIN / Password দিয়ে লগইন করুন। লগইন সফল হলে পানির ফোঁটার মতো শব্দ হবে।
-      </div>
-
-      <div id="authStatusMsg" class="auth-status-msg bn"></div>
-
-      <div id="patternModeBox" class="auth-card">
-        <div class="pattern-controls">
-          <span id="patternPromptLabel" class="bn" style="font-weight:700;">প্যাটার্ন এঁকে আনলক করুন</span>
-          <label class="switch-label">
-            <input type="checkbox" id="hidePatternsCheckbox" />
-            <span>Hide Patterns</span>
-          </label>
-        </div>
-
-        <div class="pattern-board-wrap" id="patternBoardWrap">
-          <canvas id="patternCanvas" width="276" height="276"></canvas>
+      <!-- Pattern Panel -->
+      <div id="authPanelPattern">
+        <div class="pattern-wrap" id="patternWrap">
+          <svg id="patternSvg"></svg>
           <div class="pattern-grid" id="patternGrid"></div>
         </div>
-
-        <div id="patternSetupActions" class="hidden" style="display:flex;gap:8px;margin-top:10px;justify-content:center;flex-wrap:wrap;">
-          <button type="button" class="btn btn-secondary btn-sm bn" id="clearPatternDraftBtn">প্যাটার্ন মুছুন</button>
-          <button type="button" class="btn btn-primary btn-sm bn" id="confirmPatternDraftBtn">প্যাটার্ন নিশ্চিত করুন</button>
+        <div class="lock-actions">
+          <label style="font-size:0.8rem;display:flex;align-items:center;gap:5px;cursor:pointer;">
+            <input type="checkbox" id="hidePatternChk" onchange="toggleHidePattern()" /> প্যাটার্ন লুকান
+          </label>
+          <button class="btn btn-ghost btn-sm" onclick="resetDraftPattern()">রিসেট ড্রাফট</button>
         </div>
       </div>
 
-      <div id="pinModeBox" class="auth-card hidden">
-        <h3 class="bn" style="margin-bottom:10px;font-size:1rem;">PIN দিয়ে লগইন</h3>
-        <input type="password" id="pinInput" inputmode="numeric" maxlength="12" placeholder="আপনার PIN লিখুন (কমপক্ষে ৪ সংখ্যা)" style="margin-bottom:10px;" />
-        <button type="button" class="btn btn-primary bn" id="pinSubmitBtn" style="width:100%;">PIN দিয়ে প্রবেশ করুন</button>
+      <!-- PIN Panel -->
+      <div id="authPanelPin" class="hidden">
+        <input type="password" inputmode="numeric" id="pinInput" class="lock-input" placeholder="কমপক্ষে ৪ সংখ্যার PIN লিখুন..." />
+        <button class="btn btn-primary" style="width:100%" onclick="submitPin()">PIN আনলক / সেট</button>
       </div>
 
-      <div id="passwordModeBox" class="auth-card hidden">
-        <h3 class="bn" style="margin-bottom:10px;font-size:1rem;">Password দিয়ে লগইন</h3>
-        <input type="password" id="passwordInput" placeholder="আপনার Password লিখুন" style="margin-bottom:10px;" />
-        <button type="button" class="btn btn-primary bn" id="passwordSubmitBtn" style="width:100%;">Password দিয়ে প্রবেশ করুন</button>
+      <!-- Password Panel -->
+      <div id="authPanelPassword" class="hidden">
+        <input type="password" id="passwordInput" class="lock-input" placeholder="কমপক্ষে ৪ অক্ষরের Password লিখুন..." />
+        <button class="btn btn-primary" style="width:100%" onclick="submitPassword()">Password আনলক / সেট</button>
       </div>
 
-      <div id="guestModeBox" class="auth-card hidden">
-        <h3 class="bn" style="margin-bottom:6px;font-size:1rem;">গেস্ট মোড (Guest Mode)</h3>
-        <p class="bn" style="font-size:0.85rem;color:#DBEAFE;margin-bottom:12px;">
-          গেস্ট হিসেবে অ্যাপ দেখতে পারবেন; তবে ব্যক্তিগত লক সেটিংস পরিবর্তন সীমাবদ্ধ থাকবে।
-        </p>
-        <button type="button" class="btn btn-secondary bn" id="guestEnterBtn" style="width:100%;">গেস্ট হিসেবে প্রবেশ করুন</button>
+      <!-- Guest Panel -->
+      <div id="authPanelGuest" class="hidden">
+        <p style="font-size:0.86rem;color:#CBD5E1;margin-bottom:12px;">গেস্ট মোডে দ্রুত অনুশীলন ও শব্দ খোঁজা যাবে।</p>
+        <button class="btn btn-primary" style="width:100%" onclick="enterGuestMode()">গেস্ট হিসেবে প্রবেশ করুন</button>
       </div>
 
-      <div class="auth-footer-links">
-        <button type="button" class="link-btn" id="openChangePatternBtn">Change Pattern</button>
-        <button type="button" class="link-btn" id="openLoginMethodModalBtn">Select a Login Method</button>
-        <button type="button" class="link-btn" id="resetLockBtn">Reset Lock</button>
-      </div>
+      <div id="lockStatus" class="lock-status"></div>
     </div>
-  </div>
+  </section>
 
-  <!-- ==================== MAIN APPLICATION ==================== -->
-  <div id="mainApp" class="hidden">
-    <header class="top-bar">
-      <div class="top-brand">
-        <img class="top-brand-logo app-logo-img" alt="SABBIR KOREAN LANGUAGE" />
-        <div style="min-width:0;">
-          <div class="top-brand-name">SABBIR KOREAN LANGUAGE</div>
-          <span class="top-brand-tag bn" id="sessionBadge">লগইন সক্রিয়</span>
+  <!-- ==================== MAIN APP ==================== -->
+  <div id="appShell" class="hidden">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="header-brand">
+          <div class="header-icon kr">한</div>
+          <div>
+            <div class="header-title">SABBIR KOREAN LANGUAGE</div>
+            <div class="header-sub" id="sessionModeBadge">🔐 সুরক্ষিত সেশন</div>
+          </div>
         </div>
-      </div>
-      <div class="top-actions">
-        <button type="button" class="icon-btn" id="themeToggleBtn" title="Theme">🌙/☀️</button>
-        <button type="button" class="icon-btn bn" id="lockAppBtn" title="Lock">লক</button>
-        <button type="button" class="icon-btn bn" id="logoutAppBtn" title="Logout">লগআউট</button>
+        <div class="header-btns">
+          <button class="btn btn-ghost" onclick="toggleTheme()" title="Theme">🌓</button>
+          <button class="btn btn-ghost" onclick="lockApp('অ্যাপ লক করা হয়েছে।')">🔒 লক</button>
+        </div>
       </div>
     </header>
 
-    <div class="container">
-      <nav class="desktop-nav" aria-label="Main Navigation">
-        <button type="button" class="nav-pill active bn" data-view="home">🏠 হোম</button>
-        <button type="button" class="nav-pill bn" data-view="dictionary">🤖 শব্দকোষ</button>
-        <button type="button" class="nav-pill bn" data-view="translate">🌐 অনুবাদ</button>
-        <button type="button" class="nav-pill bn" data-view="favorites">⭐ প্রিয় শব্দ</button>
-        <button type="button" class="nav-pill bn" data-view="study">🎓 অনুশীলন</button>
-        <button type="button" class="nav-pill bn" data-view="history">🕒 ইতিহাস</button>
-        <button type="button" class="nav-pill bn" data-view="settings">⚙️ সেটিংস</button>
-      </nav>
-
-      <!-- VIEW 1: HOME -->
-      <section id="view-home" class="app-view">
-        <div class="card hero-card">
-          <h2 class="bn" style="font-size:1.3rem;font-weight:800;">SABBIR KOREAN LANGUAGE</h2>
-          <p class="bn" style="font-size:0.9rem;color:#DBEAFE;margin-top:4px;margin-bottom:14px;">
-            যেকোনো কোরিয়ান শব্দ লিখুন—বাংলা ও ইংরেজি অর্থ, উচ্চারণ, শব্দভাঙন, হান্জা/উৎপত্তি ও উদাহরণ বাক্য জানুন।
+    <main class="app-main">
+      <!-- HOME -->
+      <section id="tabHome">
+        <div class="card" style="background:linear-gradient(135deg, var(--royal-blue-dark), var(--royal-blue)); color:#fff;">
+          <div style="font-size:0.8rem;opacity:0.9;">স্বাগতম 🇰🇷</div>
+          <h2 style="font-size:1.3rem;margin:4px 0 6px;">Sabbir Korean Smart Studio</h2>
+          <p style="font-size:0.86rem;color:#DBEAFE;margin-bottom:12px;">
+            শব্দের ধরন (한자어 / 순우리말 / 외래어), ২+ অংশে শব্দভাঙন, সদৃশ শব্দ ও উদাহরণ বাক্যসহ শিখুন।
           </p>
-
-          <div class="search-box">
-            <div class="search-row">
-              <input type="text" id="homeSearchInput" class="kr bn" placeholder="কোরিয়ান শব্দ লিখুন: 사랑, 준법 투쟁, 공부하다..." />
-              <button type="button" class="btn btn-secondary bn" id="homeSearchBtn">Search</button>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-              <select id="homeSearchMode" style="max-width:240px;font-size:0.84rem;padding:8px 10px;">
-                <option value="ko" selected>[Korean → বাংলা → English]</option>
-                <option value="auto">[Auto Detect]</option>
-                <option value="en">[English → বাংলা → Korean]</option>
-                <option value="bn">[বাংলা → Korean → English]</option>
-              </select>
-              <a class="btn btn-sm btn-secondary" href="https://www.google.com" target="_blank" rel="noopener noreferrer">🔎 Google</a>
-              <a class="btn btn-sm btn-secondary" href="https://dict.naver.com" target="_blank" rel="noopener noreferrer">📚 Naver Dict</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="section-title bn">
-            <span>বন্ধুদের সাথে শেয়ার করুন, কপি করুন বা QR কোড স্ক্যান করুন। অ্যাপ ইনস্টল করুন।</span>
-          </div>
-          <div class="muted" id="homeWebsiteLinkText" style="word-break:break-all;margin-bottom:10px;font-size:0.82rem;"></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm btn-primary bn" id="shareWebsiteBtn">📤 শেয়ার করুন</button>
-            <button type="button" class="btn btn-sm btn-secondary bn" id="copyWebsiteBtn">📋 কপি করুন</button>
-            <button type="button" class="btn btn-sm btn-secondary bn" id="openQrModalBtn">🔳 QR কোড</button>
-            <button type="button" class="btn btn-sm btn-success bn" id="installAppBtn">📲 Install</button>
+            <button class="btn" style="background:#fff;color:var(--royal-blue)" onclick="switchTab('Dictionary')">🤖 শব্দ খুঁজুন</button>
+            <button class="btn btn-ghost" onclick="switchTab('Study')">🎓 অনুশীলন</button>
           </div>
         </div>
 
-        <div class="card">
-          <div class="section-title bn">
-            <span>📊 শেখার অগ্রগতি</span>
-            <span class="badge" id="progressPercentBadge">0%</span>
-          </div>
-          <div class="grid-3">
-            <div class="stat-box">
-              <div class="stat-num" id="statSavedCount">0</div>
-              <div class="muted bn">সংরক্ষিত শব্দ</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-num" id="statLearnedCount">0</div>
-              <div class="muted bn">শেখা সম্পন্ন</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-num" id="statFavCount">0</div>
-              <div class="muted bn">প্রিয় শব্দ</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="section-title bn">
-            <span>🌟 আজকের শব্দ (Daily Word)</span>
-            <button type="button" class="btn btn-sm btn-secondary bn" id="openDailyWordDetailBtn">অর্থ ও ব্যাখ্যা দেখুন</button>
-          </div>
-          <div id="dailyWordBox" class="bn"></div>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <div class="section-title bn">⚡ দ্রুত শর্টকাট</div>
-            <div class="chips-wrap">
-              <button type="button" class="chip bn" data-goto="dictionary">🤖 শব্দকোষ</button>
-              <button type="button" class="chip bn" data-goto="translate">🌐 অনুবাদক</button>
-              <button type="button" class="chip bn" data-goto="favorites">⭐ প্রিয় শব্দ</button>
-              <button type="button" class="chip bn" data-goto="study">🎓 ফ্ল্যাশকার্ড ও কুইজ</button>
-              <button type="button" class="chip bn" data-goto="history">🕒 সাম্প্রতিক অনুসন্ধান</button>
-              <button type="button" class="chip bn" data-goto="settings">⚙️ সেটিংস</button>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="section-title bn">🗂️ শব্দভাণ্ডার ক্যাটাগরি</div>
-            <div class="chips-wrap" id="homeCategoryChips"></div>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <div class="section-title bn">
-              <span>🕒 সাম্প্রতিক অনুসন্ধান</span>
-              <button type="button" class="btn btn-sm btn-outline bn" id="homeClearHistoryBtn">মুছুন</button>
-            </div>
-            <div id="homeRecentSearches" class="chips-wrap"></div>
-          </div>
-
-          <div class="card">
-            <div class="section-title bn">⭐ প্রিয় শব্দসমূহ</div>
-            <div id="homeFavoritePreview" class="chips-wrap"></div>
-          </div>
+        <div class="stats-grid">
+          <div class="stat-tile"><div class="stat-val" id="statTotal">0</div><div class="stat-lbl">মোট শব্দ</div></div>
+          <div class="stat-tile"><div class="stat-val" id="statLearned">0</div><div class="stat-lbl">শেখা হয়েছে</div></div>
+          <div class="stat-tile"><div class="stat-val" id="statFav">0</div><div class="stat-lbl">প্রিয় শব্দ</div></div>
+          <div class="stat-tile"><div class="stat-val" id="statDiff">0</div><div class="stat-lbl">কঠিন শব্দ</div></div>
         </div>
       </section>
 
-      <!-- VIEW 2: DICTIONARY -->
-      <section id="view-dictionary" class="app-view hidden">
+      <!-- DICTIONARY -->
+      <section id="tabDictionary" class="hidden">
         <div class="card">
-          <div class="section-title bn">🤖 কোরিয়ান শব্দ অনুসন্ধান</div>
-          <div class="search-box">
-            <div class="search-row">
-              <input type="text" id="wordInput" class="kr bn" placeholder="যেকোনো কোরিয়ান শব্দ বা বাক্য লিখুন..." />
-              <button type="button" id="searchBtn" class="btn btn-primary">Search</button>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-              <select id="languageMode" style="max-width:255px;font-size:0.84rem;padding:8px 10px;">
-                <option value="ko" selected>[Korean → বাংলা → English]</option>
-                <option value="auto">[Auto Detect]</option>
-                <option value="en">[English → বাংলা → Korean]</option>
-                <option value="bn">[বাংলা → Korean → English]</option>
-              </select>
-              <button type="button" class="btn btn-sm btn-outline bn" id="openAddWordModalBtn">+ সংগ্রহে শব্দ যোগ করুন</button>
-              <button type="button" class="btn btn-sm btn-secondary" id="speakSearchedWordBtn">🔊 শুনুন</button>
-              <button type="button" class="btn btn-sm btn-secondary bn" id="copyAiResultBtn">📋 কপি করুন</button>
-            </div>
+          <div class="card-title">🤖 কোরিয়ান শব্দ অনুসন্ধান ও বিশ্লেষণ</div>
+          <div class="input-row">
+            <input type="text" id="dictQuery" class="field" style="flex:1" placeholder="যেমন: 준법 투쟁, 사랑, 존중, 가족..." onkeydown="if(event.key==='Enter') searchDictionary()" />
+            <button class="btn btn-primary" onclick="searchDictionary()">🔍 খুঁজুন</button>
           </div>
 
-          <div style="margin-top:10px;">
-            <span class="muted bn" style="font-weight:700;">দ্রুত শব্দ:</span>
-            <div class="chips-wrap" id="quickSampleWords"></div>
-          </div>
-
-          <div id="externalDictLinks" class="chips-wrap" style="margin-top:10px;"></div>
-        </div>
-
-        <div class="card">
-          <div class="section-title bn">📘 অর্থ, শব্দভাঙন ও উৎপত্তি বিশ্লেষণ</div>
-          <div id="aiResult" class="ai-result-box bn">যেকোনো কোরিয়ান শব্দ লিখে Search চাপুন।</div>
-        </div>
-      </section>
-
-      <!-- VIEW 3: TRANSLATE -->
-      <section id="view-translate" class="app-view hidden">
-        <div class="card">
-          <div class="section-title bn">🌐 অনুবাদ মোড (Korean ↔ বাংলা ↔ English)</div>
-          <div class="grid-2" style="margin-bottom:10px;">
-            <div>
-              <label class="muted bn" style="display:block;margin-bottom:4px;font-weight:700;">উৎস ভাষা (From)</label>
-              <select id="transSourceLang">
-                <option value="ko">Korean (한국어)</option>
-                <option value="bn">Bengali (বাংলা)</option>
-                <option value="en">English</option>
-              </select>
-            </div>
-            <div>
-              <label class="muted bn" style="display:block;margin-bottom:4px;font-weight:700;">লক্ষ্য ভাষা (To)</label>
-              <select id="transTargetLang">
-                <option value="bn">Bengali (বাংলা)</option>
-                <option value="en">English</option>
-                <option value="ko">Korean (한국어)</option>
-              </select>
-            </div>
-          </div>
-
-          <textarea id="transInputText" rows="3" class="kr bn" placeholder="অনুবাদ করার জন্য শব্দ বা বাক্য লিখুন..."></textarea>
-
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-            <button type="button" class="btn btn-primary bn" id="runTranslateBtn">অনুবাদ করুন</button>
-            <button type="button" class="btn btn-outline bn" id="swapTransLangsBtn">⇄ ভাষা বদলান</button>
-            <button type="button" class="btn btn-secondary bn" id="speakTransBtn">🔊 উচ্চারণ</button>
-          </div>
-        </div>
-
-        <div id="translationOutputCard" class="card hidden"></div>
-      </section>
-
-      <!-- VIEW 4: FAVORITES & COLLECTION -->
-      <section id="view-favorites" class="app-view hidden">
-        <div class="card">
-          <div class="section-title bn">
-            <span>⭐ শব্দভাণ্ডার সংগ্রহ ও প্রিয় তালিকা</span>
-            <button type="button" class="btn btn-sm btn-primary bn" id="favAddNewBtn">+ শব্দ যোগ</button>
-          </div>
-
-          <div class="grid-2" style="margin-bottom:10px;">
-            <input type="text" id="collectionSearchInput" class="kr bn" placeholder="সংরক্ষিত শব্দের ভেতরে খুঁজুন..." />
-            <select id="collectionFilterSelect" class="bn">
-              <option value="all">সব শব্দ (All)</option>
-              <option value="favorite">শুধু প্রিয় (Favorites)</option>
-              <option value="learned">শেখা সম্পন্ন (Learned)</option>
-              <option value="unlearned">শেখা বাকি (Not Learned)</option>
-              <option value="한자어">한자어 (Sino-Korean)</option>
-              <option value="순우리말">순우리말 (Native Korean)</option>
-              <option value="외래어">외래어 (Loanword)</option>
+          <div style="margin-top:8px;">
+            <select id="dictMode" class="field">
+              <option value="ko">[Korean → বাংলা → English]</option>
+              <option value="auto">[Auto Detect]</option>
+              <option value="en">[English → বাংলা → Korean]</option>
+              <option value="bn">[বাংলা → Korean → English]</option>
             </select>
           </div>
 
-          <div class="grid-2" style="margin-bottom:10px;">
-            <select id="collectionCategorySelect" class="bn">
-              <option value="all">সব ক্যাটাগরি</option>
+          <div class="chip-row">
+            <button class="chip" onclick="quickSearch('준법 투쟁')">준법 투쟁</button>
+            <button class="chip" onclick="quickSearch('존중')">존중</button>
+            <button class="chip" onclick="quickSearch('사랑')">사랑</button>
+            <button class="chip" onclick="quickSearch('가족')">가족</button>
+            <button class="chip" onclick="quickSearch('약속')">약속</button>
+            <button class="chip" onclick="quickSearch('노력')">노력</button>
+            <button class="chip" onclick="quickSearch('공부하다')">공부하다</button>
+            <button class="chip" onclick="quickSearch('마음')">마음</button>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+            <button class="btn btn-subtle btn-sm" onclick="openAddModalFromDict()">➕ সংগ্রহে যোগ</button>
+            <button class="btn btn-subtle btn-sm" onclick="speakCurrentResult()">🔊 শুনুন</button>
+            <button class="btn btn-subtle btn-sm" onclick="copyCurrentResult()">📋 কপি করুন</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📘 শব্দের ধরন, ২+ অংশে ভাঙন, সদৃশ শব্দ ও উদাহরণ</div>
+          <div id="dictResultBox">
+            <div class="analysis-box" style="color:var(--text-muted)">
+              যেকোনো কোরিয়ান শব্দ লিখে "খুঁজুন" চাপুন। শব্দটি 한자어 নাকি 순우리말 তা দেখাবে, শব্দটিকে আলাদা অংশে ভাঙবে, সদৃশ শব্দ থাকলে দেবে এবং উদাহরণ বাক্য দেখাবে।
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRANSLATE -->
+      <section id="tabTranslate" class="hidden">
+        <div class="card">
+          <div class="card-title">🌐 ত্রি-ভাষিক অনুবাদক (Korean • বাংলা • English)</div>
+          <div class="input-row" style="margin-bottom:8px;align-items:center;">
+            <select id="trFrom" class="field" style="flex:1">
+              <option value="ko" selected>Korean (한국어)</option>
+              <option value="bn">বাংলা (Bengali)</option>
+              <option value="en">English</option>
             </select>
-            <select id="collectionSortSelect" class="bn">
-              <option value="date_desc">সাজান: নতুন থেকে পুরনো</option>
-              <option value="date_asc">সাজান: পুরনো থেকে নতুন</option>
-              <option value="alpha_asc">সাজান: বর্ণানুক্রমিক (A–Z / ㄱ–ㅎ)</option>
+            <button class="btn btn-subtle" onclick="swapTranslateLangs()">⇄</button>
+            <select id="trTo" class="field" style="flex:1">
+              <option value="bn" selected>বাংলা (Bengali)</option>
+              <option value="ko">Korean (한국어)</option>
+              <option value="en">English</option>
             </select>
           </div>
-
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm btn-secondary bn" id="exportVocabBtn">⬇️ Export JSON</button>
-            <button type="button" class="btn btn-sm btn-secondary bn" id="backupVocabBtn">💾 Backup</button>
-            <button type="button" class="btn btn-sm btn-outline bn" id="importVocabTriggerBtn">⬆️ Import JSON</button>
-            <input type="file" id="importVocabFileInput" accept="application/json" class="hidden" />
+          <textarea id="trInput" rows="3" class="field" placeholder="অনুবাদ করার জন্য টেক্সট লিখুন..."></textarea>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="runTranslation()">অনুবাদ করুন</button>
+            <button class="btn btn-subtle" onclick="speakKorean(document.getElementById('trOutput').innerText)">🔊 শুনুন</button>
+            <button class="btn btn-subtle" onclick="copyText(document.getElementById('trOutput').innerText)">📋 কপি</button>
           </div>
+          <div id="trOutput" class="analysis-box" style="margin-top:12px;min-height:68px;">অনুবাদের ফলাফল এখানে দেখা যাবে।</div>
         </div>
-
-        <div id="collectionListContainer"></div>
       </section>
 
-      <!-- VIEW 5: STUDY -->
-      <section id="view-study" class="app-view hidden">
+      <!-- FAVORITES / COLLECTION -->
+      <section id="tabFavorites" class="hidden">
         <div class="card">
-          <div class="section-title bn">🎓 অনুশীলন টুলস</div>
-          <div class="chips-wrap" id="studyModeTabs">
-            <button type="button" class="chip bn active-study" data-study="flashcards">🃏 ফ্ল্যাশকার্ড</button>
-            <button type="button" class="chip bn" data-study="quiz">📝 কুইজ মোড</button>
-            <button type="button" class="chip bn" data-study="typing">⌨️ টাইপিং অনুশীলন</button>
-            <button type="button" class="chip bn" data-study="difficult">🔥 কঠিন শব্দ পর্যালোচনা</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <div class="card-title" style="margin-bottom:0">⭐ শব্দ সংগ্রহ (Collection)</div>
+            <button class="btn btn-primary btn-sm" onclick="openAddModal()">➕ নতুন শব্দ</button>
           </div>
+          <div class="input-row" style="margin-bottom:8px;">
+            <input type="text" id="colSearch" class="field" style="flex:1" placeholder="সংগ্রহে খুঁজুন..." oninput="renderCollection()" />
+            <select id="colFilter" class="field" style="width:auto" onchange="renderCollection()">
+              <option value="all">সব শব্দ</option>
+              <option value="favorite">প্রিয়</option>
+              <option value="learned">শেখা</option>
+              <option value="한자어">한자어</option>
+              <option value="순우리말">순우리말</option>
+              <option value="외래어">외래어</option>
+            </select>
+          </div>
+          <div id="collectionList"></div>
         </div>
-
-        <div id="studyToolContent"></div>
       </section>
 
-      <!-- VIEW 6: HISTORY -->
-      <section id="view-history" class="app-view hidden">
+      <!-- STUDY -->
+      <section id="tabStudy" class="hidden">
         <div class="card">
-          <div class="section-title bn">
-            <span>🕒 অনুসন্ধান ইতিহাস</span>
-            <button type="button" class="btn btn-sm btn-danger bn" id="clearHistoryPageBtn">সব ইতিহাস মুছুন</button>
+          <div class="card-title">🎓 অনুশীলন স্টুডিও (Study Suite)</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+            <button class="btn btn-primary btn-sm" id="studyBtnFlash" onclick="setStudyMode('flash')">🃏 ফ্ল্যাশকার্ড</button>
+            <button class="btn btn-subtle btn-sm" id="studyBtnQuiz" onclick="setStudyMode('quiz')">📝 কুইজ</button>
+            <button class="btn btn-subtle btn-sm" id="studyBtnType" onclick="setStudyMode('type')">⌨️ টাইপিং</button>
           </div>
-          <div id="historyPageList"></div>
+          <div id="studyContainer"></div>
         </div>
       </section>
 
-      <!-- VIEW 7: SETTINGS -->
-      <section id="view-settings" class="app-view hidden">
+      <!-- HISTORY -->
+      <section id="tabHistory" class="hidden">
         <div class="card">
-          <div class="section-title bn">⚙️ অ্যাপ ও নিরাপত্তা সেটিংস</div>
-          <div class="grid-2" style="margin-bottom:12px;">
-            <div>
-              <label class="muted bn" style="display:block;margin-bottom:4px;font-weight:700;">থিম (Theme)</label>
-              <select id="settingsThemeSelect" class="bn">
-                <option value="light">Light Mode (সাদা ও রয়্যাল ব্লু)</option>
-                <option value="dark">Dark Mode (ডার্ক নেভি)</option>
-              </select>
-            </div>
-            <div>
-              <label class="muted bn" style="display:block;margin-bottom:4px;font-weight:700;">গেস্ট মোড (Guest Mode)</label>
-              <select id="settingsGuestSelect" class="bn">
-                <option value="disabled">বন্ধ (Disabled)</option>
-                <option value="enabled">সক্রিয় (Enabled)</option>
-              </select>
-            </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div class="card-title" style="margin-bottom:0">🕘 অনুসন্ধানের ইতিহাস</div>
+            <button class="btn btn-danger btn-sm" onclick="clearHistory()">সব মুছুন</button>
           </div>
+          <div id="historyList"></div>
+        </div>
+      </section>
 
-          <div class="grid-2" style="margin-bottom:12px;">
-            <div>
-              <label class="muted bn" style="display:block;margin-bottom:4px;font-weight:700;">নতুন PIN সেট/আপডেট করুন</label>
-              <input type="password" id="settingsNewPin" placeholder="অন্তত ৪ ডিজিট PIN" />
-            </div>
-            <div>
-              <label class="muted bn" style="display:block;margin-bottom:4px;font-weight:700;">নতুন Password সেট/আপডেট করুন</label>
-              <input type="password" id="settingsNewPass" placeholder="অন্তত ৪ অক্ষরের পাসওয়ার্ড" />
-            </div>
-          </div>
-
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary bn" id="saveSecuritySettingsBtn">নিরাপত্তা সেটিংস সংরক্ষণ</button>
-            <button type="button" class="btn btn-secondary bn" id="settingsChangePatternBtn">প্যাটার্ন পরিবর্তন</button>
-            <button type="button" class="btn btn-danger bn" id="settingsResetLockBtn">লক রিসেট</button>
-            <button type="button" class="btn btn-outline bn" id="testWaterSoundBtn">💧 পানির সাউন্ড টেস্ট</button>
+      <!-- SETTINGS -->
+      <section id="tabSettings" class="hidden">
+        <div class="card">
+          <div class="card-title">⚙️ অ্যাপ সেটিংস ও ব্যাকআপ</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <button class="btn btn-subtle" onclick="toggleTheme()">🌓 লাইট / ডার্ক থিম পরিবর্তন</button>
+            <button class="btn btn-subtle" onclick="playWaterDropletSound()">💧 পানির সাউন্ড টেস্ট</button>
+            <button class="btn btn-subtle" onclick="exportVocabJson()">⬇️ শব্দ তালিকা JSON ডাউনলোড</button>
+            <label class="btn btn-subtle" style="cursor:pointer;">
+              ⬆️ JSON ফাইল থেকে ইমপোর্ট
+              <input type="file" accept=".json" class="hidden" onchange="importVocabJson(event)" />
+            </label>
+            <button class="btn btn-subtle" onclick="changePatternPrompt()">🔐 প্যাটার্ন পরিবর্তন করুন</button>
+            <button class="btn btn-danger" onclick="resetAllSecurity()">⚠️ সব লক রিসেট করুন</button>
           </div>
         </div>
       </section>
-    </div>
+    </main>
 
-    <nav class="bottom-nav" aria-label="Mobile Navigation">
-      <button type="button" class="bottom-nav-btn active bn" data-view="home">
-        <span class="emoji">🏠</span>
-        <span>হোম</span>
-      </button>
-      <button type="button" class="bottom-nav-btn bn" data-view="dictionary">
-        <span class="emoji">🤖</span>
-        <span>শব্দকোষ</span>
-      </button>
-      <button type="button" class="bottom-nav-btn bn" data-view="translate">
-        <span class="emoji">🌐</span>
-        <span>অনুবাদ</span>
-      </button>
-      <button type="button" class="bottom-nav-btn bn" data-view="favorites">
-        <span class="emoji">⭐</span>
-        <span>প্রিয়</span>
-      </button>
-      <button type="button" class="bottom-nav-btn bn" data-view="study">
-        <span class="emoji">🎓</span>
-        <span>অনুশীলন</span>
-      </button>
-      <button type="button" class="bottom-nav-btn bn" data-view="history">
-        <span class="emoji">🕒</span>
-        <span>ইতিহাস</span>
-      </button>
-      <button type="button" class="bottom-nav-btn bn" data-view="settings">
-        <span class="emoji">⚙️</span>
-        <span>সেটিংস</span>
-      </button>
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="Home" onclick="switchTab('Home')"><span>🏠</span><span>হোম</span></button>
+      <button class="nav-item" data-tab="Dictionary" onclick="switchTab('Dictionary')"><span>📘</span><span>শব্দকোষ</span></button>
+      <button class="nav-item" data-tab="Translate" onclick="switchTab('Translate')"><span>🌐</span><span>অনুবাদ</span></button>
+      <button class="nav-item" data-tab="Favorites" onclick="switchTab('Favorites')"><span>⭐</span><span>প্রিয়</span></button>
+      <button class="nav-item" data-tab="Study" onclick="switchTab('Study')"><span>🎓</span><span>অনুশীলন</span></button>
+      <button class="nav-item" data-tab="History" onclick="switchTab('History')"><span>🕘</span><span>ইতিহাস</span></button>
+      <button class="nav-item" data-tab="Settings" onclick="switchTab('Settings')"><span>⚙️</span><span>সেটিংস</span></button>
     </nav>
   </div>
 
-  <div id="appModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-card" id="appModalCard"></div>
+  <!-- ADD/EDIT MODAL -->
+  <div id="wordModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 style="margin-bottom:10px;color:var(--royal-blue);">শব্দ সংরক্ষণ করুন</h3>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <input type="hidden" id="modalWordId" />
+        <input type="text" id="modalKr" class="field" placeholder="কোরিয়ান শব্দ (যেমন: 존중)" />
+        <input type="text" id="modalBn" class="field" placeholder="বাংলা অর্থ" />
+        <input type="text" id="modalEn" class="field" placeholder="English meaning" />
+        <select id="modalType" class="field">
+          <option value="한자어">한자어 (হান্জা শব্দ)</option>
+          <option value="순우리말">순우리말 (খাঁটি কোরিয়ান)</option>
+          <option value="외래어">외래어 (বিদেশি ঋণশব্দ)</option>
+          <option value="혼종어">혼종어 (মিশ্র শব্দ)</option>
+        </select>
+        <input type="text" id="modalNote" class="field" placeholder="নোট বা উদাহরণ (ঐচ্ছিক)" />
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px;">
+          <button class="btn btn-subtle" onclick="closeWordModal()">বাতিল</button>
+          <button class="btn btn-primary" onclick="saveWordFromModal()">সংরক্ষণ</button>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <div id="toastEl" class="toast hidden bn"></div>
+  <div id="toastEl" class="toast hidden"></div>
 
   <script>
-    const CUSTOM_LOGO_URL = "";
-    const CUSTOM_WEBSITE_URL = "";
+    // ==================== STORAGE KEYS ====================
+    const KEYS = {
+      vocab: 'sabbir_kr_vocab_v2',
+      history: 'sabbir_kr_history_v2',
+      sec: 'sabbir_kr_sec_v2',
+      theme: 'sabbir_kr_theme_v2'
+    };
 
-    const FALLBACK_LOGO_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" rx="48" fill="#0038A8"/><rect x="24" y="24" width="208" height="208" rx="34" fill="#FFFFFF"/><text x="128" y="122" text-anchor="middle" font-family="Arial, sans-serif" font-size="70" font-weight="900" fill="#0038A8">SK</text><text x="128" y="166" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#0B192C">SABBIR</text><text x="128" y="194" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0B192C">KOREAN</text></svg>';
-    const FALLBACK_LOGO_URI = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(FALLBACK_LOGO_SVG);
+    const SEED_VOCAB = [
+      { id: 'w-1', kr: '존중', bnMain: 'সম্মান / শ্রদ্ধা', enMain: 'Respect', wordType: '한자어', favorite: true, learned: false, difficult: false, note: '존(尊) + 중(重)' },
+      { id: 'w-2', kr: '가족', bnMain: 'পরিবার', enMain: 'Family', wordType: '한자어', favorite: false, learned: false, difficult: false, note: '가(家) + 족(族)' },
+      { id: 'w-3', kr: '약속', bnMain: 'কথা দেওয়া / প্রতিশ্রুতি', enMain: 'Promise / Appointment', wordType: '한자어', favorite: false, learned: false, difficult: false, note: '약(約) + 속(束)' },
+      { id: 'w-4', kr: '노력', bnMain: 'চেষ্টা / প্রচেষ্টা', enMain: 'Effort', wordType: '한자어', favorite: true, learned: false, difficult: false, note: '노(努) + 력(力)' },
+      { id: 'w-5', kr: '마음', bnMain: 'মন / হৃদয়', enMain: 'Heart / Mind', wordType: '순우리말', favorite: true, learned: false, difficult: false, note: 'খাঁটি কোরিয়ান শব্দ' }
+    ];
 
-    function applyBrandLogos() {
-      const hasCustom = CUSTOM_LOGO_URL && CUSTOM_LOGO_URL.trim().length > 0;
-      const primarySrc = hasCustom ? CUSTOM_LOGO_URL.trim() : FALLBACK_LOGO_URI;
-      document.querySelectorAll(".app-logo-img").forEach((img) => {
-        img.onerror = () => {
-          img.onerror = null;
-          img.src = FALLBACK_LOGO_URI;
-        };
-        img.src = primarySrc;
-      });
+    // ==================== CURATED DICTIONARY (WORD TYPE + 2+ PARTS + SIMILAR WORDS + EXAMPLES) ====================
+    const CURATED_DICTIONARY = {
+      '준법 투쟁': {
+        kr: '준법 투쟁',
+        roman: 'junbeop tujaeng',
+        bnPron: 'জুনবপ তুজ্যাং',
+        wordType: '한자어 (হান্জা-উদ্ভূত যৌগিক শব্দ)',
+        partsBreakdown: '준법 (遵法 — আইন/নিয়ম মানা) + 투쟁 (鬪爭 — দাবি আদায়ের সংগ্রাম)',
+        originDetail: '한자어 গঠন:\n• 준 (遵): মেনে চলা / অনুসরণ করা\n• 법 (法): আইন / নিয়মকানুন\n  → 준법 = নিয়ম মেনে চলা\n• 투 (鬪): লড়াই করা\n• 쟁 (爭): দাবি আদায়ের সংগ্রাম\n  → 투쟁 = সংগ্রাম\nআইন না ভেঙে প্রতিটি নিয়ম কঠোরভাবে মেনে প্রতিবাদ করা থেকেই এই শব্দটির উৎপত্তি।',
+        bnMeaning: 'আইনসম্মত আন্দোলন / নিয়ম মেনে দাবি আদায়ের প্রতিবাদ',
+        enMeaning: 'Work-to-rule protest / lawful struggle',
+        usage: 'কর্মক্ষেত্র বা শ্রমিক আন্দোলনে কর্মীরা আইন ও নিয়ম অক্ষরে অক্ষরে মেনে প্রতিবাদ জানালে তাকে 준법 투쟁 বলে।',
+        similarWords: [
+          { kr: '합법 파업', roman: 'hapbeop paeop', bn: 'বৈধ ধর্মঘট', en: 'Legal strike' },
+          { kr: '단체 행동', roman: 'danche haengdong', bn: 'সম্মিলিত কর্মসূচি', en: 'Collective action' }
+        ],
+        examples: [
+          { kr: '노조는 안전 수칙을 지키며 준법 투쟁을 벌였다.', roman: 'Nojoneun anjeon suchigeul jikimyeo junbeop tujaengeul beoryeotda.', bn: 'ইউনিয়ন নিরাপত্তার নিয়ম মেনে নিয়মসম্মত আন্দোলন চালিয়েছে।', en: 'The union conducted a work-to-rule protest following safety rules.' },
+          { kr: '준법 투쟁은 법 테두리 안에서 진행된다.', roman: 'Junbeop tujaengeun beop teduri aneseo jinhaengdoenda.', bn: 'নিয়মসম্মত আন্দোলন আইনের সীমার মধ্যে পরিচালিত হয়।', en: 'A lawful struggle takes place within legal boundaries.' }
+        ],
+        tip: '준법 (নিয়ম মানা) + 투쟁 (লড়াই) — দুটো অংশ আলাদা মনে রাখুন।'
+      },
+      '존중': {
+        kr: '존중',
+        roman: 'jonjung',
+        bnPron: 'জোনজুং',
+        wordType: '한자어 (হান্জা-উদ্ভূত শব্দ)',
+        partsBreakdown: '존 (尊 — সম্মান করা) + 중 (重 — গুরুত্ব দেওয়া)',
+        originDetail: '한자어 গঠন:\n• 존 (尊): শ্রদ্ধা বা সম্মান করা\n• 중 (重): ভারী / গুরুত্বপূর্ণ মনে করা\nকারও মতামত ও ব্যক্তিত্বকে মূল্যবান মনে করে সম্মান জানানোর ধারণা থেকে 존중 এসেছে।',
+        bnMeaning: 'সম্মান / শ্রদ্ধা / গুরুত্ব প্রদান',
+        enMeaning: 'Respect / esteem / regard',
+        usage: 'অন্যের মতামত বা সংস্কৃতিকে সম্মান জানাতে 존중하다 ব্যবহৃত হয়।',
+        similarWords: [
+          { kr: '존경', roman: 'jongyeong', bn: 'গভীর শ্রদ্ধা', en: 'Deep respect / veneration' },
+          { kr: '배려', roman: 'baeryeo', bn: 'বিবেচনা ও সহমর্মিতা', en: 'Consideration / care' }
+        ],
+        examples: [
+          { kr: '우리는 서로의 의견을 존중해야 합니다.', roman: 'Urineun seoroui uigyeoneul jonjunghaeya hamnida.', bn: 'আমাদের একে অপরের মতামতকে সম্মান করা উচিত।', en: 'We should respect each other\'s opinions.' },
+          { kr: '다름을 존중하는 태도가 중요해요.', roman: 'Dareumeul jonjunghaneun taedoga jungyohaeyo.', bn: 'ভিন্নতাকে সম্মান জানানোর মানসিকতা গুরুত্বপূর্ণ।', en: 'An attitude that respects differences is important.' }
+        ],
+        tip: '존 (সম্মান) + 중 (গুরুত্ব) = 존중।'
+      },
+      '사랑': {
+        kr: '사랑',
+        roman: 'sarang',
+        bnPron: 'সারং',
+        wordType: '순우리말 (খাঁটি কোরিয়ান শব্দ)',
+        partsBreakdown: '사 (মধ্য কোরিয়ান মূল: ভাব/মমতা) + 랑 (বিশেষ্য গঠন-প্রত্যয়)',
+        originDetail: '순우리말(খাঁটি কোরিয়ান শব্দ):\n• এর কোনো চীনা হান্জা উৎস নেই; মধ্য কোরিয়ান ক্রিয়া মূল "사랑ᄒᆞ다" (চিন্তা করা / স্নেহ করা) থেকে বিবর্তিত হয়ে আধুনিক ভালোবাসা অর্থে এসেছে।',
+        bnMeaning: 'ভালোবাসা / স্নেহ / গভীর মমতা',
+        enMeaning: 'Love / affection',
+        usage: 'পরিবার, সঙ্গী বা বন্ধুর প্রতি ভালোবাসা বোঝাতে 사랑 / 사랑하다 ব্যবহার হয়।',
+        similarWords: [
+          { kr: '애정', roman: 'aejeong', bn: 'স্নেহ / অনুরাগ (한자어)', en: 'Affection / fondness' },
+          { kr: '연정', roman: 'yeonjeong', bn: 'প্রেম / অনুরাগ', en: 'Romantic affection' }
+        ],
+        examples: [
+          { kr: '가족의 사랑은 언제나 큰 힘이 됩니다.', roman: 'Gajogui sarangeun eonjena keun himi doemnida.', bn: 'পরিবারের ভালোবাসা সবসময় বড় শক্তি জোগায়।', en: 'Family love is always a great strength.' },
+          { kr: '서로를 믿고 사랑하는 마음이 중요해요.', roman: 'Seororeul mitgo saranghaneun maeumi jungyohaeyo.', bn: 'একে অপরকে বিশ্বাস ও ভালোবাসার মন জরুরি।', en: 'A heart that trusts and loves each other is important.' }
+        ],
+        tip: '사랑은 순우리말 — খাঁটি কোরিয়ান শব্দ।'
+      },
+      '가족': {
+        kr: '가족',
+        roman: 'gajok',
+        bnPron: 'গাজোক',
+        wordType: '한자어 (হান্জা-উদ্ভূত শব্দ)',
+        partsBreakdown: '가 (家 — ঘর/পরিবার) + 족 (族 — বংশ/গোষ্ঠী)',
+        originDetail: '한자어 গঠন:\n• 가 (家): ঘর / বাড়ি\n• 족 (族): বংশ / দল বা গোষ্ঠী\nএক ঘরে বসবাসকারী রক্তের সম্পর্কের মানুষজন থেকেই 가족 শব্দের উৎপত্তি।',
+        bnMeaning: 'পরিবার / পরিজন',
+        enMeaning: 'Family',
+        usage: 'মা-বাবা ও নিকটাত্মীয়দের পরিবার বোঝাতে ব্যবহৃত হয়।',
+        similarWords: [
+          { kr: '식구', roman: 'sikgu', bn: 'পরিবারের সদস্য / একসাথে খাওয়া মানুষ', en: 'Family members / household' },
+          { kr: '가정', roman: 'gajeong', bn: 'সংসার / পরিবার', en: 'Home / household' }
+        ],
+        examples: [
+          { kr: '주말에는 가족과 함께 시간을 보내요.', roman: 'Jumareneun gajokgwa hamkke siganeul bonaeyo.', bn: 'সপ্তাহান্তে পরিবারের সাথে সময় কাটাই।', en: 'On weekends, I spend time with my family.' },
+          { kr: '우리 가족은 모두 건강해요.', roman: 'Uri gajogeun modu geonganghaeyo.', bn: 'আমাদের পরিবারের সবাই সুস্থ আছে।', en: 'Everyone in our family is healthy.' }
+        ],
+        tip: '가 (ঘর) + 족 (গোষ্ঠী) = পরিবার।'
+      },
+      '약속': {
+        kr: '약속',
+        roman: 'yaksok',
+        bnPron: 'ইয়াকসোক',
+        wordType: '한자어 (হান্জা-উদ্ভূত শব্দ)',
+        partsBreakdown: '약 (約 — চুক্তি/অঙ্গীকার) + 속 (束 — বাঁধা/প্রতিশ্রুতি)',
+        originDetail: '한자어 গঠন:\n• 약 (約): অঙ্গীকার বা চুক্তি\n• 속 (束): আবদ্ধ করা\nদুই পক্ষের কথা বা সময়ের বন্ধনে আবদ্ধ হওয়া থেকেই 약속 এসেছে।',
+        bnMeaning: 'কথা দেওয়া / প্রতিশ্রুতি / সাক্ষাতের সময়',
+        enMeaning: 'Promise / Appointment',
+        usage: 'কাউকে কথা দেওয়া বা দেখা করার সময় ঠিক করতে 약속하다 ব্যবহার হয়।',
+        similarWords: [
+          { kr: '다짐', roman: 'dajim', bn: 'দৃঢ় সংকল্প / অঙ্গীকার', en: 'Resolution / pledge' },
+          { kr: '계약', roman: 'gyeyak', bn: 'আনুষ্ঠানিক চুক্তি', en: 'Contract / agreement' }
+        ],
+        examples: [
+          { kr: '오늘 저녁에 친구와 약속이 있어요.', roman: 'Oneul jeonyeoge chinguwa yaksogi isseoyo.', bn: 'আজ সন্ধ্যায় বন্ধুর সাথে দেখা করার কথা আছে।', en: 'I have an appointment with a friend this evening.' },
+          { kr: '약속을 꼭 지킬게요.', roman: 'Yaksogeul kkok jikilgeyo.', bn: 'আমি অবশ্যই কথা রাখব।', en: 'I will definitely keep my promise.' }
+        ],
+        tip: '약속을 지키다 = কথা রাখা।'
+      },
+      '노력': {
+        kr: '노력',
+        roman: 'noryeok',
+        bnPron: 'নোরিয়ক',
+        wordType: '한자어 (হান্জা-উদ্ভূত শব্দ)',
+        partsBreakdown: '노 (努 — পরিশ্রম/চেষ্টা) + 력 (力 — শক্তি/সামর্থ্য)',
+        originDetail: '한자어 গঠন:\n• 노 (努): পরিশ্রম করা\n• 력 (力): শক্তি / সামর্থ্য\nলক্ষ্য পূরণে নিজের শক্তি প্রয়োগ করাই 노력।',
+        bnMeaning: 'চেষ্টা / প্রচেষ্টা / অধ্যবসায়',
+        enMeaning: 'Effort / endeavor',
+        usage: 'পড়াশোনা বা কাজে আন্তরিক চেষ্টা বোঝাতে 노력하다 ব্যবহৃত হয়।',
+        similarWords: [
+          { kr: '최선', roman: 'choeseon', bn: 'সর্বোচ্চ চেষ্টা', en: 'One\'s best' },
+          { kr: '수고', roman: 'sugo', bn: 'কষ্ট / পরিশ্রম', en: 'Hard work / trouble' }
+        ],
+        examples: [
+          { kr: '꾸준한 노력이 성공을 만듭니다.', roman: 'Kkujunhan noryeogi seonggongeul mandeumnida.', bn: 'নিয়মিত প্রচেষ্টাই সাফল্য আনে।', en: 'Consistent effort creates success.' },
+          { kr: '한국어를 잘하기 위해 매일 노력해요.', roman: 'Hangugeoreul jalhagi wihae maeil noryeokhaeyo.', bn: 'কোরিয়ান ভালোভাবে শিখতে প্রতিদিন চেষ্টা করি।', en: 'I try hard every day to speak Korean well.' }
+        ],
+        tip: '노 (পরিশ্রম) + 력 (শক্তি) = প্রচেষ্টা।'
+      },
+      '공부하다': {
+        kr: '공부하다',
+        roman: 'gongbuhada',
+        bnPron: 'গোংবুহাদা',
+        wordType: '한자어 + 하다 (হান্জা বিশেষ্য + ক্রিয়া)',
+        partsBreakdown: '공부 (工夫 — অধ্যয়ন/পড়াশোনা) + 하다 (করা)',
+        originDetail: '한자어(工夫) + কোরিয়ান ক্রিয়া প্রত্যয় 하다:\n• 공 (工): কাজ/শ্রম\n• 부 (夫): বিদ্যাচর্চা\n• 하다: করা (ক্রিয়া রূপান্তরের অংশ)',
+        bnMeaning: 'পড়াশোনা করা / অধ্যয়ন করা',
+        enMeaning: 'To study / to learn',
+        usage: 'যেকোনো বিষয় বা ভাষা শেখার ক্ষেত্রে 공부하다 ব্যবহৃত হয়।',
+        similarWords: [
+          { kr: '학습하다', roman: 'hakseuphada', bn: 'শেখা ও অনুশীলন করা', en: 'To learn / study' },
+          { kr: '배우다', roman: 'baeuda', bn: 'শেখা (순우리말)', en: 'To learn' }
+        ],
+        examples: [
+          { kr: '매일 한국어를 열심히 공부해요.', roman: 'Maeil hangugeoreul yeolsimhi gongbuhaeyo.', bn: 'প্রতিদিন মন দিয়ে কোরিয়ান পড়ি।', en: 'I study Korean diligently every day.' },
+          { kr: '도서관에서 친구와 같이 공부했어요.', roman: 'Doseogwaneseo chinguwa gachi gongbuhaesseoyo.', bn: 'লাইব্রেরিতে বন্ধুর সাথে পড়েছি।', en: 'I studied with my friend at the library.' }
+        ],
+        tip: '공부 (পড়াশোনা) + 하다 (করা)।'
+      },
+      '마음': {
+        kr: '마음',
+        roman: 'maeum',
+        bnPron: 'মাউম',
+        wordType: '순우리말 (খাঁটি কোরিয়ান শব্দ)',
+        partsBreakdown: '마 (প্রাচীন কোরিয়ান অন্তর-মূল) + 음 (অবস্থা/ভাববাচক বিশেষ্য-অংশ)',
+        originDetail: '순우리말(খাঁটি কোরিয়ান শব্দ):\n• মধ্য কোরিয়ান "ᄆᆞᅀᆞᆷ" (mozom) থেকে বিবর্তিত হয়ে আধুনিক 마음 হয়েছে।',
+        bnMeaning: 'মন / অনুভূতি / ইচ্ছা',
+        enMeaning: 'Heart / Mind / Feeling',
+        usage: 'পছন্দ হওয়া (마음에 들다) বা দৃঢ় সিদ্ধান্ত নেওয়া (마음을 먹다) প্রকাশে ব্যবহৃত হয়।',
+        similarWords: [
+          { kr: '심정', roman: 'simjeong', bn: 'মনের অবস্থা / অনুভূতি (한자어)', en: 'Feelings / state of mind' },
+          { kr: '기분', roman: 'gibun', bn: 'মেজাজ / অনুভূতি', en: 'Mood / feeling' }
+        ],
+        examples: [
+          { kr: '이 가방이 정말 마음에 들어요.', roman: 'I gabangi jeongmal maeume deureoyo.', bn: 'এই ব্যাগটি আমার সত্যিই পছন্দ হয়েছে।', en: 'I really like this bag.' },
+          { kr: '따뜻한 마음을 가진 사람이에요.', roman: 'Ttatteutan maeumeul gajin saramieyo.', bn: 'তিনি উষ্ণ মনের মানুষ।', en: 'They are a person with a warm heart.' }
+        ],
+        tip: '마음에 들다 = পছন্দ হওয়া।'
+      }
+    };
+
+    const HANJA_SYLLABLES = {
+      '준': ['遵', 'মেনে চলা'], '법': ['法', 'আইন/নিয়ম'], '투': ['鬪', 'লড়াই'], '쟁': ['爭', 'সংগ্রাম'],
+      '존': ['尊', 'সম্মান'], '중': ['重', 'গুরুত্ব'], '가': ['家', 'ঘর/পরিবার'], '족': ['族', 'গোষ্ঠী'],
+      '약': ['約', 'চুক্তি'], '속': ['束', 'বাঁধা'], '노': ['努', 'পরিশ্রম'], '력': ['力', 'শক্তি'],
+      '공': ['功/工', 'কাজ/অধ্যয়ন'], '부': ['夫/部', 'বিদ্যা/অংশ'], '학': ['學', 'শেখা'], '교': ['敎', 'শিক্ষা'],
+      '생': ['生', 'জীবন/ছাত্র'], '활': ['活', 'সক্রিয়'], '사': ['事/社', 'কাজ/সমাজ'], '회': ['會', 'সভা/সমিতি'],
+      '국': ['國', 'দেশ'], '어': ['語', 'ভাষা'], '문': ['文', 'লেখা/সংস্কৃতি'], '화': ['化', 'পরিবর্তন'],
+      '정': ['情/政', 'অনুভূতি/নীতি'], '신': ['信/新', 'বিশ্বাস/নতুন'], '행': ['行', 'আচরণ/চলা'],
+      '동': ['動/同', 'কাজ/একই'], '안': ['安', 'নিরাপদ'], '전': ['全', 'সম্পূর্ণ']
+    };
+
+    // ==================== STATE ====================
+    let vocabList = [];
+    let historyList = [];
+    let currentResult = null;
+    let studyMode = 'flash';
+    let studyIdx = 0;
+    let flashFlipped = false;
+
+    let authMethod = 'pattern';
+    let patternStage = 'unlock'; // unlock | setup1 | setup2
+    let draftPattern = [];
+    let activeDraw = [];
+    let isDrawing = false;
+    let isGuest = false;
+    let audioCtx = null;
+
+    // ==================== INIT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadTheme();
+      loadData();
+      initPatternGrid();
+      setTimeout(() => {
+        const splash = document.getElementById('splashScreen');
+        splash.classList.add('fade-out');
+        setTimeout(() => {
+          splash.classList.add('hidden');
+          showLockScreen();
+        }, 380);
+      }, 900);
+    });
+
+    function loadData() {
+      try {
+        vocabList = JSON.parse(localStorage.getItem(KEYS.vocab)) || [];
+      } catch { vocabList = []; }
+      if (!vocabList.length) {
+        vocabList = SEED_VOCAB.slice();
+        saveVocab();
+      }
+      try {
+        historyList = JSON.parse(localStorage.getItem(KEYS.history)) || ['존중', '준법 투쟁', '사랑'];
+      } catch { historyList = []; }
     }
 
-    function getShareableWebsiteUrl() {
-      if (CUSTOM_WEBSITE_URL && CUSTOM_WEBSITE_URL.trim()) return CUSTOM_WEBSITE_URL.trim();
-      if (window.location.href && window.location.href.startsWith("http")) return window.location.href;
-      return "https://sabi1213.github.io/KOREAN-LANGUAGE-/";
+    function saveVocab() {
+      localStorage.setItem(KEYS.vocab, JSON.stringify(vocabList));
+      updateStats();
     }
 
-    function playWaterSound() {
+    function getSec() {
+      try {
+        return JSON.parse(localStorage.getItem(KEYS.sec)) || { method: 'pattern', patternHash: null, pinHash: null, passHash: null };
+      } catch {
+        return { method: 'pattern', patternHash: null, pinHash: null, passHash: null };
+      }
+    }
+    function saveSec(sec) { localStorage.setItem(KEYS.sec, JSON.stringify(sec)); }
+
+    async function sha256(str) {
+      const buf = new TextEncoder().encode('sabbir_salt_' + str);
+      const hash = await crypto.subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    // ==================== WATER DROPLET SOUND ====================
+    function playWaterDropletSound() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        if (ctx.state === "suspended") ctx.resume();
-        const now = ctx.currentTime;
-
-        const osc1 = ctx.createOscillator();
-        const gain1 = ctx.createGain();
-        osc1.type = "sine";
-        osc1.frequency.setValueAtTime(360, now);
-        osc1.frequency.exponentialRampToValueAtTime(980, now + 0.14);
-        gain1.gain.setValueAtTime(0.001, now);
-        gain1.gain.linearRampToValueAtTime(0.24, now + 0.02);
-        gain1.gain.exponentialRampToValueAtTime(0.0008, now + 0.17);
-        osc1.connect(gain1);
-        gain1.connect(ctx.destination);
-        osc1.start(now);
-        osc1.stop(now + 0.18);
-
-        const osc2 = ctx.createOscillator();
-        const gain2 = ctx.createGain();
-        osc2.type = "sine";
-        osc2.frequency.setValueAtTime(540, now + 0.11);
-        osc2.frequency.exponentialRampToValueAtTime(1280, now + 0.27);
-        gain2.gain.setValueAtTime(0.001, now + 0.11);
-        gain2.gain.linearRampToValueAtTime(0.20, now + 0.14);
-        gain2.gain.exponentialRampToValueAtTime(0.0008, now + 0.30);
-        osc2.connect(gain2);
-        osc2.connect(ctx.destination);
-        osc2.start(now + 0.11);
-        osc2.stop(now + 0.31);
-      } catch {}
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(1420, now + 0.09);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.28, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.18);
+      } catch (_) {}
     }
 
-    const STORE_KEYS = {
-      vocab: "skl_ai_vocab_v2",
-      history: "skl_ai_history_v2",
-      settings: "skl_ai_settings_v2",
-      auth: "skl_ai_auth_v2"
-    };
-
-    const SEED_VOCABULARY = [
-      { id: "w-1", kr: "존중", bnMain: "সম্মান / শ্রদ্ধা", enMain: "Respect", wordType: "한자어", category: "সমাজ ও সম্পর্ক", favorite: true, learned: false, difficult: false, note: "상호 존중", createdAt: Date.now() - 50000 },
-      { id: "w-2", kr: "가족", bnMain: "পরিবার", enMain: "Family", wordType: "한자어", category: "পরিবার ও সমাজ", favorite: false, learned: false, difficult: false, note: "우리 가족", createdAt: Date.now() - 40000 },
-      { id: "w-3", kr: "약속", bnMain: "কথা দেওয়া / সাক্ষাতের সময়", enMain: "Promise / Appointment", wordType: "한자어", category: "দৈনন্দিন জীবন", favorite: false, learned: false, difficult: false, note: "약속을 지키다", createdAt: Date.now() - 30000 },
-      { id: "w-4", kr: "노력", bnMain: "চেষ্টা / প্রচেষ্টা", enMain: "Effort", wordType: "한자어", category: "শিক্ষা ও উন্নয়ন", favorite: true, learned: false, difficult: false, note: "꾸준한 노력", createdAt: Date.now() - 20000 },
-      { id: "w-5", kr: "마음", bnMain: "মন / অনুভূতি", enMain: "Heart / Mind", wordType: "순우리말", category: "অনুভূতি ও জীবন", favorite: true, learned: false, difficult: false, note: "마음에 들다", createdAt: Date.now() - 10000 }
-    ];
-
-    const HANKUL_HANJA_LEXICON = {
-      "준": { hanja: "遵", bn: "মেনে চলা / অনুসরণ করা", en: "obey / comply" },
-      "법": { hanja: "法", bn: "আইন / নিয়ম / পদ্ধতি", en: "law / rule / method" },
-      "투": { hanja: "鬪", bn: "লড়াই / সংগ্রাম করা", en: "fight / struggle" },
-      "쟁": { hanja: "爭", bn: "প্রতিদ্বন্দ্বিতা / দাবি আদায়ের লড়াই", en: "contend / dispute" },
-      "존": { hanja: "尊", bn: "সম্মান / শ্রদ্ধা করা", en: "respect / honor" },
-      "중": { hanja: "重", bn: "গুরুত্ব / ভারী / মূল", en: "important / weight" },
-      "가": { hanja: "家", bn: "পরিবার / ঘর / ব্যক্তি", en: "family / house" },
-      "족": { hanja: "族", bn: "বংশ / গোষ্ঠী / দল", en: "clan / tribe / group" },
-      "약": { hanja: "約", bn: "চুক্তি / অঙ্গীকার / প্রায়", en: "promise / contract" },
-      "속": { hanja: "束", bn: "বাঁধা / প্রতিশ্রুতিবদ্ধ হওয়া", en: "bind / promise" },
-      "노": { hanja: "努", bn: "পরিশ্রম / চেষ্টা করা", en: "toil / exert" },
-      "력": { hanja: "力", bn: "শক্তি / সামর্থ্য / প্রচেষ্টা", en: "power / effort" },
-      "공": { hanja: "功 / 共", bn: "অধ্যয়ন / কাজ / একসাথে", en: "study / merit / together" },
-      "부": { hanja: "夫 / 部", bn: "শেখা / অনুশীলন / বিভাগ", en: "study / section" },
-      "학": { hanja: "學", bn: "শেখা / বিদ্যা / শিক্ষা", en: "learn / study" },
-      "교": { hanja: "敎", bn: "শিক্ষা দেওয়া / শেখানো", en: "teach / instruct" },
-      "생": { hanja: "生", bn: "জীবন / জন্ম / ছাত্র", en: "life / birth / student" },
-      "활": { hanja: "活", bn: "জীবন্ত / সক্রিয় / জীবনযাপন", en: "life / active" },
-      "사": { hanja: "事 / 社", bn: "কাজ / বিষয় / সমাজ বা প্রতিষ্ঠান", en: "affair / society / company" },
-      "회": { hanja: "會", bn: "সমিতি / সভা / মিলন", en: "association / meeting" },
-      "국": { hanja: "國", bn: "দেশ / রাষ্ট্র", en: "country / nation" },
-      "어": { hanja: "語", bn: "ভাষা / কথা", en: "language / word" },
-      "문": { hanja: "文 / 門", bn: "লেখা / সংস্কৃতি / দরজা", en: "writing / culture / gate" },
-      "화": { hanja: "化 / 花", bn: "পরিণত হওয়া / ফুল / পরিবর্তন", en: "change / flower" },
-      "정": { hanja: "情 / 政", bn: "আবেগ-অনুভূতি / নীতি বা শাসন", en: "feeling / politics" },
-      "신": { hanja: "信 / 新", bn: "বিশ্বাস / নতুন", en: "trust / new" },
-      "뢰": { hanja: "賴", bn: "নির্ভর করা / আস্থা রাখা", en: "rely on / trust" },
-      "행": { hanja: "行", bn: "চলা / আচরণ / কাজ", en: "go / act / behavior" },
-      "동": { hanja: "動 / 同", bn: "নড়াচড়া / সক্রিয় / একই", en: "move / same" },
-      "작": { hanja: "作", bn: "তৈরি করা / কাজ করা", en: "make / work" },
-      "업": { hanja: "業", bn: "কাজ / পেশা / কর্ম", en: "work / business / industry" },
-      "경": { hanja: "經 / 景", bn: "পরিচালনা / অভিজ্ঞতা / দৃশ্য", en: "manage / experience / scenery" },
-      "제": { hanja: "濟 / 制", bn: "উদ্ধার বা কল্যাণ / নিয়ম বা ব্যবস্থা", en: "relief / system / rule" },
-      "안": { hanja: "安", bn: "নিরাপদ / শান্তি / স্থির", en: "safe / peace" },
-      "전": { hanja: "全 / 戰", bn: "সম্পূর্ণ বা নিরাপদ / যুদ্ধ বা লড়াই", en: "whole / safety / battle" },
-      "자": { hanja: "自 / 者", bn: "নিজে / ব্যক্তি বা বিষয়", en: "self / person" },
-      "유": { hanja: "由 / 類", bn: "কারণ বা স্বাধীনতা / প্রকার", en: "reason / freedom / kind" },
-      "평": { hanja: "平", bn: "সমান / শান্ত / সমতল", en: "flat / equal / peace" },
-      "등": { hanja: "等", bn: "সমান / শ্রেণি / ইত্যাদি", en: "equal / class / etc." }
-    };
-
-    const CURATED_DICTIONARY = {
-      "준법 투쟁": {
-        kr: "준법 투쟁",
-        roman: "junbeop tujaeng",
-        bnPron: "জুনবপ তুজ্যাং",
-        partsBreakdown: "준법 (আইন/নিয়ম মানা) + 투쟁 (সংগ্রাম/দাবি আদায়ের লড়াই)",
-        originDetail: "한자어(漢字語) গঠন:\n• 준 (遵): মেনে চলা / অনুসরণ করা\n• 법 (法): আইন / নিয়মকানুন\n  → 준법 (遵法) = আইন ও নিয়মকানুন মেনে চলা\n• 투 (鬪): লড়াই করা\n• 쟁 (爭): দাবি আদায়ের সংগ্রাম বা বিরোধ\n  → 투쟁 (鬪爭) = দাবি আদায়ের সংগ্রাম\nউৎপত্তি ও ভাবার্থ: সরাসরি সংঘর্ষ বা আইন ভাঙার বদলে আইন ও নিয়মকানুনকে কঠোরভাবে মেনে চলে দাবি আদায় বা প্রতিবাদ করার কৌশল থেকেই এই শব্দগুচ্ছের উৎপত্তি।",
-        bnMeaning: "আইনসম্মত আন্দোলন / নিয়মকানুন অক্ষরে অক্ষরে মেনে দাবি আদায়ের প্রতিবাদ",
-        enMeaning: "Work-to-rule protest / lawful struggle / strictly following rules as a form of protest",
-        usage: "কর্মক্ষেত্র, শ্রমিক আন্দোলন বা প্রাতিষ্ঠানিক প্রতিবাদে যখন কর্মীরা ওভারটাইম না করে বা প্রতিটি নিয়ম কড়াকড়িভাবে মেনে কাজ বন্ধ বা ধীর করে দাবি জানায়, তখন একে 준법 투쟁 বলা হয়।",
-        examples: [
-          {
-            kr: "노조는 안전 수칙을 철저히 지키는 방식으로 준법 투쟁을 벌였다.",
-            roman: "Nojoneun anjeon suchigeul cheoljeohi jikineun bangsigeuro junbeop tujaengeul beoryeotda.",
-            bn: "ইউনিয়ন নিরাপত্তার নিয়ম কঠোরভাবে মেনে নিয়মসম্মত আন্দোলন পরিচালনা করেছিল।",
-            en: "The union carried out a work-to-rule protest by strictly following safety rules."
-          },
-          {
-            kr: "준법 투쟁은 불법 파업과 달리 법 테두리 안에서 진행된다.",
-            roman: "Junbeop tujaengeun bulbeop paeopgwa dalli beop teduri aneseo jinhaengdoenda.",
-            bn: "বেআইনি ধর্মঘটের বিপরীতে নিয়মসম্মত আন্দোলন আইনের সীমার ভেতরে পরিচালিত হয়।",
-            en: "Unlike an illegal strike, a lawful struggle takes place within legal boundaries."
-          }
-        ],
-        tip: "준법 (নিয়ম মানা) + 투쟁 (লড়াই) — দুটো অংশ আলাদা করে মনে রাখলে 'নিয়ম মেনে দাবি আদায়ের লড়াই' সহজে মনে থাকবে।"
-      },
-      "사랑": {
-        kr: "사랑",
-        roman: "sarang",
-        bnPron: "সারং",
-        partsBreakdown: "사랑 (ভালোবাসা / স্নেহ) — খাঁটি কোরিয়ান শব্দ (순우리말)",
-        originDetail: "순우리말(純우리말 - খাঁটি কোরিয়ান শব্দ) উৎপত্তি:\n• মধ্য কোরিয়ান ভাষায় এর পূর্বরূপ ছিল '사' (saram — ভাব বা ভালোবাসা/মমতা অর্থে ব্যবহৃত হতো)।\n• সময়ের সাথে তা আধুনিক কোরিয়ান '사랑' রূপে এসে ভালোবাসা, স্নেহ ও গভীর টানের অর্থে প্রতিষ্ঠিত হয়েছে।",
-        bnMeaning: "ভালোবাসা / স্নেহ / গভীর মমতা",
-        enMeaning: "Love / affection",
-        usage: "পরিবার, সঙ্গী, বন্ধু বা কোনো কিছুর প্রতি গভীর ভালোবাসা বোঝাতে 사랑 ব্যবহৃত হয়। ক্রিয়া হিসেবে 사랑하다 (ভালোবাসা) হয়।",
-        examples: [
-          {
-            kr: "가족의 사랑은 언제나 큰 힘이 됩니다.",
-            roman: "Gajogui sarangeun eonjena keun himi doemnida.",
-            bn: "পরিবারের ভালোবাসা সবসময় বড় শক্তির উৎস হয়।",
-            en: "Family love is always a great source of strength."
-          },
-          {
-            kr: "서로를 믿고 사랑하는 마음이 중요해요.",
-            roman: "Seororeul mitgo saranghaneun maeumi jungyohaeyo.",
-            bn: "একে অপরকে বিশ্বাস ও ভালোবাসার মন থাকা জরুরি।",
-            en: "Having a heart that trusts and loves each other is important."
-          }
-        ],
-        tip: "사랑 (সারং) — কোরিয়ান সবচেয়ে পরিচিত শব্দগুলোর একটি; 사랑해 মানে 'আমি তোমাকে ভালোবাসি'।"
-      },
-      "존중": {
-        kr: "존중",
-        roman: "jonjung",
-        bnPron: "জোনজুং",
-        partsBreakdown: "존 (সম্মান করা) + 중 (গুরুত্ব দেওয়া)",
-        originDetail: "한자어(漢字語) গঠন:\n• 존 (尊): সম্মান বা শ্রদ্ধা করা\n• 중 (重): গুরুত্ব দেওয়া বা মূল্যবান মনে করা\nউৎপত্তি ও ভাবার্থ: কারও ব্যক্তিত্ব, মতামত বা অবস্থানকে মূল্যবান ও গুরুত্বপূর্ণ মনে করে সম্মান জানানোর ধারণা থেকে 존중 শব্দটি তৈরি হয়েছে।",
-        bnMeaning: "সম্মান / শ্রদ্ধা / গুরুত্ব প্রদান",
-        enMeaning: "Respect / esteem / regard",
-        usage: "অন্যের মতামত, সংস্কৃতি বা ব্যক্তিত্বকে সম্মান ও গুরুত্ব দেওয়ার ক্ষেত্রে 존중하다 ব্যবহার করা হয়।",
-        examples: [
-          {
-            kr: "우리는 서로의 의견을 존중해야 합니다.",
-            roman: "Urineun seoroui uigyeoneul jonjunghaeya hamnida.",
-            bn: "আমাদের একে অপরের মতামতকে সম্মান করা উচিত।",
-            en: "We should respect each other's opinions."
-          },
-          {
-            kr: "다름을 존중하는 사회가 건강한 사회입니다.",
-            roman: "Dareumeul jonjunghaneun sahoega geonganhan sahoeimnida.",
-            bn: "ভিন্নতাকে সম্মান জানায় এমন সমাজই সুস্থ সমাজ।",
-            en: "A society that respects differences is a healthy society."
-          }
-        ],
-        tip: "존 (সম্মান) + 중 (গুরুত্ব) — কারও কথাকে গুরুত্ব দিয়ে সম্মান দেওয়াই 존중।"
+    // ==================== AUTH / LOCK ====================
+    function showLockScreen(msg = '') {
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('lockScreen').classList.remove('hidden');
+      const sec = getSec();
+      authMethod = sec.method || 'pattern';
+      if (authMethod === 'pattern' && !sec.patternHash) {
+        patternStage = 'setup1';
+        setLockStatus(msg || 'প্রথমবার ব্যবহারের জন্য একটি প্যাটার্ন আঁকুন (কমপক্ষে ৪টি ডট)।', '');
+      } else {
+        patternStage = 'unlock';
+        setLockStatus(msg, '');
       }
-    };
-
-    const DEFAULT_SETTINGS = { theme: "light", guestEnabled: false };
-    const DEFAULT_AUTH = { salt: null, patternHash: null, pinHash: null, passwordHash: null, method: "pattern" };
-
-    function loadJson(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch {
-        return fallback;
-      }
+      selectAuthMethod(authMethod);
     }
 
-    function saveJson(key, val) {
-      try {
-        localStorage.setItem(key, JSON.stringify(val));
-      } catch {}
+    function selectAuthMethod(m) {
+      authMethod = m;
+      document.querySelectorAll('.method-tab').forEach(b => b.classList.toggle('active', b.dataset.method === m));
+      document.getElementById('authPanelPattern').classList.toggle('hidden', m !== 'pattern');
+      document.getElementById('authPanelPin').classList.toggle('hidden', m !== 'pin');
+      document.getElementById('authPanelPassword').classList.toggle('hidden', m !== 'password');
+      document.getElementById('authPanelGuest').classList.toggle('hidden', m !== 'guest');
     }
 
-    let vocabList = loadJson(STORE_KEYS.vocab, null);
-    if (!Array.isArray(vocabList) || vocabList.length === 0) {
-      vocabList = [...SEED_VOCABULARY];
-      saveJson(STORE_KEYS.vocab, vocabList);
-    }
-
-    let searchHistory = loadJson(STORE_KEYS.history, ["존중", "준법 투쟁", "공부하다", "사랑"]);
-    let appSettings = { ...DEFAULT_SETTINGS, ...loadJson(STORE_KEYS.settings, {}) };
-    let authState = { ...DEFAULT_AUTH, ...loadJson(STORE_KEYS.auth, {}) };
-
-    let currentStudyTab = "flashcards";
-    let flashcardIndex = 0;
-    let flashcardFlipped = false;
-    let failedAttempts = 0;
-    let lockoutUntil = 0;
-
-    function showToast(msg) {
-      const el = document.getElementById("toastEl");
+    function setLockStatus(msg, type) {
+      const el = document.getElementById('lockStatus');
       el.textContent = msg;
-      el.classList.remove("hidden");
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => el.classList.add("hidden"), 2600);
+      el.className = 'lock-status ' + (type || '');
     }
-
-    function ensureSalt() {
-      if (!authState.salt) {
-        if (window.crypto && window.crypto.getRandomValues) {
-          const arr = new Uint8Array(16);
-          window.crypto.getRandomValues(arr);
-          authState.salt = Array.from(arr, (b) => b.toString(16).padStart(2, "0")).join("");
-        } else {
-          authState.salt = "skl_salt_" + Date.now().toString(36);
-        }
-        saveJson(STORE_KEYS.auth, authState);
-      }
-      return authState.salt;
-    }
-
-    async function deriveSecretHash(secretText) {
-      const salt = ensureSalt();
-      const input = `${salt}::${String(secretText)}`;
-      if (window.crypto && window.crypto.subtle) {
-        const enc = new TextEncoder();
-        const keyMaterial = await window.crypto.subtle.importKey("raw", enc.encode(input), { name: "PBKDF2" }, false, ["deriveBits"]);
-        const derived = await window.crypto.subtle.deriveBits({ name: "PBKDF2", salt: enc.encode(salt), iterations: 100000, hash: "SHA-256" }, keyMaterial, 256);
-        return Array.from(new Uint8Array(derived)).map((b) => b.toString(16).padStart(2, "0")).join("");
-      }
-      let h = 2166136261;
-      for (let i = 0; i < input.length; i++) {
-        h ^= input.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return "fb_" + (h >>> 0).toString(16);
-    }
-
-    function checkLockoutStatus() {
-      const now = Date.now();
-      if (lockoutUntil > now) {
-        const sec = Math.ceil((lockoutUntil - now) / 1000);
-        setAuthMessage(`ভুল চেষ্টার কারণে লকডাউন সক্রিয়! ${sec} সেকেন্ড পর চেষ্টা করুন।`, "error");
-        return true;
-      }
-      return false;
-    }
-
-    function recordFailedAuthAttempt() {
-      failedAttempts++;
-      if (failedAttempts >= 4) {
-        const penaltySec = Math.min(60, (failedAttempts - 3) * 15);
-        lockoutUntil = Date.now() + penaltySec * 1000;
-        setAuthMessage(`বারবার ভুল চেষ্টার কারণে ${penaltySec} সেকেন্ড অপেক্ষা করুন।`, "error");
-      }
-    }
-
-    let patternMode = "unlock";
-    let draftPattern = [];
-    let currentPattern = [];
-    let isDrawingPattern = false;
-    let patternDotCenters = [];
 
     function initPatternGrid() {
-      const grid = document.getElementById("patternGrid");
-      const wrap = document.getElementById("patternBoardWrap");
-      grid.innerHTML = "";
-      patternDotCenters = [];
-
-      for (let i = 0; i < 9; i++) {
-        const cell = document.createElement("div");
-        cell.className = "pattern-cell";
-        cell.dataset.idx = String(i);
-        const dot = document.createElement("div");
-        dot.className = "pattern-dot";
-        cell.appendChild(dot);
-        grid.appendChild(cell);
-
-        const row = Math.floor(i / 3);
-        const col = i % 3;
-        patternDotCenters.push({ idx: i, x: col * 92 + 46, y: row * 92 + 46 });
+      const grid = document.getElementById('patternGrid');
+      const wrap = document.getElementById('patternWrap');
+      grid.innerHTML = '';
+      for (let i = 1; i <= 9; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'pattern-dot';
+        dot.dataset.idx = String(i);
+        dot.innerHTML = '<div class="pattern-dot-inner"></div>';
+        grid.appendChild(dot);
       }
 
-      const getDotAtPoint = (clientX, clientY) => {
-        const rect = wrap.getBoundingClientRect();
-        const x = (clientX - rect.left) * (276 / rect.width);
-        const y = (clientY - rect.top) * (276 / rect.height);
-        for (const pt of patternDotCenters) {
-          if (Math.hypot(x - pt.x, y - pt.y) <= 34) return pt.idx;
-        }
-        return null;
-      };
-
-      const startDraw = (clientX, clientY) => {
-        if (patternMode === "unlock" && checkLockoutStatus()) return;
-        isDrawingPattern = true;
-        currentPattern = [];
-        clearActiveDots();
-        const hit = getDotAtPoint(clientX, clientY);
-        if (hit !== null) addDotToPattern(hit);
-        drawPatternCanvas();
-      };
-
-      const moveDraw = (clientX, clientY) => {
-        if (!isDrawingPattern) return;
-        const hit = getDotAtPoint(clientX, clientY);
-        if (hit !== null && !currentPattern.includes(hit)) addDotToPattern(hit);
-        drawPatternCanvas();
-      };
-
-      const endDraw = async () => {
-        if (!isDrawingPattern) return;
-        isDrawingPattern = false;
-        const seq = [...currentPattern];
-        drawPatternCanvas();
-        if (seq.length === 0) return;
-
-        if (seq.length < 4) {
-          setAuthMessage("কমপক্ষে ৪টি ডট যুক্ত করে প্যাটার্ন আঁকুন।", "error");
-          clearActiveDots();
-          currentPattern = [];
-          drawPatternCanvas();
-          return;
-        }
-
-        if (patternMode === "setup_first") {
-          draftPattern = seq;
-          patternMode = "setup_confirm";
-          document.getElementById("patternPromptLabel").textContent = "প্যাটার্নটি আবার এঁকে নিশ্চিত করুন";
-          document.getElementById("patternSetupActions").classList.remove("hidden");
-          setAuthMessage("প্রথম প্যাটার্ন রেকর্ড হয়েছে। নিশ্চিত করতে আবার আঁকুন।", "success");
-          clearActiveDots();
-          currentPattern = [];
-          drawPatternCanvas();
-          return;
-        }
-
-        if (patternMode === "setup_confirm") {
-          if (seq.join("-") === draftPattern.join("-")) {
-            authState.patternHash = await deriveSecretHash(seq.join("-"));
-            authState.method = "pattern";
-            saveJson(STORE_KEYS.auth, authState);
-            patternMode = "unlock";
-            draftPattern = [];
-            failedAttempts = 0;
-            lockoutUntil = 0;
-            document.getElementById("patternPromptLabel").textContent = "প্যাটার্ন এঁকে আনলক করুন";
-            document.getElementById("patternSetupActions").classList.add("hidden");
-            setAuthMessage("নতুন প্যাটার্ন সফলভাবে সংরক্ষিত হয়েছে!", "success");
-            unlockApplication(false);
-          } else {
-            draftPattern = [];
-            patternMode = "setup_first";
-            document.getElementById("patternPromptLabel").textContent = "নতুন প্যাটার্ন আঁকুন (অন্তত ৪টি ডট)";
-            setAuthMessage("দুটি প্যাটার্ন মেলেনি! আবার নতুন প্যাটার্ন আঁকুন।", "error");
+      const pickDotAt = (clientX, clientY) => {
+        const dots = grid.querySelectorAll('.pattern-dot');
+        for (const d of dots) {
+          const r = d.getBoundingClientRect();
+          const cx = r.left + r.width / 2;
+          const cy = r.top + r.height / 2;
+          if (Math.hypot(clientX - cx, clientY - cy) < 26) {
+            const id = Number(d.dataset.idx);
+            if (!activeDraw.includes(id)) activeDraw.push(id);
           }
-          clearActiveDots();
-          currentPattern = [];
-          drawPatternCanvas();
-          return;
         }
-
-        if (checkLockoutStatus()) {
-          clearActiveDots();
-          currentPattern = [];
-          drawPatternCanvas();
-          return;
-        }
-
-        if (!authState.patternHash) {
-          patternMode = "setup_first";
-          document.getElementById("patternPromptLabel").textContent = "প্রথমে একটি প্যাটার্ন তৈরি করুন (অন্তত ৪টি ডট)";
-          setAuthMessage("আপনার কোনো প্যাটার্ন সেট করা নেই। একটি প্যাটার্ন আঁকুন।", "error");
-          clearActiveDots();
-          currentPattern = [];
-          drawPatternCanvas();
-          return;
-        }
-
-        const attemptHash = await deriveSecretHash(seq.join("-"));
-        if (attemptHash === authState.patternHash) {
-          failedAttempts = 0;
-          lockoutUntil = 0;
-          setAuthMessage("প্যাটার্ন সঠিক! অ্যাপ খুলছে...", "success");
-          unlockApplication(false);
-        } else {
-          recordFailedAuthAttempt();
-          if (lockoutUntil <= Date.now()) setAuthMessage("ভুল প্যাটার্ন! আবার চেষ্টা করুন।", "error");
-          clearActiveDots();
-          currentPattern = [];
-          drawPatternCanvas();
-        }
+        renderPatternSvg();
       };
 
-      wrap.addEventListener("mousedown", (e) => startDraw(e.clientX, e.clientY));
-      window.addEventListener("mousemove", (e) => moveDraw(e.clientX, e.clientY));
-      window.addEventListener("mouseup", endDraw);
-      wrap.addEventListener("touchstart", (e) => { if (e.touches[0]) startDraw(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-      wrap.addEventListener("touchmove", (e) => { if (e.touches[0]) moveDraw(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-      wrap.addEventListener("touchend", endDraw);
-    }
-
-    function addDotToPattern(idx) {
-      currentPattern.push(idx);
-      const cell = document.querySelector(`.pattern-cell[data-idx="${idx}"]`);
-      if (cell) cell.classList.add("active");
-    }
-
-    function clearActiveDots() {
-      document.querySelectorAll(".pattern-cell.active").forEach((c) => c.classList.remove("active"));
-    }
-
-    function drawPatternCanvas() {
-      const canvas = document.getElementById("patternCanvas");
-      const ctx = canvas.getContext("2d");
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (document.getElementById("hidePatternsCheckbox").checked || currentPattern.length < 2) return;
-      ctx.beginPath();
-      currentPattern.forEach((idx, i) => {
-        const pt = patternDotCenters[idx];
-        if (!pt) return;
-        if (i === 0) ctx.moveTo(pt.x, pt.y);
-        else ctx.lineTo(pt.x, pt.y);
+      wrap.addEventListener('pointerdown', (e) => {
+        isDrawing = true;
+        activeDraw = [];
+        wrap.setPointerCapture(e.pointerId);
+        pickDotAt(e.clientX, e.clientY);
       });
-      ctx.strokeStyle = "#FDE047";
-      ctx.lineWidth = 5;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-      ctx.stroke();
+      wrap.addEventListener('pointermove', (e) => {
+        if (!isDrawing) return;
+        pickDotAt(e.clientX, e.clientY);
+      });
+      const finish = () => {
+        if (!isDrawing) return;
+        isDrawing = false;
+        const seq = activeDraw.slice();
+        activeDraw = [];
+        renderPatternSvg();
+        handlePatternComplete(seq);
+      };
+      wrap.addEventListener('pointerup', finish);
+      wrap.addEventListener('pointercancel', finish);
     }
 
-    function setAuthMessage(text, type = "") {
-      const el = document.getElementById("authStatusMsg");
-      el.textContent = text;
-      el.className = "auth-status-msg bn" + (type ? " " + type : "");
+    function renderPatternSvg() {
+      const svg = document.getElementById('patternSvg');
+      const wrapRect = document.getElementById('patternWrap').getBoundingClientRect();
+      const hide = document.getElementById('hidePatternChk').checked;
+      document.querySelectorAll('.pattern-dot').forEach(d => {
+        d.classList.toggle('selected', !hide && activeDraw.includes(Number(d.dataset.idx)));
+      });
+      if (hide || activeDraw.length < 2) { svg.innerHTML = ''; return; }
+      const pts = activeDraw.map(id => {
+        const el = document.querySelector(`.pattern-dot[data-idx="${id}"]`);
+        const r = el.getBoundingClientRect();
+        return `${r.left - wrapRect.left + r.width / 2},${r.top - wrapRect.top + r.height / 2}`;
+      });
+      svg.innerHTML = `<polyline points="${pts.join(' ')}" fill="none" stroke="#93C5FD" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />`;
     }
 
-    function switchAuthMethodView(method) {
-      if (method === "guest" && !appSettings.guestEnabled) {
-        setAuthMessage("গেস্ট মোড বর্তমানে বন্ধ আছে।", "error");
+    function toggleHidePattern() { renderPatternSvg(); }
+    function resetDraftPattern() {
+      draftPattern = [];
+      patternStage = 'setup1';
+      setLockStatus('নতুন প্যাটার্ন আঁকুন (কমপক্ষে ৪টি ডট)।', '');
+    }
+
+    async function handlePatternComplete(seq) {
+      if (seq.length < 4) {
+        setLockStatus('কমপক্ষে ৪টি ডট যুক্ত করে প্যাটার্ন আঁকুন।', 'err');
         return;
       }
-      document.getElementById("patternModeBox").classList.toggle("hidden", method !== "pattern");
-      document.getElementById("pinModeBox").classList.toggle("hidden", method !== "pin");
-      document.getElementById("passwordModeBox").classList.toggle("hidden", method !== "password");
-      document.getElementById("guestModeBox").classList.toggle("hidden", method !== "guest");
-      setAuthMessage("");
-    }
-
-    function unlockApplication(isGuest = false) {
-      document.getElementById("authScreen").classList.add("hidden");
-      document.getElementById("mainApp").classList.remove("hidden");
-      document.getElementById("sessionBadge").textContent = isGuest ? "গেস্ট মোড • সক্রিয়" : "লগইন সক্রিয়";
-      playWaterSound();
-      renderAllViews();
-    }
-
-    function showAuthScreen(reasonMsg = "") {
-      document.getElementById("mainApp").classList.add("hidden");
-      document.getElementById("authScreen").classList.remove("hidden");
-      clearActiveDots();
-      currentPattern = [];
-      drawPatternCanvas();
-      if (!authState.patternHash && !authState.pinHash && !authState.passwordHash) {
-        patternMode = "setup_first";
-        switchAuthMethodView("pattern");
-        document.getElementById("patternPromptLabel").textContent = "প্রথমে নিজের প্যাটার্ন তৈরি করুন (অন্তত ৪টি ডট)";
-        setAuthMessage("প্রথমবার ব্যবহারের জন্য একটি প্যাটার্ন আঁকুন।");
+      const sec = getSec();
+      if (patternStage === 'setup1') {
+        draftPattern = seq;
+        patternStage = 'setup2';
+        setLockStatus('নিশ্চিত করতে একই প্যাটার্ন আবার আঁকুন।', 'ok');
+      } else if (patternStage === 'setup2') {
+        if (seq.join('-') === draftPattern.join('-')) {
+          sec.patternHash = await sha256(seq.join('-'));
+          sec.method = 'pattern';
+          saveSec(sec);
+          unlockApp(false);
+        } else {
+          draftPattern = [];
+          patternStage = 'setup1';
+          setLockStatus('দুটি প্যাটার্ন মেলেনি! আবার চেষ্টা করুন।', 'err');
+        }
       } else {
-        patternMode = "unlock";
-        switchAuthMethodView(authState.method || "pattern");
-        document.getElementById("patternPromptLabel").textContent = "প্যাটার্ন এঁকে আনলক করুন";
-        if (reasonMsg) setAuthMessage(reasonMsg);
+        if (!sec.patternHash) {
+          patternStage = 'setup1';
+          setLockStatus('নতুন প্যাটার্ন আঁকুন।', '');
+          return;
+        }
+        const h = await sha256(seq.join('-'));
+        if (h === sec.patternHash) unlockApp(false);
+        else setLockStatus('ভুল প্যাটার্ন! আবার চেষ্টা করুন।', 'err');
       }
     }
 
-    function recordSearchHistory(term) {
-      const clean = term.trim();
-      if (!clean) return;
-      searchHistory = [clean, ...searchHistory.filter((t) => t !== clean)].slice(0, 25);
-      saveJson(STORE_KEYS.history, searchHistory);
+    async function submitPin() {
+      const pin = document.getElementById('pinInput').value.trim();
+      if (pin.length < 4) return setLockStatus('কমপক্ষে ৪ সংখ্যার PIN দিন।', 'err');
+      const sec = getSec();
+      const h = await sha256(pin);
+      if (!sec.pinHash) {
+        sec.pinHash = h; sec.method = 'pin'; saveSec(sec);
+        unlockApp(false);
+      } else if (h === sec.pinHash) {
+        unlockApp(false);
+      } else {
+        setLockStatus('ভুল PIN!', 'err');
+      }
     }
 
-    function renderExternalLinksForWord(word) {
-      const wrap = document.getElementById("externalDictLinks");
-      const q = encodeURIComponent(word || "");
-      wrap.innerHTML = `
-        <a class="chip" href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener noreferrer">🔎 Google</a>
-        <a class="chip" href="https://ko.dict.naver.com/#/search?query=${q}" target="_blank" rel="noopener noreferrer">📚 Naver Dict</a>
-        <a class="chip" href="https://translate.google.com/?sl=auto&tl=bn&text=${q}&op=translate" target="_blank" rel="noopener noreferrer">🌐 Translate</a>
-      `;
+    async function submitPassword() {
+      const p = document.getElementById('passwordInput').value;
+      if (p.length < 4) return setLockStatus('কমপক্ষে ৪ অক্ষরের Password দিন।', 'err');
+      const sec = getSec();
+      const h = await sha256(p);
+      if (!sec.passHash) {
+        sec.passHash = h; sec.method = 'password'; saveSec(sec);
+        unlockApp(false);
+      } else if (h === sec.passHash) {
+        unlockApp(false);
+      } else {
+        setLockStatus('ভুল Password!', 'err');
+      }
     }
 
-    async function translateViaFreeApi(text, fromLang, toLang) {
-      const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${fromLang}|${toLang}`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error("Translation API unavailable");
-      const json = await res.json();
-      const out = json?.responseData?.translatedText || "";
-      if (!out || out.toUpperCase().includes("MYMEMORY WARNING")) return "";
-      return out.trim();
+    function enterGuestMode() { unlockApp(true); }
+
+    function unlockApp(guest) {
+      isGuest = guest;
+      playWaterDropletSound();
+      document.getElementById('lockScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      document.getElementById('sessionModeBadge').textContent = guest ? '👤 গেস্ট সেশন' : '🔐 সুরক্ষিত সেশন';
+      document.getElementById('pinInput').value = '';
+      document.getElementById('passwordInput').value = '';
+      updateStats();
+      renderCollection();
+      renderHistory();
+      renderStudy();
     }
 
-    function estimateRomanization(krText) {
-      const map = {
-        "ㄱ": "g/k", "ㄲ": "kk", "ㄴ": "n", "ㄷ": "d/t", "ㄸ": "tt", "ㄹ": "r/l",
-        "ㅁ": "m", "ㅂ": "b/p", "ㅃ": "pp", "ㅅ": "s", "ㅆ": "ss", "ㅇ": "",
-        "ㅈ": "j", "ㅉ": "jj", "ㅊ": "ch", "ㅋ": "k", "ㅌ": "t", "ㅍ": "p", "ㅎ": "h",
-        "ㅏ": "a", "ㅐ": "ae", "ㅑ": "ya", "ㅒ": "yae", "ㅓ": "eo", "ㅔ": "e",
-        "ㅕ": "yeo", "ㅖ": "ye", "ㅗ": "o", "ㅘ": "wa", "ㅙ": "wae", "ㅚ": "oe",
-        "ㅛ": "yo", "ㅜ": "u", "ㅝ": "wo", "ㅞ": "we", "ㅟ": "wi", "ㅠ": "yu",
-        "ㅡ": "eu", "ㅢ": "ui", "ㅣ": "i"
-      };
-      const cho = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
-      const jung = ["ㅏ","ㅐ","ㅑ","ㅒ","ㅓ","ㅔ","ㅕ","ㅖ","ㅗ","ㅘ","ㅙ","ㅚ","ㅛ","ㅜ","ㅝ","ㅞ","ㅟ","ㅠ","ㅡ","ㅢ","ㅣ"];
-      const jong = ["","ㄱ","ㄲ","ㄳ","ㄴ","ㄵ","ㄶ","ㄷ","ㄹ","ㄺ","ㄻ","ㄼ","ㄽ","ㄾ","ㄿ","ㅀ","ㅁ","ㅂ","ㅄ","ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
-      const jongRom = {
-        "ㄱ":"k","ㄲ":"k","ㄳ":"k","ㄴ":"n","ㄵ":"n","ㄶ":"n","ㄷ":"t","ㄹ":"l",
-        "ㄺ":"k","ㄻ":"m","ㄼ":"l","ㄽ":"l","ㄾ":"t","ㄿ":"p","ㅀ":"l","ㅁ":"m",
-        "ㅂ":"p","ㅄ":"p","ㅅ":"t","ㅆ":"t","ㅇ":"ng","ㅈ":"t","ㅊ":"t","ㅋ":"k",
-        "ㅌ":"t","ㅍ":"p","ㅎ":"t"
-      };
+    function lockApp(msg) { showLockScreen(msg); }
 
-      let out = "";
-      for (const ch of String(krText || "")) {
+    // ==================== NAVIGATION & THEME ====================
+    function switchTab(name) {
+      ['Home', 'Dictionary', 'Translate', 'Favorites', 'Study', 'History', 'Settings'].forEach(t => {
+        document.getElementById('tab' + t).classList.toggle('hidden', t !== name);
+      });
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === name);
+      });
+      if (name === 'Favorites') renderCollection();
+      if (name === 'Study') renderStudy();
+      if (name === 'History') renderHistory();
+    }
+
+    function loadTheme() {
+      const t = localStorage.getItem(KEYS.theme) || 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    }
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem(KEYS.theme, next);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastEl');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    // ==================== KOREAN ROMANIZATION & TRANSLATION ====================
+    function estimateRomanization(kr) {
+      const cho = ['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'];
+      const jung = ['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'];
+      const jong = ['','k','k','k','n','n','n','t','l','k','m','l','l','t','p','l','m','p','p','t','t','ng','t','t','k','t','p','t'];
+      let out = '';
+      for (const ch of kr) {
         const code = ch.charCodeAt(0);
         if (code >= 0xAC00 && code <= 0xD7A3) {
           const base = code - 0xAC00;
-          const cIdx = Math.floor(base / 588);
-          const jIdx = Math.floor((base % 588) / 28);
-          const fIdx = base % 28;
-          const cRom = map[cho[cIdx]] ?? "";
-          const jRom = map[jung[jIdx]] ?? "";
-          const fRom = fIdx > 0 ? (jongRom[jong[fIdx]] ?? "") : "";
-          out += `${cRom}${jRom}${fRom}`;
-        } else if (map[ch] !== undefined) {
-          out += map[ch];
+          const c = Math.floor(base / 588);
+          const j = Math.floor((base % 588) / 28);
+          const f = base % 28;
+          out += cho[c] + jung[j] + jong[f];
         } else {
           out += ch;
         }
@@ -1705,957 +1276,504 @@
       return out.trim();
     }
 
-    async function buildBrokenPartsAndOrigin(krForm) {
-      const words = krForm.trim().split(/\s+/).filter(Boolean);
-      const syllableChars = [...krForm].filter((ch) => /[가-힣]/.test(ch));
+    async function myMemoryTranslate(text, from, to) {
+      if (!text.trim() || from === to) return text.trim();
+      try {
+        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.trim())}&langpair=${from}|${to}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const out = (data?.responseData?.translatedText || '').trim();
+        if (!out || out.toUpperCase().includes('MYMEMORY WARNING')) return '';
+        return out;
+      } catch { return ''; }
+    }
 
-      const matchedLexicon = syllableChars
-        .map((ch) => (HANKUL_HANJA_LEXICON[ch] ? { ch, ...HANKUL_HANJA_LEXICON[ch] } : null))
-        .filter(Boolean);
-
-      const partMeanings = [];
-      for (const w of words) {
-        const m = await translateViaFreeApi(w, "ko", "bn");
-        partMeanings.push(`${w} (${m || estimateRomanization(w)})`);
+    function classifyWordAndSplit(krForm, localMatch) {
+      const syllables = [...krForm].filter(c => c >= '\uAC00' && c <= '\uD7A3');
+      const hanjaHits = syllables.filter(c => HANJA_SYLLABLES[c]);
+      let wordType = localMatch?.wordType || '';
+      if (!wordType) {
+        if (krForm.endsWith('하다') && hanjaHits.length >= 1) wordType = '한자어 + 하다 (হান্জা + ক্রিয়া)';
+        else if (hanjaHits.length >= 2 || (syllables.length > 0 && hanjaHits.length === syllables.length)) wordType = '한자어 (হান্জা-উদ্ভূত শব্দ)';
+        else if (hanjaHits.length === 1 && syllables.length >= 2) wordType = '혼종어 বা 한자어 (সম্ভাব্য হান্জা/মিশ্র)';
+        else wordType = '순우리말 / 외래어 (খাঁটি কোরিয়ান বা প্রচলিত শব্দ)';
       }
 
-      const partsBreakdown = partMeanings.join(" + ");
-
-      let originDetail = "";
-      if (matchedLexicon.length > 0) {
-        const lexLines = matchedLexicon.map(
-          (item) => `• ${item.ch} (${item.hanja} — ${item.bn} / ${item.en})`
-        );
-        originDetail = [
-          `সম্ভবত হান্জা (漢字語) বা যৌগিক শব্দ হিসেবে গঠিত:`,
-          ...lexLines,
-          `উৎপত্তি ও অর্থের গড়ন: আলাদা অংশগুলোর অর্থ (${partMeanings.join(" + ")}) মিলে মূল শব্দ "${krForm}"-এর সামগ্রিক অর্থ তৈরি হয়েছে।`
-        ].join("\n");
+      // Always break into 2+ separate parts
+      const spaceWords = krForm.trim().split(/\s+/).filter(Boolean);
+      let parts = [];
+      if (spaceWords.length >= 2) {
+        parts = spaceWords.map(w => `${w} (${estimateRomanization(w)})`);
+      } else if (krForm.endsWith('하다') && krForm.length > 2) {
+        const stem = krForm.slice(0, -2);
+        parts = [`${stem} (মূল অংশ)`, '하다 (করা)'];
+      } else if (syllables.length >= 2) {
+        parts = syllables.map(ch => {
+          const h = HANJA_SYLLABLES[ch];
+          return h ? `${ch} (${h[0]} — ${h[1]})` : `${ch} (${estimateRomanization(ch)})`;
+        });
       } else {
-        originDetail = [
-          `শব্দভাঙন: ${partsBreakdown}`,
-          `উৎপত্তি ও অর্থের গড়ন: "${krForm}" শব্দটির খণ্ডাংশ (${partMeanings.join(" + ")}) একত্রিত হয়ে প্রেক্ষাপট অনুযায়ী এর নির্দিষ্ট অর্থ ও ব্যবহার তৈরি করেছে।`
-        ].join("\n");
+        parts = [`${krForm} (মূল অংশ)`, `(${estimateRomanization(krForm)})`];
       }
 
-      return { partsBreakdown, originDetail };
+      const originLines = hanjaHits.length
+        ? hanjaHits.map(ch => `• ${ch} (${HANJA_SYLLABLES[ch][0]}): ${HANJA_SYLLABLES[ch][1]}`).join('\n')
+        : `শব্দটির অংশগুলো (${parts.join(' + ')}) একসাথে মূল অর্থ প্রকাশ করে।`;
+
+      // Collect similar words from local collection sharing syllables or category
+      const similar = vocabList
+        .filter(v => v.kr !== krForm && [...v.kr].some(c => syllables.includes(c)))
+        .slice(0, 3)
+        .map(v => ({ kr: v.kr, roman: estimateRomanization(v.kr), bn: v.bnMain, en: v.enMain }));
+
+      return { wordType, partsBreakdown: parts.join(' + '), originDetail: originLines, similarWords: similar };
     }
 
-    function formatPeakDetailBlock(data) {
-      const exLines = (data.examples || []).map((ex, idx) =>
-        `${idx + 1}) ${ex.kr}\n   • উচ্চারণ: ${ex.roman}\n   • বাংলা: ${ex.bn}\n   • English: ${ex.en}`
-      ).join("\n");
-
-      return [
-        `🇰🇷 শব্দ / বাক্য: ${data.kr}`,
-        `🔊 উচ্চারণ: ${data.bnPron} (${data.roman})`,
-        `🧩 শব্দ ভেঙে ভাঙা অর্থ: ${data.partsBreakdown}`,
-        `🧬 কীভাবে উৎপত্তি ও হান্জা/মূল ব্যাখ্যা:\n${data.originDetail}`,
-        `🇧🇩 বাংলা অর্থ: ${data.bnMeaning}`,
-        `🇺🇸 English Meaning: ${data.enMeaning}`,
-        `📌 ব্যবহার ও প্রেক্ষাপট: ${data.usage}`,
-        `💬 উদাহরণ বাক্য:\n${exLines}`,
-        `💡 মনে রাখার টিপস: ${data.tip}`
-      ].join("\n\n");
+    // ==================== DICTIONARY SEARCH ====================
+    function quickSearch(word) {
+      document.getElementById('dictQuery').value = word;
+      searchDictionary(word);
     }
 
-    async function buildPeakDetailForQuery(word, mode) {
-      const trimmed = word.trim();
-      if (CURATED_DICTIONARY[trimmed]) {
-        return formatPeakDetailBlock(CURATED_DICTIONARY[trimmed]);
+    async function searchDictionary(overrideQ) {
+      const q = (overrideQ ?? document.getElementById('dictQuery').value).trim();
+      const mode = document.getElementById('dictMode').value;
+      if (!q) return showToast('প্রথমে একটি শব্দ লিখুন।');
+
+      document.getElementById('dictQuery').value = q;
+      if (!historyList.includes(q)) {
+        historyList.unshift(q);
+        historyList = historyList.slice(0, 30);
+        localStorage.setItem(KEYS.history, JSON.stringify(historyList));
       }
 
-      const localMatch = vocabList.find((v) =>
-        v.kr === trimmed ||
-        v.bnMain.includes(trimmed) ||
-        v.enMain.toLowerCase() === trimmed.toLowerCase()
-      );
+      const box = document.getElementById('dictResultBox');
+      box.innerHTML = `<div class="analysis-box">⏳ "${escapeHtml(q)}" বিশ্লেষণ করা হচ্ছে...</div>`;
 
-      const hasHangul = /[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(trimmed);
-      const srcLang = mode === "auto" ? (hasHangul ? "ko" : "en") : mode;
-
-      let bnMeaning = localMatch ? localMatch.bnMain : "";
-      let enMeaning = localMatch ? localMatch.enMain : "";
-      let krForm = localMatch ? localMatch.kr : trimmed;
-
-      if (srcLang === "ko") {
-        const [bnRes, enRes] = await Promise.all([
-          bnMeaning ? Promise.resolve(bnMeaning) : translateViaFreeApi(trimmed, "ko", "bn"),
-          enMeaning ? Promise.resolve(enMeaning) : translateViaFreeApi(trimmed, "ko", "en")
-        ]);
-        bnMeaning = bnRes || "অর্থ পাওয়া যায়নি";
-        enMeaning = enRes || "Not available";
-      } else if (srcLang === "en") {
-        const [bnRes, krRes] = await Promise.all([
-          translateViaFreeApi(trimmed, "en", "bn"),
-          translateViaFreeApi(trimmed, "en", "ko")
-        ]);
-        bnMeaning = bnRes || "অর্থ পাওয়া যায়নি";
-        krForm = krRes || trimmed;
-        enMeaning = trimmed;
-      } else {
-        const [krRes, enRes] = await Promise.all([
-          translateViaFreeApi(trimmed, "bn", "ko"),
-          translateViaFreeApi(trimmed, "bn", "en")
-        ]);
-        krForm = krRes || trimmed;
-        enMeaning = enRes || trimmed;
-        bnMeaning = trimmed;
-      }
-
-      const { partsBreakdown, originDetail } = await buildBrokenPartsAndOrigin(krForm);
-
-      const ex1Kr = `${krForm}에 대해 잘 알아요.`;
-      const ex2Kr = `오늘 ${krForm} 연습을 했어요.`;
-
-      const [ex1Bn, ex1En, ex2Bn, ex2En] = await Promise.all([
-        translateViaFreeApi(ex1Kr, "ko", "bn"),
-        translateViaFreeApi(ex1Kr, "ko", "en"),
-        translateViaFreeApi(ex2Kr, "ko", "bn"),
-        translateViaFreeApi(ex2Kr, "ko", "en")
-      ]);
-
-      return formatPeakDetailBlock({
-        kr: krForm,
-        roman: estimateRomanization(krForm) || "-",
-        bnPron: "কোরিয়ান উচ্চারণ (🔊 শুনুন বোতাম চাপুন)",
-        partsBreakdown: `${partsBreakdown}${localMatch?.wordType ? ` [${localMatch.wordType}]` : ""}`,
-        originDetail,
-        bnMeaning,
-        enMeaning,
-        usage: localMatch?.note
-          ? `সংরক্ষিত নোট: ${localMatch.note}। দৈনন্দিন কথাবার্তা বা লেখায় প্রসঙ্গ অনুযায়ী "${krForm}" ব্যবহার করা হয়।`
-          : `দৈনন্দিন কোরিয়ান কথাবার্তা, পড়া বা লেখায় বাক্যের প্রসঙ্গ অনুযায়ী "${krForm}" ব্যবহার করা হয়।`,
-        examples: [
-          {
-            kr: ex1Kr,
-            roman: estimateRomanization(ex1Kr),
-            bn: ex1Bn || `"${krForm}" সম্পর্কে আমি ভালো জানি।`,
-            en: ex1En || `I know well about "${enMeaning}".`
-          },
-          {
-            kr: ex2Kr,
-            roman: estimateRomanization(ex2Kr),
-            bn: ex2Bn || `আজ "${krForm}"-এর অনুশীলন করেছি।`,
-            en: ex2En || `Today I practiced "${enMeaning}".`
-          }
-        ],
-        tip: `${partsBreakdown} — অংশগুলো আলাদা করে বুঝে নিলে "${krForm}" (${bnMeaning}) সহজে মনে থাকবে।`
-      });
-    }
-
-    async function searchAIWord(overrideWord = null, overrideLang = null, navigateToDict = false) {
-      const wordInput = document.getElementById("wordInput");
-      const languageMode = document.getElementById("languageMode");
-      const resultBox = document.getElementById("aiResult");
-      const searchBtn = document.getElementById("searchBtn");
-
-      if (typeof overrideWord === "string") wordInput.value = overrideWord;
-      if (typeof overrideLang === "string") languageMode.value = overrideLang;
-
-      const word = wordInput.value.trim();
-      if (!word) {
-        resultBox.textContent = "প্রথমে একটি শব্দ বা বাক্য লিখুন।";
+      if (CURATED_DICTIONARY[q]) {
+        currentResult = CURATED_DICTIONARY[q];
+        renderAnalysisResult(currentResult);
         return;
       }
 
-      if (navigateToDict) switchView("dictionary");
+      const localMatch = vocabList.find(v => v.kr === q || v.bnMain.includes(q) || v.enMain.toLowerCase() === q.toLowerCase());
+      const hasHangul = /[\uAC00-\uD7A3]/.test(q);
+      const hasBn = /[\u0980-\u09FF]/.test(q);
+      const src = mode === 'auto' ? (hasHangul ? 'ko' : hasBn ? 'bn' : 'en') : mode;
 
-      recordSearchHistory(word);
-      renderExternalLinksForWord(word);
-      renderHistoryViews();
-      renderHomeDashboard();
+      let krForm = localMatch?.kr || q;
+      let bnMeaning = localMatch?.bnMain || '';
+      let enMeaning = localMatch?.enMain || '';
 
-      searchBtn.disabled = true;
-      searchBtn.textContent = "খুঁজছে...";
-      resultBox.textContent = `"${word}"-এর শব্দভাঙন, উৎপত্তি ও অর্থ বিশ্লেষণ করা হচ্ছে...`;
-
-      try {
-        resultBox.textContent = await buildPeakDetailForQuery(word, languageMode.value);
-      } catch (err) {
-        resultBox.textContent = `সমস্যা হয়েছে: ${err.message || "ইন্টারনেট সংযোগ পরীক্ষা করুন।"}`;
-      } finally {
-        searchBtn.disabled = false;
-        searchBtn.textContent = "Search";
-      }
-    }
-
-    function speakKoreanText(text) {
-      if (!text) return;
-      const cleanKr = text.replace(/\(.*?\)/g, "").trim();
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(cleanKr);
-        utter.lang = "ko-KR";
-        utter.rate = 0.92;
-        window.speechSynthesis.speak(utter);
-        showToast(`উচ্চারণ: ${cleanKr}`);
+      if (src === 'ko') {
+        const [bnRes, enRes] = await Promise.all([
+          bnMeaning ? Promise.resolve(bnMeaning) : myMemoryTranslate(q, 'ko', 'bn'),
+          enMeaning ? Promise.resolve(enMeaning) : myMemoryTranslate(q, 'ko', 'en')
+        ]);
+        bnMeaning = bnRes || 'অনলাইনে অর্থ পাওয়া যায়নি';
+        enMeaning = enRes || 'Not available';
+      } else if (src === 'en') {
+        const [krRes, bnRes] = await Promise.all([
+          localMatch ? Promise.resolve(localMatch.kr) : myMemoryTranslate(q, 'en', 'ko'),
+          bnMeaning ? Promise.resolve(bnMeaning) : myMemoryTranslate(q, 'en', 'bn')
+        ]);
+        krForm = krRes || q;
+        bnMeaning = bnRes || 'অর্থ পাওয়া যায়নি';
+        enMeaning = q;
       } else {
-        showToast("এই ব্রাউজারে Speech Synthesis সমর্থিত নয়।");
+        const [krRes, enRes] = await Promise.all([
+          localMatch ? Promise.resolve(localMatch.kr) : myMemoryTranslate(q, 'bn', 'ko'),
+          enMeaning ? Promise.resolve(enMeaning) : myMemoryTranslate(q, 'bn', 'en')
+        ]);
+        krForm = krRes || q;
+        enMeaning = enRes || q;
+        bnMeaning = q;
       }
-    }
 
-    async function copyTextToClipboard(text, msg = "কপি করা হয়েছে।") {
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(text);
-          showToast(msg);
-          return;
-        }
-      } catch {}
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      showToast(msg);
-    }
+      const analyzed = classifyWordAndSplit(krForm, localMatch);
+      const ex1Kr = `${krForm}에 대해 잘 알아요.`;
+      const ex2Kr = `오늘 ${krForm} 연습을 했어요.`;
+      const [ex1Bn, ex1En, ex2Bn, ex2En] = await Promise.all([
+        myMemoryTranslate(ex1Kr, 'ko', 'bn'),
+        myMemoryTranslate(ex1Kr, 'ko', 'en'),
+        myMemoryTranslate(ex2Kr, 'ko', 'bn'),
+        myMemoryTranslate(ex2Kr, 'ko', 'en')
+      ]);
 
-    function renderQrSvg(containerEl, payloadText) {
-      const clean = String(payloadText || getShareableWebsiteUrl()).slice(0, 120);
-      const size = 21;
-      const matrix = Array.from({ length: size }, () => Array(size).fill(0));
-      const putFinder = (r0, c0) => {
-        for (let r = -1; r <= 7; r++) {
-          for (let c = -1; c <= 7; c++) {
-            const rr = r0 + r, cc = c0 + c;
-            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
-            const border = r === 0 || r === 6 || c === 0 || c === 6;
-            const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-            matrix[rr][cc] = (border || center) ? 1 : 0;
-          }
-        }
+      currentResult = {
+        kr: krForm,
+        roman: estimateRomanization(krForm) || '-',
+        bnPron: 'কোরিয়ান উচ্চারণ (🔊 শুনুন চাপুন)',
+        wordType: analyzed.wordType,
+        partsBreakdown: analyzed.partsBreakdown,
+        originDetail: analyzed.originDetail,
+        bnMeaning,
+        enMeaning,
+        usage: `দৈনন্দিন কোরিয়ান কথাবার্তা বা লেখায় প্রসঙ্গ অনুযায়ী "${krForm}" ব্যবহার করা হয়।`,
+        similarWords: analyzed.similarWords,
+        examples: [
+          { kr: ex1Kr, roman: estimateRomanization(ex1Kr), bn: ex1Bn || `"${krForm}" সম্পর্কে আমি ভালো জানি।`, en: ex1En || `I know well about "${enMeaning}".` },
+          { kr: ex2Kr, roman: estimateRomanization(ex2Kr), bn: ex2Bn || `আজ "${krForm}" অনুশীলন করেছি।`, en: ex2En || `Today I practiced "${enMeaning}".` }
+        ],
+        tip: `${analyzed.partsBreakdown} — আলাদা অংশ বুঝে মনে রাখুন।`
       };
-      putFinder(0, 0);
-      putFinder(0, size - 7);
-      putFinder(size - 7, 0);
-      for (let i = 8; i < size - 8; i++) {
-        matrix[6][i] = i % 2 === 0 ? 1 : 0;
-        matrix[i][6] = i % 2 === 0 ? 1 : 0;
-      }
-      const bytes = new TextEncoder().encode(clean);
-      let idx = 0;
-      for (let r = 0; r < size; r++) {
-        for (let c = 0; c < size; c++) {
-          if ((r < 9 && c < 9) || (r < 9 && c >= size - 8) || (r >= size - 8 && c < 9) || r === 6 || c === 6) continue;
-          const b = bytes[idx % bytes.length] || 65;
-          matrix[r][c] = ((b >> ((idx + r * 3 + c) % 8)) ^ ((r + c) % 2)) & 1;
-          idx++;
-        }
-      }
-      const cell = 8, pad = 10, dim = size * cell + pad * 2;
-      let rects = "";
-      for (let r = 0; r < size; r++) {
-        for (let c = 0; c < size; c++) {
-          if (matrix[r][c]) rects += `<rect x="${pad + c * cell}" y="${pad + r * cell}" width="${cell}" height="${cell}" fill="#0B192C"/>`;
-        }
-      }
-      containerEl.innerHTML = `<svg width="${dim}" height="${dim}" viewBox="0 0 ${dim} ${dim}" xmlns="http://www.w3.org/2000/svg"><rect width="${dim}" height="${dim}" rx="10" fill="#FFFFFF"/>${rects}</svg>`;
+      renderAnalysisResult(currentResult);
     }
 
-    function openQrModal() {
-      const url = getShareableWebsiteUrl();
-      const modal = document.getElementById("appModal");
-      const card = document.getElementById("appModalCard");
-      modal.classList.remove("hidden");
-      card.innerHTML = `
-        <div class="section-title bn">
-          <span>বন্ধুদের সাথে শেয়ার করুন, কপি করুন বা QR কোড স্ক্যান করুন। অ্যাপ ইনস্টল করুন।</span>
-          <button type="button" class="btn btn-sm btn-outline" id="closeQrModalBtn">✕</button>
+    function renderAnalysisResult(r) {
+      const simHtml = r.similarWords && r.similarWords.length
+        ? r.similarWords.map(sw => `
+            <div class="sub-card clickable" onclick="quickSearch('${escapeAttr(sw.kr)}')">
+              <div>
+                <div class="kr" style="font-weight:800;color:var(--royal-blue)">${escapeHtml(sw.kr)} (${escapeHtml(sw.roman)})</div>
+                <div style="font-size:0.83rem;">🇧🇩 ${escapeHtml(sw.bn)} • 🇺🇸 ${escapeHtml(sw.en)}</div>
+              </div>
+              <button class="btn btn-subtle btn-sm" onclick="event.stopPropagation();speakKorean('${escapeAttr(sw.kr)}')">🔊</button>
+            </div>
+          `).join('')
+        : `<div style="font-size:0.85rem;color:var(--text-muted)">এই শব্দের জন্য আলাদা সদৃশ শব্দ পাওয়া যায়নি।</div>`;
+
+      const exHtml = r.examples.map((ex, i) => `
+        <div class="sub-card" style="display:block;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong class="kr">${i + 1}) ${escapeHtml(ex.kr)}</strong>
+            <button class="btn btn-subtle btn-sm" onclick="speakKorean('${escapeAttr(ex.kr)}')">🔊</button>
+          </div>
+          <div style="font-size:0.82rem;color:var(--text-muted);margin-top:3px;">• উচ্চারণ: ${escapeHtml(ex.roman)}</div>
+          <div style="font-size:0.86rem;">• বাংলা: ${escapeHtml(ex.bn)}</div>
+          <div style="font-size:0.84rem;">• English: ${escapeHtml(ex.en)}</div>
         </div>
-        <div class="qr-box" id="qrHolder"></div>
-        <div class="muted" style="word-break:break-all;font-size:0.78rem;text-align:center;margin-bottom:10px;">${url}</div>
-        <button type="button" class="btn btn-primary bn" id="copyQrUrlBtn" style="width:100%;">📋 লিংক কপি করুন</button>
+      `).join('');
+
+      document.getElementById('dictResultBox').innerHTML = `
+        <div class="analysis-box">
+          <div class="analysis-header">
+            <div>
+              <div class="word-title-kr kr">🇰🇷 ${escapeHtml(r.kr)}</div>
+              <div class="word-type-badge">🏷️ ${escapeHtml(r.wordType)}</div>
+              <div style="font-size:0.86rem;color:var(--text-muted);margin-top:5px;">🔊 ${escapeHtml(r.bnPron)} (${escapeHtml(r.roman)})</div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="speakKorean('${escapeAttr(r.kr)}')">🔊 শুনুন</button>
+          </div>
+
+          <div class="analysis-block">
+            <div class="analysis-label">🧩 শব্দ ভেঙে আলাদা অংশ</div>
+            <div class="analysis-highlight">${escapeHtml(r.partsBreakdown)}</div>
+          </div>
+
+          <div class="analysis-block">
+            <div class="analysis-label">🧬 উৎপত্তি ও হান্জা / মূল ব্যাখ্যা</div>
+            <div class="analysis-body">${escapeHtml(r.originDetail)}</div>
+          </div>
+
+          <div class="analysis-block">
+            <div class="analysis-label">🇧🇩 বাংলা অর্থ</div>
+            <div class="analysis-highlight">${escapeHtml(r.bnMeaning)}</div>
+          </div>
+
+          <div class="analysis-block">
+            <div class="analysis-label">🇺🇸 English Meaning</div>
+            <div class="analysis-body">${escapeHtml(r.enMeaning)}</div>
+          </div>
+
+          <div class="analysis-block">
+            <div class="analysis-label">📌 ব্যবহার ও প্রেক্ষাপট</div>
+            <div class="analysis-body">${escapeHtml(r.usage)}</div>
+          </div>
+
+          <div class="analysis-block">
+            <div class="analysis-label">🔁 সদৃশ / কাছাকাছি শব্দ (Similar Words)</div>
+            ${simHtml}
+          </div>
+
+          <div class="analysis-block">
+            <div class="analysis-label">💬 উদাহরণ বাক্য</div>
+            ${exHtml}
+          </div>
+
+          <div class="analysis-block" style="margin-bottom:0">
+            <div class="analysis-label">💡 মনে রাখার টিপস</div>
+            <div class="analysis-body">${escapeHtml(r.tip)}</div>
+          </div>
+        </div>
       `;
-      renderQrSvg(document.getElementById("qrHolder"), url);
-      document.getElementById("closeQrModalBtn").addEventListener("click", () => modal.classList.add("hidden"));
-      document.getElementById("copyQrUrlBtn").addEventListener("click", () => copyTextToClipboard(url, "ওয়েবসাইট লিংক কপি করা হয়েছে।"));
     }
 
-    function openInstallGuideModal() {
-      const modal = document.getElementById("appModal");
-      const card = document.getElementById("appModalCard");
-      modal.classList.remove("hidden");
-      card.innerHTML = `
-        <div class="section-title bn">
-          <span>📲 Install</span>
-          <button type="button" class="btn btn-sm btn-outline" id="closeInstallModalBtn">✕</button>
-        </div>
-        <div class="bn" style="font-size:0.9rem;line-height:1.75;">
-          <p style="margin-bottom:8px;">অ্যাপটি ইনস্টল করতে নিচের ধাপ অনুসরণ করুন:</p>
-          <p><strong>• Android Chrome:</strong> উপরে ডানদিকের <strong>⋮ (তিন ডট)</strong> মেনুতে চাপুন → <strong>"Install app"</strong> চাপুন।</p>
-          <p style="margin-top:6px;"><strong>• Desktop Chrome/Edge:</strong> অ্যাড্রেস বারের ডানদিকের <strong>Install</strong> আইকনে চাপুন।</p>
-        </div>
-        <button type="button" class="btn btn-primary bn" id="gotInstallGuideBtn" style="width:100%;margin-top:14px;">ঠিক আছে</button>
-      `;
-      document.getElementById("closeInstallModalBtn").addEventListener("click", () => modal.classList.add("hidden"));
-      document.getElementById("gotInstallGuideBtn").addEventListener("click", () => modal.classList.add("hidden"));
+    function speakKorean(text) {
+      const clean = (text || '').replace(/\(.*?\)/g, '').trim();
+      if (!clean) return;
+      if (!('speechSynthesis' in window)) return showToast('এই ব্রাউজারে স্পিচ সাপোর্ট নেই।');
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = 'ko-KR';
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+
+    function speakCurrentResult() {
+      speakKorean(currentResult?.kr || document.getElementById('dictQuery').value);
+    }
+
+    function copyText(txt) {
+      if (!txt) return;
+      navigator.clipboard?.writeText(txt);
+      showToast('কপি করা হয়েছে।');
+    }
+
+    function copyCurrentResult() {
+      if (!currentResult) return;
+      const r = currentResult;
+      const sim = (r.similarWords || []).map(s => `• ${s.kr} (${s.roman}) — ${s.bn} / ${s.en}`).join('\n');
+      const ex = (r.examples || []).map((e, i) => `${i + 1}) ${e.kr}\n   বাংলা: ${e.bn}\n   English: ${e.en}`).join('\n');
+      copyText(`🇰🇷 ${r.kr}\n🏷️ ${r.wordType}\n🧩 ${r.partsBreakdown}\n🇧🇩 ${r.bnMeaning}\n🇺🇸 ${r.enMeaning}\n\n🔁 সদৃশ শব্দ:\n${sim || '-'}\n\n💬 উদাহরণ:\n${ex}`);
+    }
+
+    // ==================== TRANSLATE ====================
+    function swapTranslateLangs() {
+      const f = document.getElementById('trFrom');
+      const t = document.getElementById('trTo');
+      const tmp = f.value; f.value = t.value; t.value = tmp;
     }
 
     async function runTranslation() {
-      const src = document.getElementById("transSourceLang").value;
-      const tgt = document.getElementById("transTargetLang").value;
-      const input = document.getElementById("transInputText").value.trim();
-      const outCard = document.getElementById("translationOutputCard");
-      if (!input) {
-        showToast("অনুবাদ করার জন্য কিছু লিখুন।");
-        return;
+      const from = document.getElementById('trFrom').value;
+      const to = document.getElementById('trTo').value;
+      const text = document.getElementById('trInput').value.trim();
+      const outEl = document.getElementById('trOutput');
+      if (!text) return showToast('অনুবাদ করার জন্য কিছু লিখুন।');
+      outEl.textContent = '⏳ অনুবাদ হচ্ছে...';
+      const out = await myMemoryTranslate(text, from, to);
+      if (!out) {
+        outEl.textContent = 'অনুবাদ পাওয়া যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।';
+      } else if (to === 'ko') {
+        outEl.textContent = `${out}\n(${estimateRomanization(out)})`;
+      } else {
+        outEl.textContent = out;
       }
-      outCard.classList.remove("hidden");
-      outCard.innerHTML = `<div class="bn muted">অনুবাদ করা হচ্ছে...</div>`;
-      const gUrl = `https://translate.google.com/?sl=${src}&tl=${tgt}&text=${encodeURIComponent(input)}&op=translate`;
-      let translated = "";
-      try {
-        translated = await translateViaFreeApi(input, src, tgt);
-      } catch {}
-
-      outCard.innerHTML = `
-        <div class="section-title bn">🌐 অনুবাদ ফলাফল</div>
-        <div class="ai-result-box kr bn" style="margin-bottom:10px;">${translated || "সরাসরি অনুবাদ পাওয়া যায়নি; নিচের Google Translate বা শব্দকোষ ব্যবহার করুন।"}</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="btn btn-sm btn-primary" href="${gUrl}" target="_blank" rel="noopener noreferrer">🌐 Google Translate</a>
-          <button type="button" class="btn btn-sm btn-secondary bn" id="openInAiSearchBtn">🤖 বিস্তারিত অর্থ দেখুন</button>
-        </div>
-      `;
-      document.getElementById("openInAiSearchBtn").addEventListener("click", () => searchAIWord(input, src, true));
     }
 
-    function populateCategoryDropdowns() {
-      const cats = [...new Set(vocabList.map((v) => v.category || "সাধারণ"))];
-      const catSel = document.getElementById("collectionCategorySelect");
-      const currentVal = catSel.value;
-      catSel.innerHTML = `<option value="all">সব ক্যাটাগরি</option>` + cats.map((c) => `<option value="${c}">${c}</option>`).join("");
-      if (cats.includes(currentVal)) catSel.value = currentVal;
-
-      const homeChips = document.getElementById("homeCategoryChips");
-      homeChips.innerHTML = "";
-      cats.forEach((c) => {
-        const chip = document.createElement("button");
-        chip.type = "button";
-        chip.className = "chip bn";
-        chip.textContent = c;
-        chip.addEventListener("click", () => {
-          switchView("favorites");
-          document.getElementById("collectionCategorySelect").value = c;
-          renderCollectionView();
-        });
-        homeChips.appendChild(chip);
-      });
+    // ==================== COLLECTION ====================
+    function updateStats() {
+      document.getElementById('statTotal').textContent = vocabList.length;
+      document.getElementById('statLearned').textContent = vocabList.filter(v => v.learned).length;
+      document.getElementById('statFav').textContent = vocabList.filter(v => v.favorite).length;
+      document.getElementById('statDiff').textContent = vocabList.filter(v => v.difficult).length;
     }
 
-    function renderCollectionView() {
-      populateCategoryDropdowns();
-      const q = (document.getElementById("collectionSearchInput").value || "").trim().toLowerCase();
-      const filterType = document.getElementById("collectionFilterSelect").value;
-      const filterCat = document.getElementById("collectionCategorySelect").value;
-      const sortMode = document.getElementById("collectionSortSelect").value;
-
-      let list = vocabList.filter((item) => {
-        if (filterType === "favorite" && !item.favorite) return false;
-        if (filterType === "learned" && !item.learned) return false;
-        if (filterType === "unlearned" && item.learned) return false;
-        if (["한자어", "순우리말", "외래어"].includes(filterType) && item.wordType !== filterType) return false;
-        if (filterCat !== "all" && (item.category || "সাধারণ") !== filterCat) return false;
-        if (q && !`${item.kr} ${item.bnMain} ${item.enMain} ${item.note || ""}`.toLowerCase().includes(q)) return false;
-        return true;
+    function renderCollection() {
+      const q = (document.getElementById('colSearch')?.value || '').trim().toLowerCase();
+      const f = document.getElementById('colFilter')?.value || 'all';
+      const list = vocabList.filter(v => {
+        const typeOk = f === 'all' || (f === 'favorite' && v.favorite) || (f === 'learned' && v.learned) || v.wordType === f;
+        const qOk = !q || `${v.kr} ${v.bnMain} ${v.enMain} ${v.note || ''}`.toLowerCase().includes(q);
+        return typeOk && qOk;
       });
-
-      if (sortMode === "date_desc") list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      else if (sortMode === "date_asc") list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-      else if (sortMode === "alpha_asc") list.sort((a, b) => a.kr.localeCompare(b.kr, "ko"));
-
-      const container = document.getElementById("collectionListContainer");
-      if (list.length === 0) {
-        container.innerHTML = `<div class="card muted bn" style="text-align:center;">কোনো সংরক্ষিত শব্দ পাওয়া যায়নি।</div>`;
+      const el = document.getElementById('collectionList');
+      if (!list.length) {
+        el.innerHTML = '<div style="color:var(--text-muted);padding:12px;">কোনো শব্দ পাওয়া যায়নি।</div>';
         return;
       }
-
-      container.innerHTML = list.map((item) => `
-        <div class="vocab-item" data-id="${item.id}">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+      el.innerHTML = list.map(v => `
+        <div class="vocab-item">
+          <div class="vocab-top">
             <div>
-              <span class="kr" style="font-size:1.25rem;font-weight:900;color:var(--royal-blue);">${item.kr}</span>
-              <span class="badge bn">${item.wordType || "শব্দ"}</span>
-              <span class="badge bn">${item.category || "সাধারণ"}</span>
-              ${item.learned ? `<span class="badge bn" style="background:#DCFCE7;color:#166534;">শেখা হয়েছে</span>` : ""}
-              <div class="bn" style="font-weight:700;margin-top:4px;">🇧🇩 ${item.bnMain} • 🇺🇸 ${item.enMain}</div>
-              ${item.note ? `<div class="muted bn" style="margin-top:4px;">📝 নোট: ${item.note}</div>` : ""}
+              <span class="kr" style="font-size:1.12rem;font-weight:800;color:var(--royal-blue)">${escapeHtml(v.kr)}</span>
+              <span class="word-type-badge">${escapeHtml(v.wordType)}</span>
+              <div style="font-weight:700;margin-top:4px;">🇧🇩 ${escapeHtml(v.bnMain)}</div>
+              <div style="font-size:0.84rem;color:var(--text-muted);">🇺🇸 ${escapeHtml(v.enMain)}</div>
+              ${v.note ? `<div style="font-size:0.8rem;color:var(--text-muted);margin-top:2px;">📝 ${escapeHtml(v.note)}</div>` : ''}
             </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-sm btn-primary bn col-ai-btn" data-kr="${encodeURIComponent(item.kr)}">🤖 অর্থ ও ব্যাখ্যা</button>
-              <button type="button" class="btn btn-sm btn-secondary col-fav-btn" data-id="${item.id}">${item.favorite ? "⭐" : "☆"}</button>
-              <button type="button" class="btn btn-sm btn-outline bn col-edit-btn" data-id="${item.id}">এডিট</button>
-              <button type="button" class="btn btn-sm btn-danger bn col-del-btn" data-id="${item.id}">মুছুন</button>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button class="btn btn-subtle btn-sm" onclick="speakKorean('${escapeAttr(v.kr)}')">🔊</button>
+              <button class="btn btn-subtle btn-sm" onclick="quickSearch('${escapeAttr(v.kr)}');switchTab('Dictionary')">🔍</button>
+              <button class="btn btn-subtle btn-sm" onclick="toggleFav('${v.id}')">${v.favorite ? '⭐' : '☆'}</button>
+              <button class="btn btn-subtle btn-sm" onclick="toggleLearned('${v.id}')">${v.learned ? '✅' : '⬜'}</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteWord('${v.id}')">🗑️</button>
             </div>
           </div>
         </div>
-      `).join("");
-
-      container.querySelectorAll(".col-ai-btn").forEach((b) => b.addEventListener("click", () => searchAIWord(decodeURIComponent(b.dataset.kr), "ko", true)));
-      container.querySelectorAll(".col-fav-btn").forEach((b) => b.addEventListener("click", () => {
-        const found = vocabList.find((x) => x.id === b.dataset.id);
-        if (found) { found.favorite = !found.favorite; saveJson(STORE_KEYS.vocab, vocabList); renderCollectionView(); renderHomeDashboard(); }
-      }));
-      container.querySelectorAll(".col-edit-btn").forEach((b) => b.addEventListener("click", () => openWordFormModal(b.dataset.id)));
-      container.querySelectorAll(".col-del-btn").forEach((b) => b.addEventListener("click", () => {
-        const found = vocabList.find((x) => x.id === b.dataset.id);
-        if (found && confirm(`"${found.kr}" মুছে ফেলতে চান?`)) {
-          vocabList = vocabList.filter((x) => x.id !== found.id);
-          saveJson(STORE_KEYS.vocab, vocabList);
-          renderCollectionView();
-          renderHomeDashboard();
-        }
-      }));
+      `).join('');
     }
 
-    function openWordFormModal(editId = null) {
-      const existing = editId ? vocabList.find((v) => v.id === editId) : null;
-      const modal = document.getElementById("appModal");
-      const card = document.getElementById("appModalCard");
-      modal.classList.remove("hidden");
-      const defaultKr = existing ? existing.kr : document.getElementById("wordInput").value.trim();
+    function toggleFav(id) {
+      vocabList = vocabList.map(v => v.id === id ? { ...v, favorite: !v.favorite } : v);
+      saveVocab(); renderCollection();
+    }
+    function toggleLearned(id) {
+      vocabList = vocabList.map(v => v.id === id ? { ...v, learned: !v.learned } : v);
+      saveVocab(); renderCollection();
+    }
+    function deleteWord(id) {
+      vocabList = vocabList.filter(v => v.id !== id);
+      saveVocab(); renderCollection();
+    }
 
-      card.innerHTML = `
-        <div class="section-title bn">
-          <span>${existing ? "শব্দ এডিট করুন" : "নতুন শব্দ যোগ করুন"}</span>
-          <button type="button" class="btn btn-sm btn-outline" id="closeModalBtn">✕</button>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px;" class="bn">
-          <div><label class="muted" style="font-weight:700;">কোরিয়ান শব্দ</label><input type="text" id="formKrInput" class="kr" value="${defaultKr}" /></div>
-          <div><label class="muted" style="font-weight:700;">বাংলা অর্থ</label><input type="text" id="formBnInput" value="${existing ? existing.bnMain : ""}" /></div>
-          <div><label class="muted" style="font-weight:700;">ইংরেজি অর্থ</label><input type="text" id="formEnInput" value="${existing ? existing.enMain : ""}" /></div>
-          <div>
-            <label class="muted" style="font-weight:700;">শব্দের ধরন</label>
-            <select id="formTypeSelect">
-              <option value="한자어" ${existing?.wordType === "한자어" ? "selected" : ""}>한자어</option>
-              <option value="순우리말" ${existing?.wordType === "순우리말" ? "selected" : ""}>순우리말</option>
-              <option value="외래어" ${existing?.wordType === "외래어" ? "selected" : ""}>외래어</option>
-            </select>
+    function openAddModal() {
+      document.getElementById('modalWordId').value = '';
+      document.getElementById('modalKr').value = '';
+      document.getElementById('modalBn').value = '';
+      document.getElementById('modalEn').value = '';
+      document.getElementById('modalNote').value = '';
+      document.getElementById('wordModal').classList.remove('hidden');
+    }
+
+    function openAddModalFromDict() {
+      openAddModal();
+      if (currentResult) {
+        document.getElementById('modalKr').value = currentResult.kr;
+        document.getElementById('modalBn').value = currentResult.bnMeaning;
+        document.getElementById('modalEn').value = currentResult.enMeaning;
+        document.getElementById('modalNote').value = currentResult.partsBreakdown;
+      } else {
+        document.getElementById('modalKr').value = document.getElementById('dictQuery').value;
+      }
+    }
+
+    function closeWordModal() { document.getElementById('wordModal').classList.add('hidden'); }
+    function saveWordFromModal() {
+      const kr = document.getElementById('modalKr').value.trim();
+      const bnMain = document.getElementById('modalBn').value.trim();
+      const enMain = document.getElementById('modalEn').value.trim();
+      const wordType = document.getElementById('modalType').value;
+      const note = document.getElementById('modalNote').value.trim();
+      if (!kr || !bnMain) return showToast('কোরিয়ান শব্দ ও বাংলা অর্থ দিন।');
+      vocabList.unshift({ id: 'w-' + Date.now(), kr, bnMain, enMain, wordType, favorite: false, learned: false, difficult: false, note });
+      saveVocab();
+      closeWordModal();
+      renderCollection();
+      showToast('শব্দ সংরক্ষিত হয়েছে।');
+    }
+
+    // ==================== STUDY ====================
+    function setStudyMode(m) {
+      studyMode = m; flashFlipped = false;
+      document.getElementById('studyBtnFlash').className = m === 'flash' ? 'btn btn-primary btn-sm' : 'btn btn-subtle btn-sm';
+      document.getElementById('studyBtnQuiz').className = m === 'quiz' ? 'btn btn-primary btn-sm' : 'btn btn-subtle btn-sm';
+      document.getElementById('studyBtnType').className = m === 'type' ? 'btn btn-primary btn-sm' : 'btn btn-subtle btn-sm';
+      renderStudy();
+    }
+
+    function renderStudy() {
+      const box = document.getElementById('studyContainer');
+      if (!vocabList.length) { box.innerHTML = '<p>সংগ্রহে কোনো শব্দ নেই।</p>'; return; }
+      studyIdx = ((studyIdx % vocabList.length) + vocabList.length) % vocabList.length;
+      const w = vocabList[studyIdx];
+
+      if (studyMode === 'flash') {
+        box.innerHTML = `
+          <div class="flashcard" onclick="flashFlipped=!flashFlipped;renderStudy()">
+            <div style="font-size:0.78rem;opacity:0.8;margin-bottom:8px;">কার্ড ${studyIdx + 1}/${vocabList.length} • ট্যাপ করে উল্টান</div>
+            ${flashFlipped
+              ? `<div style="font-size:1.35rem;font-weight:800;">🇧🇩 ${escapeHtml(w.bnMain)}</div>
+                 <div style="font-size:1rem;color:#DBEAFE;margin-top:6px;">🇺🇸 ${escapeHtml(w.enMain)}</div>`
+              : `<div class="kr" style="font-size:2rem;font-weight:900;">${escapeHtml(w.kr)}</div>
+                 <div style="font-size:0.86rem;color:#BFDBFE;margin-top:6px;">${escapeHtml(w.wordType)}</div>`
+            }
           </div>
-          <div><label class="muted" style="font-weight:700;">ক্যাটাগরি</label><input type="text" id="formCatInput" value="${existing ? existing.category || "সাধারণ" : "সাধারণ"}" /></div>
-          <div><label class="muted" style="font-weight:700;">ব্যক্তিগত নোট</label><textarea id="formNoteInput" rows="2">${existing ? existing.note || "" : ""}</textarea></div>
-          <label style="display:flex;align-items:center;gap:8px;font-weight:700;"><input type="checkbox" id="formDiffInput" ${existing?.difficult ? "checked" : ""} /><span>কঠিন শব্দ</span></label>
-          <button type="button" class="btn btn-primary" id="saveWordFormBtn">সংরক্ষণ করুন</button>
-        </div>
-      `;
-
-      document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.add("hidden"));
-      document.getElementById("saveWordFormBtn").addEventListener("click", () => {
-        const kr = document.getElementById("formKrInput").value.trim();
-        const bnMain = document.getElementById("formBnInput").value.trim();
-        const enMain = document.getElementById("formEnInput").value.trim();
-        const wordType = document.getElementById("formTypeSelect").value;
-        const category = document.getElementById("formCatInput").value.trim() || "সাধারণ";
-        const note = document.getElementById("formNoteInput").value.trim();
-        const difficult = document.getElementById("formDiffInput").checked;
-        if (!kr || !bnMain) { showToast("কোরিয়ান শব্দ ও বাংলা অর্থ দিন।"); return; }
-
-        if (existing) {
-          Object.assign(existing, { kr, bnMain, enMain: enMain || "-", wordType, category, note, difficult });
-        } else {
-          vocabList.unshift({ id: "w-" + Date.now(), kr, bnMain, enMain: enMain || "-", wordType, category, note, difficult, favorite: false, learned: false, createdAt: Date.now() });
-        }
-        saveJson(STORE_KEYS.vocab, vocabList);
-        modal.classList.add("hidden");
-        renderCollectionView();
-        renderHomeDashboard();
-        showToast("সংরক্ষিত হয়েছে।");
-      });
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <button class="btn btn-subtle" onclick="studyIdx--;flashFlipped=false;renderStudy()">◀ আগের</button>
+            <button class="btn btn-subtle" onclick="speakKorean('${escapeAttr(w.kr)}')">🔊 শুনুন</button>
+            <button class="btn btn-primary" onclick="studyIdx++;flashFlipped=false;renderStudy()">পরের ▶</button>
+          </div>
+        `;
+      } else if (studyMode === 'quiz') {
+        const others = vocabList.filter(x => x.id !== w.id).sort(() => 0.5 - Math.random()).slice(0, 3);
+        const opts = [...others, w].sort(() => 0.5 - Math.random());
+        box.innerHTML = `
+          <div class="analysis-box" style="margin-bottom:10px;text-align:center;">
+            <div class="kr" style="font-size:1.7rem;font-weight:900;color:var(--royal-blue)">${escapeHtml(w.kr)}</div>
+            <div style="font-size:0.84rem;color:var(--text-muted)">সঠিক বাংলা অর্থ নির্বাচন করুন</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${opts.map(o => `<button class="btn btn-subtle" onclick="checkQuiz('${o.id}','${w.id}',this)">${escapeHtml(o.bnMain)}</button>`).join('')}
+          </div>
+          <button class="btn btn-primary" style="margin-top:10px;width:100%" onclick="studyIdx++;renderStudy()">পরবর্তী প্রশ্ন ▶</button>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="analysis-box" style="margin-bottom:10px;">
+            <div style="font-weight:800;">🇧🇩 ${escapeHtml(w.bnMain)}</div>
+            <div style="font-size:0.86rem;color:var(--text-muted);">🇺🇸 ${escapeHtml(w.enMain)}</div>
+          </div>
+          <div class="input-row">
+            <input type="text" id="typeAns" class="field" style="flex:1" placeholder="কোরিয়ান শব্দটি লিখুন..." />
+            <button class="btn btn-primary" onclick="checkTyping('${escapeAttr(w.kr)}')">যাচাই</button>
+          </div>
+          <div id="typeFeedback" style="margin-top:8px;font-weight:700;"></div>
+          <button class="btn btn-subtle" style="margin-top:10px;" onclick="studyIdx++;renderStudy()">পরের শব্দ ▶</button>
+        `;
+      }
     }
 
-    function exportVocabularyData() {
-      const blob = new Blob([JSON.stringify(vocabList, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `sabbir-korean-vocab-${new Date().toISOString().slice(0, 10)}.json`;
+    function checkQuiz(picked, target, btn) {
+      if (picked === target) {
+        btn.style.background = '#DCFCE7'; btn.style.color = '#166534';
+        showToast('সঠিক উত্তর!');
+      } else {
+        btn.style.background = '#FEE2E2'; btn.style.color = '#991B1B';
+        showToast('ভুল হয়েছে, আবার চেষ্টা করুন।');
+      }
+    }
+    function checkTyping(target) {
+      const val = document.getElementById('typeAns').value.trim();
+      const fb = document.getElementById('typeFeedback');
+      if (val === target) { fb.style.color = 'var(--success)'; fb.textContent = '✅ সঠিক!'; }
+      else { fb.style.color = 'var(--danger)'; fb.textContent = `❌ সঠিক উত্তর: ${target}`; }
+    }
+
+    // ==================== HISTORY & SETTINGS ====================
+    function renderHistory() {
+      const el = document.getElementById('historyList');
+      if (!historyList.length) { el.innerHTML = '<div style="color:var(--text-muted)">ইতিহাস খালি।</div>'; return; }
+      el.innerHTML = historyList.map(h => `
+        <div class="sub-card clickable" onclick="quickSearch('${escapeAttr(h)}');switchTab('Dictionary')">
+          <span class="kr" style="font-weight:700">${escapeHtml(h)}</span>
+          <span style="font-size:0.8rem;color:var(--royal-blue)">খুঁজুন →</span>
+        </div>
+      `).join('');
+    }
+    function clearHistory() { historyList = []; localStorage.setItem(KEYS.history, '[]'); renderHistory(); }
+
+    function exportVocabJson() {
+      const blob = new Blob([JSON.stringify(vocabList, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'sabbir-korean-vocab.json';
       a.click();
-      URL.revokeObjectURL(url);
     }
-
-    function backupVocabularyData() {
-      saveJson("skl_ai_vocab_backup", { backedUpAt: Date.now(), items: vocabList });
-      showToast(`ব্যাকআপ সংরক্ষিত হয়েছে (${vocabList.length}টি শব্দ)।`);
-    }
-
-    function handleImportVocabularyFile(file) {
+    function importVocabJson(ev) {
+      const file = ev.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const parsed = JSON.parse(String(reader.result));
-          if (!Array.isArray(parsed)) { showToast("সঠিক JSON দিন।"); return; }
-          const existingKrs = new Set(vocabList.map((v) => v.kr));
-          let added = 0;
-          parsed.forEach((item) => {
-            if (item && item.kr && item.bnMain && !existingKrs.has(item.kr)) {
-              vocabList.push({ ...item, id: item.id || "w-" + Date.now() + Math.random().toString(36).slice(2, 5), createdAt: item.createdAt || Date.now() });
-              existingKrs.add(item.kr);
-              added++;
-            }
-          });
-          saveJson(STORE_KEYS.vocab, vocabList);
-          renderCollectionView();
-          renderHomeDashboard();
-          showToast(`${added}টি শব্দ ইমপোর্ট হয়েছে।`);
-        } catch { showToast("JSON ফাইল পড়া যায়নি।"); }
+          const arr = JSON.parse(String(reader.result));
+          if (Array.isArray(arr)) {
+            vocabList = arr;
+            saveVocab(); renderCollection();
+            showToast('ইমপোর্ট সফল হয়েছে।');
+          }
+        } catch { showToast('সঠিক JSON ফাইল নয়।'); }
       };
       reader.readAsText(file);
     }
 
-    function renderStudyTool() {
-      const container = document.getElementById("studyToolContent");
-      document.querySelectorAll("#studyModeTabs .chip").forEach((ch) => {
-        ch.classList.toggle("active-study", ch.dataset.study === currentStudyTab);
-        ch.style.background = ch.dataset.study === currentStudyTab ? "var(--royal-blue)" : "";
-        ch.style.color = ch.dataset.study === currentStudyTab ? "var(--white)" : "";
-      });
-
-      if (vocabList.length === 0) return;
-
-      if (currentStudyTab === "flashcards") {
-        flashcardIndex = ((flashcardIndex % vocabList.length) + vocabList.length) % vocabList.length;
-        const cardWord = vocabList[flashcardIndex];
-        container.innerHTML = `
-          <div class="card">
-            <div class="section-title bn"><span>🃏 ফ্ল্যাশকার্ড (${flashcardIndex + 1} / ${vocabList.length})</span><button type="button" class="btn btn-sm btn-secondary" id="fcSpeakBtn">🔊</button></div>
-            <div class="flashcard-box" id="flashcardSurface">
-              ${!flashcardFlipped
-                ? `<div class="kr" style="font-size:2.2rem;font-weight:900;">${cardWord.kr}</div><div class="bn" style="margin-top:14px;font-size:0.85rem;color:#93C5FD;">অর্থ দেখতে কার্ডে চাপুন</div>`
-                : `<div class="bn" style="font-size:1.5rem;font-weight:800;">${cardWord.bnMain}</div><div style="margin-top:8px;font-size:1.05rem;color:#E2E8F0;">${cardWord.enMain}</div>`}
-            </div>
-            <div style="display:flex;gap:8px;justify-content:space-between;margin-top:12px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-outline bn" id="fcPrevBtn">← আগেরটি</button>
-              <button type="button" class="btn btn-success bn" id="fcMarkLearnedBtn">${cardWord.learned ? "✅ শেখা সম্পন্ন" : "শেখা মার্ক করুন"}</button>
-              <button type="button" class="btn btn-primary bn" id="fcNextBtn">পরেরটি →</button>
-            </div>
-          </div>
-        `;
-        document.getElementById("flashcardSurface").addEventListener("click", () => { flashcardFlipped = !flashcardFlipped; renderStudyTool(); });
-        document.getElementById("fcSpeakBtn").addEventListener("click", () => speakKoreanText(cardWord.kr));
-        document.getElementById("fcPrevBtn").addEventListener("click", () => { flashcardIndex--; flashcardFlipped = false; renderStudyTool(); });
-        document.getElementById("fcNextBtn").addEventListener("click", () => { flashcardIndex++; flashcardFlipped = false; renderStudyTool(); });
-        document.getElementById("fcMarkLearnedBtn").addEventListener("click", () => { cardWord.learned = true; saveJson(STORE_KEYS.vocab, vocabList); renderHomeDashboard(); renderStudyTool(); });
-        return;
-      }
-
-      if (currentStudyTab === "quiz") {
-        const target = vocabList[flashcardIndex % vocabList.length];
-        const options = [...vocabList].sort(() => 0.5 - Math.random()).slice(0, Math.min(4, vocabList.length));
-        if (!options.some((o) => o.id === target.id)) options[0] = target;
-        container.innerHTML = `
-          <div class="card bn">
-            <div class="section-title">📝 কুইজ মোড</div>
-            <p style="margin-bottom:10px;"><strong class="kr" style="font-size:1.3rem;color:var(--royal-blue);">${target.kr}</strong>-এর সঠিক বাংলা অর্থ কোনটি?</p>
-            <div style="display:flex;flex-direction:column;gap:8px;">
-              ${options.map((opt) => `<button type="button" class="btn btn-outline bn quiz-choice-btn" data-correct="${opt.id === target.id ? "1" : "0"}" style="justify-content:flex-start;">${opt.bnMain} (${opt.enMain})</button>`).join("")}
-            </div>
-            <div id="quizResultFeedback" style="margin-top:10px;font-weight:700;"></div>
-            <button type="button" class="btn btn-sm btn-secondary" id="nextQuizBtn" style="margin-top:12px;">নতুন প্রশ্ন →</button>
-          </div>
-        `;
-        container.querySelectorAll(".quiz-choice-btn").forEach((btn) => btn.addEventListener("click", () => {
-          const fb = document.getElementById("quizResultFeedback");
-          if (btn.dataset.correct === "1") {
-            btn.classList.replace("btn-outline", "btn-success");
-            fb.style.color = "var(--success)";
-            fb.textContent = `সঠিক! "${target.kr}" = ${target.bnMain}`;
-            target.learned = true;
-            saveJson(STORE_KEYS.vocab, vocabList);
-            renderHomeDashboard();
-          } else {
-            btn.classList.replace("btn-outline", "btn-danger");
-            fb.style.color = "var(--danger)";
-            fb.textContent = `সঠিক উত্তর: ${target.bnMain}`;
-          }
-        }));
-        document.getElementById("nextQuizBtn").addEventListener("click", () => { flashcardIndex++; renderStudyTool(); });
-        return;
-      }
-
-      if (currentStudyTab === "typing") {
-        const target = vocabList[flashcardIndex % vocabList.length];
-        container.innerHTML = `
-          <div class="card bn">
-            <div class="section-title">⌨️ টাইপিং অনুশীলন</div>
-            <div style="font-size:1.1rem;font-weight:800;margin-bottom:10px;">অর্থ: ${target.bnMain} (${target.enMain})</div>
-            <div class="search-row">
-              <input type="text" id="typingPracticeInput" class="kr" placeholder="কোরিয়ান শব্দ লিখুন..." />
-              <button type="button" class="btn btn-primary" id="checkTypingBtn">যাচাই</button>
-            </div>
-            <div id="typingFeedback" style="margin-top:10px;font-weight:700;"></div>
-            <button type="button" class="btn btn-sm btn-secondary" id="nextTypingBtn" style="margin-top:12px;">পরের শব্দ →</button>
-          </div>
-        `;
-        document.getElementById("checkTypingBtn").addEventListener("click", () => {
-          const val = document.getElementById("typingPracticeInput").value.trim();
-          const fb = document.getElementById("typingFeedback");
-          if (val === target.kr) {
-            fb.style.color = "var(--success)";
-            fb.textContent = `সঠিক! "${target.kr}"`;
-            target.learned = true;
-            saveJson(STORE_KEYS.vocab, vocabList);
-            renderHomeDashboard();
-          } else {
-            fb.style.color = "var(--danger)";
-            fb.textContent = `সঠিক শব্দ: ${target.kr}`;
-          }
-        });
-        document.getElementById("nextTypingBtn").addEventListener("click", () => { flashcardIndex++; renderStudyTool(); });
-        return;
-      }
-
-      const diffList = vocabList.filter((v) => v.difficult);
-      container.innerHTML = `
-        <div class="card bn">
-          <div class="section-title">🔥 কঠিন শব্দ (${diffList.length})</div>
-          ${diffList.length === 0 ? `<p class="muted">কোনো কঠিন শব্দ নেই।</p>` : diffList.map((d) => `<div class="vocab-item"><strong class="kr">${d.kr}</strong> — ${d.bnMain}</div>`).join("")}
-        </div>
-      `;
+    function changePatternPrompt() {
+      patternStage = 'setup1';
+      draftPattern = [];
+      showLockScreen('নতুন প্যাটার্ন এঁকে দুবার নিশ্চিত করুন।');
+    }
+    function resetAllSecurity() {
+      localStorage.removeItem(KEYS.sec);
+      showLockScreen('সব লক রিসেট হয়েছে। নতুন প্যাটার্ন আঁকুন।');
     }
 
-    function renderHomeDashboard() {
-      const total = vocabList.length;
-      const learned = vocabList.filter((v) => v.learned).length;
-      const favs = vocabList.filter((v) => v.favorite).length;
-      const pct = total > 0 ? Math.round((learned / total) * 100) : 0;
-
-      document.getElementById("homeWebsiteLinkText").textContent = `লিংক: ${getShareableWebsiteUrl()}`;
-      document.getElementById("statSavedCount").textContent = String(total);
-      document.getElementById("statLearnedCount").textContent = String(learned);
-      document.getElementById("statFavCount").textContent = String(favs);
-      document.getElementById("progressPercentBadge").textContent = `${pct}% শেখা (${learned}/${total})`;
-
-      const dayIdx = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
-      const daily = vocabList[dayIdx % vocabList.length] || vocabList[0];
-      document.getElementById("dailyWordBox").innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-          <div>
-            <span class="kr" style="font-size:1.5rem;font-weight:900;color:var(--royal-blue);">${daily.kr}</span>
-            <div style="font-weight:700;margin-top:2px;">🇧🇩 ${daily.bnMain} • 🇺🇸 ${daily.enMain}</div>
-          </div>
-          <button type="button" class="btn btn-sm btn-outline" id="dailySpeakBtn">🔊 শুনুন</button>
-        </div>
-      `;
-      document.getElementById("dailySpeakBtn").addEventListener("click", () => speakKoreanText(daily.kr));
-      document.getElementById("openDailyWordDetailBtn").onclick = () => searchAIWord(daily.kr, "ko", true);
-
-      const recentWrap = document.getElementById("homeRecentSearches");
-      recentWrap.innerHTML = searchHistory.length === 0
-        ? `<span class="muted bn">কোনো সাম্প্রতিক অনুসন্ধান নেই।</span>`
-        : "";
-      searchHistory.slice(0, 8).forEach((term) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "chip kr bn";
-        btn.textContent = term;
-        btn.addEventListener("click", () => searchAIWord(term, "ko", true));
-        recentWrap.appendChild(btn);
-      });
-
-      const favWrap = document.getElementById("homeFavoritePreview");
-      favWrap.innerHTML = "";
-      const favItems = vocabList.filter((v) => v.favorite);
-      if (favItems.length === 0) {
-        favWrap.innerHTML = `<span class="muted bn">এখনো কোনো প্রিয় শব্দ নেই।</span>`;
-      } else {
-        favItems.slice(0, 8).forEach((item) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "chip kr bn";
-          btn.textContent = `⭐ ${item.kr} (${item.bnMain})`;
-          btn.addEventListener("click", () => searchAIWord(item.kr, "ko", true));
-          favWrap.appendChild(btn);
-        });
-      }
-
-      populateCategoryDropdowns();
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
-
-    function renderHistoryViews() {
-      const pageList = document.getElementById("historyPageList");
-      if (searchHistory.length === 0) {
-        pageList.innerHTML = `<p class="muted bn">অনুসন্ধান ইতিহাস খালি।</p>`;
-        return;
-      }
-      pageList.innerHTML = searchHistory.map((term, i) => `
-        <div class="vocab-item" style="display:flex;justify-content:space-between;align-items:center;">
-          <span class="kr bn" style="font-weight:700;">${i + 1}. ${term}</span>
-          <button type="button" class="btn btn-sm btn-primary bn hist-open-btn" data-term="${encodeURIComponent(term)}">অর্থ ও ব্যাখ্যা</button>
-        </div>
-      `).join("");
-      pageList.querySelectorAll(".hist-open-btn").forEach((b) => b.addEventListener("click", () => searchAIWord(decodeURIComponent(b.dataset.term), "ko", true)));
+    function escapeAttr(s) {
+      return String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     }
-
-    function switchView(viewName) {
-      document.querySelectorAll(".app-view").forEach((sec) => sec.classList.add("hidden"));
-      const target = document.getElementById("view-" + viewName);
-      if (target) target.classList.remove("hidden");
-      document.querySelectorAll(".desktop-nav .nav-pill").forEach((pill) => pill.classList.toggle("active", pill.dataset.view === viewName));
-      document.querySelectorAll(".bottom-nav .bottom-nav-btn").forEach((btn) => btn.classList.toggle("active", btn.dataset.view === viewName));
-      if (viewName === "favorites") renderCollectionView();
-      if (viewName === "study") renderStudyTool();
-      if (viewName === "history") renderHistoryViews();
-      if (viewName === "home") renderHomeDashboard();
-    }
-
-    function applyTheme(theme) {
-      appSettings.theme = theme === "dark" ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", appSettings.theme);
-      document.getElementById("settingsThemeSelect").value = appSettings.theme;
-      saveJson(STORE_KEYS.settings, appSettings);
-    }
-
-    function openLoginMethodPicker() {
-      const modal = document.getElementById("appModal");
-      const card = document.getElementById("appModalCard");
-      modal.classList.remove("hidden");
-      card.innerHTML = `
-        <div class="section-title bn">
-          <span>Select a Login Method</span>
-          <button type="button" class="btn btn-sm btn-outline" id="closeMethodModal">✕</button>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:8px;" class="bn">
-          <button type="button" class="btn btn-primary pick-m" data-m="pattern">🧩 3×3 Pattern Lock</button>
-          <button type="button" class="btn btn-secondary pick-m" data-m="pin">🔢 PIN Login</button>
-          <button type="button" class="btn btn-secondary pick-m" data-m="password">🔑 Password Login</button>
-          ${appSettings.guestEnabled ? `<button type="button" class="btn btn-outline pick-m" data-m="guest">👤 Guest Mode</button>` : `<p class="muted">গেস্ট মোড বন্ধ আছে।</p>`}
-        </div>
-      `;
-      document.getElementById("closeMethodModal").addEventListener("click", () => modal.classList.add("hidden"));
-      card.querySelectorAll(".pick-m").forEach((b) => b.addEventListener("click", () => {
-        const m = b.dataset.m;
-        if (m !== "guest") { authState.method = m; saveJson(STORE_KEYS.auth, authState); }
-        modal.classList.add("hidden");
-        switchAuthMethodView(m);
-      }));
-    }
-
-    function renderAllViews() {
-      renderHomeDashboard();
-      renderExternalLinksForWord(document.getElementById("wordInput").value.trim() || "존중");
-      renderCollectionView();
-      renderStudyTool();
-      renderHistoryViews();
-      document.getElementById("settingsThemeSelect").value = appSettings.theme;
-      document.getElementById("settingsGuestSelect").value = appSettings.guestEnabled ? "enabled" : "disabled";
-    }
-
-    function dismissSplashSafely() {
-      const splash = document.getElementById("splashScreen");
-      if (!splash || splash.dataset.done === "1") return;
-      splash.dataset.done = "1";
-      splash.classList.add("fade-out");
-      setTimeout(() => {
-        splash.classList.add("hidden");
-        showAuthScreen();
-      }, 350);
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      try {
-        applyBrandLogos();
-        applyTheme(appSettings.theme);
-        initPatternGrid();
-
-        const sampleWrap = document.getElementById("quickSampleWords");
-        vocabList.slice(0, 5).forEach((v) => {
-          const ch = document.createElement("button");
-          ch.type = "button";
-          ch.className = "chip kr bn";
-          ch.textContent = `${v.kr} • ${v.bnMain}`;
-          ch.addEventListener("click", () => searchAIWord(v.kr, "ko", true));
-          sampleWrap.appendChild(ch);
-        });
-      } catch (err) {
-        console.error(err);
-      }
-
-      setTimeout(dismissSplashSafely, 750);
-      setTimeout(dismissSplashSafely, 2200);
-
-      document.getElementById("hidePatternsCheckbox").addEventListener("change", drawPatternCanvas);
-      document.getElementById("clearPatternDraftBtn").addEventListener("click", () => {
-        draftPattern = []; currentPattern = []; clearActiveDots(); drawPatternCanvas();
-        patternMode = "setup_first";
-        document.getElementById("patternPromptLabel").textContent = "নতুন প্যাটার্ন আঁকুন (অন্তত ৪টি ডট)";
-        setAuthMessage("প্যাটার্ন ক্লিয়ার করা হয়েছে।", "");
-      });
-      document.getElementById("confirmPatternDraftBtn").addEventListener("click", () => setAuthMessage("প্যাটার্ন নিশ্চিত করতে গ্রিডে ডট যুক্ত করে আঁকুন।", ""));
-      document.getElementById("openChangePatternBtn").addEventListener("click", () => {
-        switchAuthMethodView("pattern"); patternMode = "setup_first"; draftPattern = [];
-        document.getElementById("patternPromptLabel").textContent = "নতুন প্যাটার্ন আঁকুন (অন্তত ৪টি ডট)";
-        setAuthMessage("নতুন প্যাটার্ন এঁকে দুবার নিশ্চিত করুন।", "");
-      });
-      document.getElementById("openLoginMethodModalBtn").addEventListener("click", openLoginMethodPicker);
-      document.getElementById("resetLockBtn").addEventListener("click", () => {
-        if (confirm("স্থানীয় অ্যাপ লক রিসেট করতে চান?")) {
-          authState = { ...DEFAULT_AUTH };
-          failedAttempts = 0; lockoutUntil = 0;
-          saveJson(STORE_KEYS.auth, authState);
-          patternMode = "setup_first"; switchAuthMethodView("pattern");
-          document.getElementById("patternPromptLabel").textContent = "নতুন প্যাটার্ন আঁকুন (অন্তত ৪টি ডট)";
-          setAuthMessage("লক রিসেট হয়েছে।", "success");
-        }
-      });
-
-      document.getElementById("pinSubmitBtn").addEventListener("click", async () => {
-        if (checkLockoutStatus()) return;
-        const pinVal = document.getElementById("pinInput").value.trim();
-        if (pinVal.length < 4) { setAuthMessage("কমপক্ষে ৪ সংখ্যার PIN দিন।", "error"); return; }
-        const h = await deriveSecretHash(pinVal);
-        if (!authState.pinHash) {
-          authState.pinHash = h; authState.method = "pin"; saveJson(STORE_KEYS.auth, authState);
-          unlockApplication(false);
-        } else if (h === authState.pinHash) {
-          failedAttempts = 0; lockoutUntil = 0; unlockApplication(false);
-        } else {
-          recordFailedAuthAttempt();
-          if (lockoutUntil <= Date.now()) setAuthMessage("ভুল PIN!", "error");
-        }
-      });
-
-      document.getElementById("passwordSubmitBtn").addEventListener("click", async () => {
-        if (checkLockoutStatus()) return;
-        const passVal = document.getElementById("passwordInput").value;
-        if (!passVal || passVal.length < 4) { setAuthMessage("কমপক্ষে ৪ অক্ষরের Password দিন।", "error"); return; }
-        const h = await deriveSecretHash(passVal);
-        if (!authState.passwordHash) {
-          authState.passwordHash = h; authState.method = "password"; saveJson(STORE_KEYS.auth, authState);
-          unlockApplication(false);
-        } else if (h === authState.passwordHash) {
-          failedAttempts = 0; lockoutUntil = 0; unlockApplication(false);
-        } else {
-          recordFailedAuthAttempt();
-          if (lockoutUntil <= Date.now()) setAuthMessage("ভুল Password!", "error");
-        }
-      });
-
-      document.getElementById("guestEnterBtn").addEventListener("click", () => {
-        if (!appSettings.guestEnabled) { setAuthMessage("গেস্ট মোড বন্ধ আছে।", "error"); return; }
-        unlockApplication(true);
-      });
-
-      document.getElementById("themeToggleBtn").addEventListener("click", () => applyTheme(appSettings.theme === "dark" ? "light" : "dark"));
-      document.getElementById("lockAppBtn").addEventListener("click", () => showAuthScreen("অ্যাপ লক করা হয়েছে।"));
-      document.getElementById("logoutAppBtn").addEventListener("click", () => showAuthScreen("লগআউট সম্পন্ন।"));
-      document.querySelectorAll("[data-view]").forEach((btn) => btn.addEventListener("click", () => switchView(btn.dataset.view)));
-      document.querySelectorAll("[data-goto]").forEach((btn) => btn.addEventListener("click", () => switchView(btn.dataset.goto)));
-
-      document.getElementById("shareWebsiteBtn").addEventListener("click", async () => {
-        const url = getShareableWebsiteUrl();
-        const text = "বন্ধুদের সাথে শেয়ার করুন, কপি করুন বা QR কোড স্ক্যান করুন। অ্যাপ ইনস্টল করুন।";
-        if (navigator.share) {
-          try { await navigator.share({ title: "SABBIR KOREAN LANGUAGE", text, url }); showToast("শেয়ার করা হয়েছে।"); return; }
-          catch (e) { if (e && e.name === "AbortError") return; }
-        }
-        await copyTextToClipboard(`${text}\n${url}`, "শেয়ার করার লিংক কপি করা হয়েছে।");
-      });
-      document.getElementById("copyWebsiteBtn").addEventListener("click", () => copyTextToClipboard(getShareableWebsiteUrl(), "ওয়েবসাইট লিংক কপি করা হয়েছে।"));
-      document.getElementById("openQrModalBtn").addEventListener("click", openQrModal);
-      document.getElementById("installAppBtn").addEventListener("click", openInstallGuideModal);
-
-      document.getElementById("searchBtn").addEventListener("click", () => searchAIWord());
-      document.getElementById("wordInput").addEventListener("keydown", (event) => {
-        if (event.key === "Enter") searchAIWord();
-      });
-
-      document.getElementById("homeSearchBtn").addEventListener("click", () => {
-        searchAIWord(
-          document.getElementById("homeSearchInput").value,
-          document.getElementById("homeSearchMode").value,
-          true
-        );
-      });
-      document.getElementById("homeSearchInput").addEventListener("keydown", (e) => {
-        if (e.key === "Enter") document.getElementById("homeSearchBtn").click();
-      });
-
-      document.getElementById("speakSearchedWordBtn").addEventListener("click", () => {
-        speakKoreanText(document.getElementById("wordInput").value.trim());
-      });
-      document.getElementById("copyAiResultBtn").addEventListener("click", () => {
-        copyTextToClipboard(document.getElementById("aiResult").textContent, "ব্যাখ্যা কপি করা হয়েছে।");
-      });
-
-      document.getElementById("openAddWordModalBtn").addEventListener("click", () => openWordFormModal(null));
-      document.getElementById("favAddNewBtn").addEventListener("click", () => openWordFormModal(null));
-
-      document.getElementById("runTranslateBtn").addEventListener("click", runTranslation);
-      document.getElementById("swapTransLangsBtn").addEventListener("click", () => {
-        const s = document.getElementById("transSourceLang");
-        const t = document.getElementById("transTargetLang");
-        const tmp = s.value; s.value = t.value; t.value = tmp;
-      });
-      document.getElementById("speakTransBtn").addEventListener("click", () => speakKoreanText(document.getElementById("transInputText").value));
-
-      ["collectionSearchInput", "collectionFilterSelect", "collectionCategorySelect", "collectionSortSelect"].forEach((id) => {
-        document.getElementById(id).addEventListener("input", renderCollectionView);
-        document.getElementById(id).addEventListener("change", renderCollectionView);
-      });
-      document.getElementById("exportVocabBtn").addEventListener("click", exportVocabularyData);
-      document.getElementById("backupVocabBtn").addEventListener("click", backupVocabularyData);
-      document.getElementById("importVocabTriggerBtn").addEventListener("click", () => document.getElementById("importVocabFileInput").click());
-      document.getElementById("importVocabFileInput").addEventListener("change", (e) => {
-        if (e.target.files && e.target.files[0]) { handleImportVocabularyFile(e.target.files[0]); e.target.value = ""; }
-      });
-
-      document.querySelectorAll("#studyModeTabs .chip").forEach((ch) => ch.addEventListener("click", () => {
-        currentStudyTab = ch.dataset.study; flashcardFlipped = false; renderStudyTool();
-      }));
-
-      const clearHistHandler = () => {
-        if (confirm("সব অনুসন্ধান ইতিহাস মুছে ফেলতে চান?")) {
-          searchHistory = []; saveJson(STORE_KEYS.history, searchHistory);
-          renderHistoryViews(); renderHomeDashboard(); showToast("ইতিহাস মুছে ফেলা হয়েছে।");
-        }
-      };
-      document.getElementById("homeClearHistoryBtn").addEventListener("click", clearHistHandler);
-      document.getElementById("clearHistoryPageBtn").addEventListener("click", clearHistHandler);
-
-      document.getElementById("settingsThemeSelect").addEventListener("change", (e) => applyTheme(e.target.value));
-      document.getElementById("settingsGuestSelect").addEventListener("change", (e) => {
-        appSettings.guestEnabled = e.target.value === "enabled";
-        saveJson(STORE_KEYS.settings, appSettings);
-      });
-      document.getElementById("saveSecuritySettingsBtn").addEventListener("click", async () => {
-        const newPin = document.getElementById("settingsNewPin").value.trim();
-        const newPass = document.getElementById("settingsNewPass").value;
-        let updated = false;
-        if (newPin) {
-          if (newPin.length < 4) { showToast("PIN অন্তত ৪ সংখ্যার হতে হবে।"); return; }
-          authState.pinHash = await deriveSecretHash(newPin);
-          document.getElementById("settingsNewPin").value = "";
-          updated = true;
-        }
-        if (newPass) {
-          if (newPass.length < 4) { showToast("Password অন্তত ৪ অক্ষরের হতে হবে।"); return; }
-          authState.passwordHash = await deriveSecretHash(newPass);
-          document.getElementById("settingsNewPass").value = "";
-          updated = true;
-        }
-        if (updated) { saveJson(STORE_KEYS.auth, authState); showToast("নিরাপত্তা সেটিংস সংরক্ষিত হয়েছে।"); }
-        else { showToast("নতুন PIN বা Password লিখুন।"); }
-      });
-      document.getElementById("settingsChangePatternBtn").addEventListener("click", () => {
-        showAuthScreen();
-        switchAuthMethodView("pattern"); patternMode = "setup_first"; draftPattern = [];
-        document.getElementById("patternPromptLabel").textContent = "নতুন প্যাটার্ন আঁকুন (অন্তত ৪টি ডট)";
-      });
-      document.getElementById("settingsResetLockBtn").addEventListener("click", () => {
-        if (confirm("লক রিসেট করতে চান?")) {
-          authState = { ...DEFAULT_AUTH };
-          failedAttempts = 0; lockoutUntil = 0;
-          saveJson(STORE_KEYS.auth, authState);
-          showAuthScreen("লক রিসেট হয়েছে।");
-        }
-      });
-      document.getElementById("testWaterSoundBtn").addEventListener("click", () => {
-        playWaterSound();
-        showToast("💧 পানির সাউন্ড বাজানো হয়েছে");
-      });
-    });
   </script>
 </body>
 </html>
